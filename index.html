@@ -119,7 +119,7 @@
       height: 100%;
       opacity: 0;
       visibility: hidden;
-      transition: opacity 0.95s ease-in-out, visibility 0.95s ease-in-out;
+      transition: opacity 0.85s ease-in-out, visibility 0.85s ease-in-out;
       pointer-events: none;
     }
     .carousel-slide.is-active {
@@ -217,7 +217,10 @@
     </div>
 
     <div id="lightbox-stage" class="relative flex-1 flex items-center justify-center overflow-hidden my-2" onclick="if(event.target===this) closeLightbox()">
-      <img id="lightbox-img" alt="婚紗照滿版預覽" class="max-w-full max-h-[82vh] w-auto h-auto object-contain rounded-lg shadow-2xl transition-opacity duration-300" />
+      <div id="lightbox-loading" class="hidden absolute inset-0 flex items-center justify-center pointer-events-none">
+        <span class="font-display italic text-sm tracking-widest text-white/75 bg-white/10 px-4 py-1.5 rounded-full">Loading...</span>
+      </div>
+      <img id="lightbox-img" alt="" class="max-w-full max-h-[82vh] w-auto h-auto object-contain rounded-lg shadow-2xl transition-opacity duration-300 opacity-0" />
       <button type="button" id="lightbox-prev" onclick="stepLightbox(-1)"
         class="hidden absolute left-1 sm:left-4 w-11 h-11 rounded-full bg-white/15 hover:bg-white/30 text-white flex items-center justify-center text-xl transition cursor-pointer"
         aria-label="上一張">‹</button>
@@ -267,7 +270,7 @@
         文傑 ＆ 鄭萱
       </p>
 
-      <!-- 放大拍立得相框（原比例完整呈現不裁切 ＋ 淡入淡出輪播 ＋ 點擊滿版檢視） -->
+      <!-- 放大拍立得相框（原比例完整呈現不裁切 ＋ 按需智慧預載淡入淡出輪播 ＋ 點擊滿版檢視） -->
       <div class="polaroid-frame rounded-2xl p-3 sm:p-4 max-w-xl mx-auto mb-7">
         <div id="carousel-viewport" class="relative w-full aspect-[4/3] rounded-xl overflow-hidden bg-parchment select-none">
           <!-- 載入中柔和佔位動畫 -->
@@ -321,6 +324,18 @@
             </svg>
           </div>
 
+          <!-- 左上角點擊放大按鈕（不與下方進度條或圓點重疊） -->
+          <button type="button" id="btn-expand-carousel" onclick="openCarouselLightbox()"
+            class="hidden absolute top-2.5 left-3 z-10 text-[10px] text-white/95 bg-ink/45 hover:bg-ink/70 backdrop-blur-xs px-2.5 py-1 rounded-full flex items-center gap-1 transition cursor-pointer">
+            <span>🔍</span>
+            <span id="lbl-tap-zoom">點擊放大</span>
+          </button>
+
+          <!-- 右上角底片編號 -->
+          <span id="film-counter-badge" class="absolute top-2.5 right-3 z-10 text-[10px] font-mono tracking-widest text-white/95 bg-ink/45 backdrop-blur-xs px-2 py-0.5 rounded">
+            FILM 116-03
+          </span>
+
           <!-- 左右切換按鈕（超過 1 張照片時顯示） -->
           <button type="button" id="carousel-prev" onclick="event.stopPropagation(); stepCarousel(-1)"
             class="hidden absolute left-2.5 top-1/2 -translate-y-1/2 z-10 w-9 h-9 rounded-full bg-ink/40 hover:bg-ink/65 text-white backdrop-blur-xs flex items-center justify-center transition cursor-pointer"
@@ -329,20 +344,13 @@
             class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 z-10 w-9 h-9 rounded-full bg-ink/40 hover:bg-ink/65 text-white backdrop-blur-xs flex items-center justify-center transition cursor-pointer"
             aria-label="下一張照片">›</button>
 
-          <!-- 指示圓點（超過 1 張照片時顯示） -->
+          <!-- 指示圓點（12 張以內顯示圓點） -->
           <div id="carousel-dots" class="hidden absolute bottom-2.5 left-1/2 -translate-x-1/2 z-10 flex items-center gap-1.5 bg-ink/35 backdrop-blur-xs px-2.5 py-1 rounded-full"></div>
 
-          <!-- 右上角底片編號 -->
-          <span id="film-counter-badge" class="absolute top-2.5 right-3 z-10 text-[10px] font-mono tracking-widest text-white/95 bg-ink/45 backdrop-blur-xs px-2 py-0.5 rounded">
-            FILM 116-03
-          </span>
-
-          <!-- 左下角點擊放大提示 -->
-          <button type="button" id="btn-expand-carousel" onclick="openCarouselLightbox()"
-            class="hidden absolute bottom-2.5 left-3 z-10 text-[10px] text-white/95 bg-ink/45 hover:bg-ink/70 backdrop-blur-xs px-2.5 py-1 rounded-full flex items-center gap-1 transition cursor-pointer">
-            <span>🔍</span>
-            <span id="lbl-tap-zoom">點擊放大</span>
-          </button>
+          <!-- 精巧底片進度條（超過 12 張照片時自動切換為進度條，乾淨不溢出） -->
+          <div id="carousel-progress-wrap" class="hidden absolute bottom-2.5 left-1/2 -translate-x-1/2 z-10 w-36 sm:w-48 h-1.5 rounded-full bg-ink/35 backdrop-blur-xs overflow-hidden p-[1px]">
+            <div id="carousel-progress-bar" class="h-full rounded-full bg-white/95 transition-all duration-300" style="width: 0%;"></div>
+          </div>
         </div>
         <div class="pt-3 pb-1 px-2 flex items-center justify-between text-xs text-ink-muted font-serif">
           <span id="polaroid-caption-left">116/03/06 台北訂婚場</span>
@@ -554,9 +562,9 @@
             <div onclick="openCatLightbox()"
               class="relative w-full aspect-[4/3] rounded-xl overflow-hidden bg-[#EFE8DC] border border-stone-200/90 shadow-inner cursor-zoom-in group photo-shimmer">
               <img id="cat-photo-bg" alt="" aria-hidden="true"
-                class="absolute inset-0 w-full h-full object-cover blur-xl scale-110 opacity-35 pointer-events-none" />
-              <img id="cat-photo-img" alt="文傑＆鄭萱 婚紗照"
-                class="relative z-10 w-full h-full object-contain transition-transform duration-500 group-hover:scale-[1.02]" />
+                class="absolute inset-0 w-full h-full object-cover blur-xl scale-110 opacity-0 pointer-events-none transition-opacity duration-500" />
+              <img id="cat-photo-img" alt=""
+                class="relative z-10 w-full h-full object-contain opacity-0 transition-all duration-500 group-hover:scale-[1.02]" />
               <span class="absolute bottom-2.5 right-2.5 z-20 text-[10px] text-white/95 bg-ink/45 backdrop-blur-xs px-2.5 py-1 rounded-full">
                 🔍 <span id="lbl-cat-zoom">點擊放大</span>
               </span>
@@ -912,13 +920,24 @@
       let dashboardScope = 'all';
       let activeGuestChip = 'all';
 
-      // 輪播與滿版 Lightbox 狀態
+      // 輪播與滿版 Lightbox 狀態（採用按需滑動預載視窗，徹底解決多張照片同時請求遭限流問題）
       let carouselPhotos = [];
+      let carouselSlideStates = []; // 'idle' | 'loading' | 'loaded' | 'error'
       let carouselIndex = 0;
       let carouselTimer = null;
+      let carouselPreloadDelayTimer = null;
       let lightboxPhotos = [];
       let lightboxIndex = 0;
+      let lightboxRenderToken = 0;
+      let adminThumbExpanded = false;
+
+      // 圖片 URL 解析快取與去重 Promise 表
       const resolvedPhotoUrlCache = {};
+      const inflightPhotoPromises = {};
+
+      // 後端代理併發佇列（最多同時 2 個請求，避免觸發 Apps Script 併發上限）
+      const proxyQueue = [];
+      let activeProxyCount = 0;
 
       // ==================== 雙語介面文字字典（中文 / English） ====================
       const I18N = {
@@ -1020,7 +1039,7 @@
         }
       };
 
-      // ==================== 雙場次設定（中文值寫入試算表以維持統一統計，前端可即時切換中英文） ====================
+      // ==================== 雙場次設定 ====================
       const EVENTS = {
         taipei: {
           svgDate: '2027.03.06',
@@ -1217,8 +1236,126 @@
         return await resp.json();
       }
 
-      // ==================== 高穩定度 Google 雲端照片載入（多節點 + 逾時自動切換 + GAS 代理備援） ====================
-      function loadDriveImageRobust(imgEl, bgEl, rawUrl, onDone) {
+      // ==================== 高穩定度智慧圖片解析器（離屏預載＋不顯示破圖問號＋不觸發 Google 429 限流） ====================
+      function runProxyTask(fn) {
+        return new Promise((resolve) => {
+          proxyQueue.push({ fn, resolve });
+          drainProxyQueue();
+        });
+      }
+
+      function drainProxyQueue() {
+        while (activeProxyCount < 2 && proxyQueue.length > 0) {
+          const job = proxyQueue.shift();
+          activeProxyCount++;
+          Promise.resolve()
+            .then(job.fn)
+            .catch(() => null)
+            .then((res) => {
+              activeProxyCount--;
+              job.resolve(res);
+              drainProxyQueue();
+            });
+        }
+      }
+
+      function testImageCandidate(url, timeoutMs) {
+        return new Promise((resolve) => {
+          const probe = new Image();
+          probe.referrerPolicy = 'no-referrer';
+          let settled = false;
+
+          const finish = (ok) => {
+            if (settled) return;
+            settled = true;
+            clearTimeout(timer);
+            probe.onload = null;
+            probe.onerror = null;
+            resolve(ok ? url : null);
+          };
+
+          const timer = setTimeout(() => finish(false), timeoutMs);
+          probe.onload = () => {
+            if (probe.naturalWidth > 0) {
+              finish(true);
+            } else {
+              finish(false);
+            }
+          };
+          probe.onerror = () => finish(false);
+          probe.src = url;
+        });
+      }
+
+      /**
+       * 以離屏方式解析出 100% 可成功顯示的圖片網址（支援快取與併發去重）
+       */
+      function resolveDrivePhotoUrl(rawUrl, targetWidth = 1000) {
+        const cleanUrl = String(rawUrl || '').trim();
+        if (!cleanUrl) return Promise.resolve(null);
+
+        const cacheKey = `${cleanUrl}::w${targetWidth}`;
+        if (resolvedPhotoUrlCache[cacheKey]) {
+          return Promise.resolve(resolvedPhotoUrlCache[cacheKey]);
+        }
+        // 若已有相同照片的解析版本（例如已解析 1000px 或 1400px），直接複用加速秒開
+        if (resolvedPhotoUrlCache[cleanUrl]) {
+          return Promise.resolve(resolvedPhotoUrlCache[cleanUrl]);
+        }
+        if (inflightPhotoPromises[cacheKey]) {
+          return inflightPhotoPromises[cacheKey];
+        }
+
+        const fileId = extractDriveFileId(cleanUrl);
+        const task = (async () => {
+          const candidates = fileId
+            ? [
+                `https://lh3.googleusercontent.com/d/${fileId}=w${targetWidth}`,
+                `https://drive.google.com/thumbnail?id=${fileId}&sz=w${targetWidth}`,
+                `https://drive.google.com/uc?export=view&id=${fileId}`
+              ]
+            : [cleanUrl];
+
+          // 逐一嘗試直連節點，給予 9 秒寬裕時間避免 4G 網路誤判逾時
+          for (let i = 0; i < candidates.length; i++) {
+            const okUrl = await testImageCandidate(candidates[i], 9000);
+            if (okUrl) {
+              resolvedPhotoUrlCache[cacheKey] = okUrl;
+              resolvedPhotoUrlCache[cleanUrl] = okUrl;
+              return okUrl;
+            }
+          }
+
+          // 所有直連節點皆無法讀取時，透過受控併發佇列呼叫後端代理（自動補公開權限並回傳快取 Base64）
+          if (fileId) {
+            const proxyUrl = await runProxyTask(async () => {
+              const res = await apiGet({ api: 'photo', id: fileId });
+              if (res && res.success && res.dataUrl) {
+                const verified = await testImageCandidate(res.dataUrl, 8000);
+                return verified;
+              }
+              return null;
+            });
+            if (proxyUrl) {
+              resolvedPhotoUrlCache[cacheKey] = proxyUrl;
+              resolvedPhotoUrlCache[cleanUrl] = proxyUrl;
+              return proxyUrl;
+            }
+          }
+
+          return null;
+        })().finally(() => {
+          delete inflightPhotoPromises[cacheKey];
+        });
+
+        inflightPhotoPromises[cacheKey] = task;
+        return task;
+      }
+
+      /**
+       * 將成功解析的圖片平滑淡入顯示於指定元素，絕不露出破圖問號 [?]
+       */
+      function loadDriveImageRobust(imgEl, bgEl, rawUrl, onDone, targetWidth = 1000) {
         if (!imgEl || !rawUrl) {
           if (onDone) onDone(false);
           return;
@@ -1226,89 +1363,23 @@
         imgEl.referrerPolicy = 'no-referrer';
         if (bgEl) bgEl.referrerPolicy = 'no-referrer';
 
-        const cleanUrl = String(rawUrl).trim();
-        if (resolvedPhotoUrlCache[cleanUrl]) {
-          imgEl.src = resolvedPhotoUrlCache[cleanUrl];
-          if (bgEl) bgEl.src = resolvedPhotoUrlCache[cleanUrl];
-          if (onDone) onDone(true);
-          return;
-        }
-
-        const fileId = extractDriveFileId(cleanUrl);
-        const candidates = fileId
-          ? [
-              `https://lh3.googleusercontent.com/d/${fileId}=w1400`,
-              `https://drive.google.com/thumbnail?id=${fileId}&sz=w1400`,
-              `https://drive.google.com/uc?export=view&id=${fileId}`
-            ]
-          : [cleanUrl];
-
-        let idx = 0;
-        let finished = false;
-        let timerId = null;
-
-        function clearTimer() {
-          if (timerId) {
-            clearTimeout(timerId);
-            timerId = null;
-          }
-        }
-
-        function succeed(finalSrc) {
-          if (finished) return;
-          finished = true;
-          clearTimer();
-          resolvedPhotoUrlCache[cleanUrl] = finalSrc;
-          if (bgEl) bgEl.src = finalSrc;
-          const parent = imgEl.parentElement;
-          if (parent) parent.classList.remove('photo-shimmer');
-          if (onDone) onDone(true);
-        }
-
-        async function tryServerProxy() {
-          if (finished) return;
-          if (!fileId) {
-            finished = true;
-            if (onDone) onDone(false);
-            return;
-          }
-          try {
-            const res = await apiGet({ api: 'photo', id: fileId });
-            if (!finished && res && res.success && res.dataUrl) {
-              imgEl.onload = () => succeed(res.dataUrl);
-              imgEl.onerror = () => {
-                finished = true;
-                if (onDone) onDone(false);
-              };
-              imgEl.src = res.dataUrl;
-            } else {
-              finished = true;
-              if (onDone) onDone(false);
+        resolveDrivePhotoUrl(rawUrl, targetWidth).then((finalSrc) => {
+          if (finalSrc) {
+            imgEl.src = finalSrc;
+            imgEl.classList.remove('opacity-0');
+            imgEl.classList.add('opacity-100');
+            if (bgEl) {
+              bgEl.src = finalSrc;
+              bgEl.classList.remove('opacity-0');
+              bgEl.classList.add('opacity-40');
             }
-          } catch (err) {
-            finished = true;
+            const parent = imgEl.parentElement;
+            if (parent) parent.classList.remove('photo-shimmer');
+            if (onDone) onDone(true);
+          } else {
             if (onDone) onDone(false);
           }
-        }
-
-        function tryNext() {
-          if (finished) return;
-          clearTimer();
-          if (idx >= candidates.length) {
-            tryServerProxy();
-            return;
-          }
-          const urlToTry = candidates[idx++];
-          imgEl.onload = () => succeed(urlToTry);
-          imgEl.onerror = () => tryNext();
-          // 若社群內建瀏覽器（如 Telegram / IG / LINE）超過 4.5 秒無回應，自動跳下一個備援節點
-          timerId = setTimeout(() => {
-            if (!finished) tryNext();
-          }, 4500);
-          imgEl.src = urlToTry;
-        }
-
-        tryNext();
+        });
       }
 
       // ==================== 讀取公開設定（婚紗照順序與橘貓相框） ====================
@@ -1326,11 +1397,12 @@
         } finally {
           if (loadingEl) loadingEl.classList.add('hidden');
           renderHeroCarousel();
-          renderCatPhotoFrame();
+          // 稍微延後 600ms 載入下方橘貓照，讓第一張輪播主圖獨佔 4G 頻寬秒開
+          setTimeout(() => renderCatPhotoFrame(), 600);
         }
       }
 
-      // ==================== 婚紗照淡入淡出輪播 ====================
+      // ==================== 婚紗照按需智慧預載＋淡入淡出輪播 ====================
       function stopCarouselTimer() {
         if (carouselTimer) {
           clearInterval(carouselTimer);
@@ -1342,9 +1414,61 @@
         stopCarouselTimer();
         if (carouselPhotos.length > 1) {
           carouselTimer = setInterval(() => {
+            const nextIdx = (carouselIndex + 1) % carouselPhotos.length;
+            // 若下一張尚未預載完成，先觸發載入並稍微等下一輪，避免切到空白畫面
+            if (carouselSlideStates[nextIdx] !== 'loaded') {
+              loadCarouselSlide(nextIdx);
+              return;
+            }
             window.stepCarousel(1);
-          }, 3800);
+          }, 4200);
         }
+      }
+
+      function loadCarouselSlide(idx) {
+        const total = carouselPhotos.length;
+        if (total === 0) return;
+        const safeIdx = ((idx % total) + total) % total;
+        const state = carouselSlideStates[safeIdx];
+        if (state === 'loading' || state === 'loaded') return;
+
+        carouselSlideStates[safeIdx] = 'loading';
+        const imgEl = document.getElementById(`carousel-img-${safeIdx}`);
+        const bgEl = document.getElementById(`carousel-bg-${safeIdx}`);
+        const hintEl = document.getElementById(`carousel-loading-${safeIdx}`);
+
+        loadDriveImageRobust(imgEl, bgEl, carouselPhotos[safeIdx], (ok) => {
+          carouselSlideStates[safeIdx] = ok ? 'loaded' : 'error';
+          if (hintEl) {
+            if (ok) {
+              hintEl.classList.add('hidden');
+            } else {
+              hintEl.innerHTML = '<span class="text-xs text-ink-soft">點擊重新載入或切換下一張</span>';
+            }
+          }
+        }, 1000);
+      }
+
+      /**
+       * 僅載入目前顯示的照片（最優先）＋ 前後相鄰的少量照片，
+       * 即使相簿有 55 張照片，同時也只會有 2~3 張在下載，徹底避免 LINE 內建瀏覽器塞車與 Google 限流！
+       */
+      function ensureCarouselWindowLoaded(centerIdx) {
+        const total = carouselPhotos.length;
+        if (total === 0) return;
+
+        // 1. 立即優先載入當前這張
+        loadCarouselSlide(centerIdx);
+
+        // 2. 稍微錯開 250ms 預載下一張、下二張與前一張
+        if (carouselPreloadDelayTimer) clearTimeout(carouselPreloadDelayTimer);
+        carouselPreloadDelayTimer = setTimeout(() => {
+          if (total > 1) loadCarouselSlide(centerIdx + 1);
+          if (total > 2) loadCarouselSlide(centerIdx - 1);
+          if (total > 3) {
+            setTimeout(() => loadCarouselSlide(centerIdx + 2), 450);
+          }
+        }, 250);
       }
 
       function updateCarouselUI() {
@@ -1352,12 +1476,23 @@
         slides.forEach((el, i) => {
           el.classList.toggle('is-active', i === carouselIndex);
         });
-        const dots = document.querySelectorAll('#carousel-dots button');
-        dots.forEach((dot, i) => {
-          dot.className = i === carouselIndex
-            ? 'w-5 h-1.5 rounded-full bg-white transition-all cursor-pointer'
-            : 'w-1.5 h-1.5 rounded-full bg-white/50 hover:bg-white/80 transition-all cursor-pointer';
-        });
+
+        // 12 張以內更新圓點；超過 12 張更新底部進度條
+        if (carouselPhotos.length <= 12) {
+          const dots = document.querySelectorAll('#carousel-dots button');
+          dots.forEach((dot, i) => {
+            dot.className = i === carouselIndex
+              ? 'w-5 h-1.5 rounded-full bg-white transition-all cursor-pointer'
+              : 'w-1.5 h-1.5 rounded-full bg-white/50 hover:bg-white/80 transition-all cursor-pointer';
+          });
+        } else {
+          const bar = document.getElementById('carousel-progress-bar');
+          if (bar) {
+            const pct = ((carouselIndex + 1) / carouselPhotos.length) * 100;
+            bar.style.width = `${pct}%`;
+          }
+        }
+
         const badge = document.getElementById('film-counter-badge');
         if (badge) {
           if (carouselPhotos.length > 0) {
@@ -1374,6 +1509,7 @@
         stopCarouselTimer();
         const rawStr = currentEvent === 'taipei' ? appSettings.coverTaipei : appSettings.coverKaohsiung;
         carouselPhotos = parsePhotoUrls(rawStr);
+        carouselSlideStates = carouselPhotos.map(() => 'idle');
         carouselIndex = 0;
 
         const track = document.getElementById('hero-carousel-track');
@@ -1381,6 +1517,7 @@
         const prevBtn = document.getElementById('carousel-prev');
         const nextBtn = document.getElementById('carousel-next');
         const dotsWrap = document.getElementById('carousel-dots');
+        const progressWrap = document.getElementById('carousel-progress-wrap');
         const expandBtn = document.getElementById('btn-expand-carousel');
 
         if (!carouselPhotos.length) {
@@ -1390,6 +1527,7 @@
           prevBtn.classList.add('hidden');
           nextBtn.classList.add('hidden');
           dotsWrap.classList.add('hidden');
+          progressWrap.classList.add('hidden');
           expandBtn.classList.add('hidden');
           updateCarouselUI();
           return;
@@ -1399,48 +1537,80 @@
         track.classList.remove('hidden');
         expandBtn.classList.remove('hidden');
 
+        // 僅建立空殼 DOM（不設定 src、不放會破圖的 alt 文字），待進入預載視窗才優雅淡入
         track.innerHTML = carouselPhotos.map((_, i) => `
-          <div class="carousel-slide ${i === 0 ? 'is-active' : ''} bg-[#EFE8DC] photo-shimmer cursor-zoom-in" onclick="openCarouselLightbox()">
-            <img id="carousel-bg-${i}" alt="" aria-hidden="true" class="absolute inset-0 w-full h-full object-cover blur-xl scale-110 opacity-40 pointer-events-none" />
-            <img id="carousel-img-${i}" alt="文傑＆鄭萱 婚紗照 ${i + 1}" class="relative z-10 w-full h-full object-contain" />
+          <div class="carousel-slide ${i === 0 ? 'is-active' : ''} bg-[#EFE8DC] photo-shimmer cursor-zoom-in" onclick="handleCarouselSlideClick(${i})">
+            <img id="carousel-bg-${i}" alt="" aria-hidden="true" class="absolute inset-0 w-full h-full object-cover blur-xl scale-110 opacity-0 pointer-events-none transition-opacity duration-500" />
+            <img id="carousel-img-${i}" alt="" class="relative z-10 w-full h-full object-contain opacity-0 transition-opacity duration-500" />
+            <div id="carousel-loading-${i}" class="absolute inset-0 z-10 flex items-center justify-center pointer-events-none">
+              <span class="font-display italic text-xs tracking-widest text-terracotta/80 bg-white/70 px-3 py-1 rounded-full">Loading...</span>
+            </div>
           </div>
         `).join('');
-
-        carouselPhotos.forEach((url, i) => {
-          const imgEl = document.getElementById(`carousel-img-${i}`);
-          const bgEl = document.getElementById(`carousel-bg-${i}`);
-          loadDriveImageRobust(imgEl, bgEl, url);
-        });
 
         if (carouselPhotos.length > 1) {
           prevBtn.classList.remove('hidden');
           nextBtn.classList.remove('hidden');
-          dotsWrap.classList.remove('hidden');
-          dotsWrap.innerHTML = carouselPhotos.map((_, i) =>
-            `<button type="button" onclick="event.stopPropagation(); goToCarouselSlide(${i})" aria-label="第 ${i + 1} 張照片"></button>`
-          ).join('');
+
+          if (carouselPhotos.length <= 12) {
+            progressWrap.classList.add('hidden');
+            dotsWrap.classList.remove('hidden');
+            dotsWrap.innerHTML = carouselPhotos.map((_, i) =>
+              `<button type="button" onclick="event.stopPropagation(); goToCarouselSlide(${i})" aria-label="第 ${i + 1} 張照片"></button>`
+            ).join('');
+          } else {
+            dotsWrap.classList.add('hidden');
+            dotsWrap.innerHTML = '';
+            progressWrap.classList.remove('hidden');
+          }
           startCarouselTimer();
         } else {
           prevBtn.classList.add('hidden');
           nextBtn.classList.add('hidden');
           dotsWrap.classList.add('hidden');
+          progressWrap.classList.add('hidden');
           dotsWrap.innerHTML = '';
         }
 
         updateCarouselUI();
+        ensureCarouselWindowLoaded(0);
       }
+
+      window.handleCarouselSlideClick = function(idx) {
+        // 若該張恰好載入失敗，點一下立即重試；若已載入則開啟滿版檢視
+        if (carouselSlideStates[idx] === 'error') {
+          carouselSlideStates[idx] = 'idle';
+          const hintEl = document.getElementById(`carousel-loading-${idx}`);
+          if (hintEl) {
+            hintEl.classList.remove('hidden');
+            hintEl.innerHTML = '<span class="font-display italic text-xs tracking-widest text-terracotta/80 bg-white/70 px-3 py-1 rounded-full">Loading...</span>';
+          }
+          loadCarouselSlide(idx);
+          return;
+        }
+        window.openCarouselLightbox();
+      };
 
       window.stepCarousel = function(delta) {
         if (carouselPhotos.length <= 1) return;
         carouselIndex = (carouselIndex + delta + carouselPhotos.length) % carouselPhotos.length;
+        // 若目標張曾因網路不穩失敗，重新滑到它時允許自動重試一次
+        if (carouselSlideStates[carouselIndex] === 'error') {
+          carouselSlideStates[carouselIndex] = 'idle';
+        }
         updateCarouselUI();
+        ensureCarouselWindowLoaded(carouselIndex);
         startCarouselTimer();
       };
 
       window.goToCarouselSlide = function(idx) {
         if (idx < 0 || idx >= carouselPhotos.length) return;
         carouselIndex = idx;
+        if (carouselSlideStates[carouselIndex] === 'error') {
+          carouselSlideStates[carouselIndex] = 'idle';
+        }
         updateCarouselUI();
+        ensureCarouselWindowLoaded(carouselIndex);
         startCarouselTimer();
       };
 
@@ -1473,26 +1643,48 @@
         showcase.classList.remove('hidden');
         const imgEl = document.getElementById('cat-photo-img');
         const bgEl = document.getElementById('cat-photo-bg');
-        loadDriveImageRobust(imgEl, bgEl, catUrl);
+        loadDriveImageRobust(imgEl, bgEl, catUrl, null, 1000);
       }
 
       // ==================== 滿版婚紗照檢視視窗 (Lightbox) ====================
       function renderLightboxImage() {
         const imgEl = document.getElementById('lightbox-img');
+        const loadingEl = document.getElementById('lightbox-loading');
         const counterEl = document.getElementById('lightbox-counter');
         const prevBtn = document.getElementById('lightbox-prev');
         const nextBtn = document.getElementById('lightbox-next');
 
         if (!lightboxPhotos.length) return;
+        const myToken = ++lightboxRenderToken;
         const url = lightboxPhotos[lightboxIndex];
         counterEl.textContent = `${lightboxIndex + 1} / ${lightboxPhotos.length}`;
         prevBtn.classList.toggle('hidden', lightboxPhotos.length <= 1);
         nextBtn.classList.toggle('hidden', lightboxPhotos.length <= 1);
 
-        imgEl.style.opacity = '0.35';
-        loadDriveImageRobust(imgEl, null, url, () => {
-          imgEl.style.opacity = '1';
+        imgEl.classList.remove('opacity-100');
+        imgEl.classList.add('opacity-0');
+        if (loadingEl) loadingEl.classList.remove('hidden');
+
+        resolveDrivePhotoUrl(url, 1400).then((finalSrc) => {
+          if (myToken !== lightboxRenderToken) return;
+          if (loadingEl) loadingEl.classList.add('hidden');
+          if (finalSrc) {
+            imgEl.referrerPolicy = 'no-referrer';
+            imgEl.src = finalSrc;
+            imgEl.classList.remove('opacity-0');
+            imgEl.classList.add('opacity-100');
+          }
         });
+
+        // 靜默預載 Lightbox 的下一張與前一張
+        if (lightboxPhotos.length > 1) {
+          const nextUrl = lightboxPhotos[(lightboxIndex + 1) % lightboxPhotos.length];
+          const prevUrl = lightboxPhotos[(lightboxIndex - 1 + lightboxPhotos.length) % lightboxPhotos.length];
+          setTimeout(() => {
+            resolveDrivePhotoUrl(nextUrl, 1400);
+            resolveDrivePhotoUrl(prevUrl, 1400);
+          }, 250);
+        }
       }
 
       function openLightboxWith(urls, startIdx) {
@@ -1900,7 +2092,7 @@
         if (loadingEl) loadingEl.classList.add('hidden');
         renderEventForm(false);
         renderHeroCarousel();
-        renderCatPhotoFrame();
+        setTimeout(() => renderCatPhotoFrame(), 400);
         window.scrollTo({ top: 0, behavior: 'smooth' });
       };
 
@@ -2000,7 +2192,6 @@
           { label: '兒童座椅需求', value: totalKids, unit: '張', tone: 'text-terracotta' },
           { label: '紙本喜帖需求', value: paperInvites, unit: '份', tone: 'text-terracotta-dark' }
         ];
-        // 僅在「雙場總覽」或「台北訂婚場」顯示台北場車位登記，高雄場隱藏
         if (dashboardScope !== 'kaohsiung') {
           kpis.push({ label: '台北場車位登記', value: taipeiParking, unit: '組', tone: 'text-sage' });
         }
@@ -2220,8 +2411,7 @@
       }
 
       /**
-       * 產生台北／高雄獨立 Open Graph 社群縮圖入口檔（供 LINE / IG / FB 抓取專屬單場預覽卡片，
-       * 真實賓客點開後會毫秒級無縫導向對應場次的 RSVP 表單）
+       * 產生台北／高雄獨立 Open Graph 社群縮圖入口檔（供 LINE / IG / FB 抓取專屬單場預覽卡片）
        */
       window.downloadEventEntryFile = function(ev) {
         const isTp = ev === 'taipei';
@@ -2343,6 +2533,12 @@
         renderAdminPhotoThumbs();
       }
 
+      window.toggleExpandAdminThumbs = function() {
+        adminThumbExpanded = !adminThumbExpanded;
+        renderAdminPhotoThumbs();
+      };
+
+      // 後台縮圖採分批溫和載入（預設先顯示前 12 張，避免在後台也一次衝 55 個圖片請求）
       function renderAdminPhotoThumbs() {
         const bar = document.getElementById('admin-photo-preview-bar');
         if (!bar) return;
@@ -2352,12 +2548,35 @@
           return;
         }
         bar.classList.remove('hidden');
+        const visibleCount = adminThumbExpanded ? urls.length : Math.min(urls.length, 12);
+        const toggleBtnHtml = urls.length > 12
+          ? `<button type="button" onclick="toggleExpandAdminThumbs()" class="px-2.5 py-1 rounded-lg bg-white border border-stone-300 text-xs text-sage-dark hover:bg-sage-pale cursor-pointer">${adminThumbExpanded ? '收合縮圖' : `展開其餘 ${urls.length - 12} 張`}</button>`
+          : '';
+
         bar.innerHTML = `<span class="text-xs text-ink-muted mr-1">目前已載入 ${urls.length} 張輪播照片（依您設定順序）：</span>` +
-          urls.map((_, i) => `<img id="admin-thumb-${i}" alt="縮圖 ${i + 1}" class="w-12 h-12 rounded-lg object-cover border border-stone-300 bg-white" />`).join('');
-        urls.forEach((u, i) => {
-          const el = document.getElementById(`admin-thumb-${i}`);
-          if (el) loadDriveImageRobust(el, null, u);
-        });
+          urls.slice(0, visibleCount).map((_, i) => `<img id="admin-thumb-${i}" alt="" class="w-12 h-12 rounded-lg object-cover border border-stone-300 bg-parchment opacity-0 transition-opacity duration-300" />`).join('') +
+          toggleBtnHtml;
+
+        // 每次 3 張分批載入縮圖，溫和不限流
+        let cursor = 0;
+        function loadNextBatch() {
+          const batch = [];
+          for (let k = 0; k < 3 && cursor < visibleCount; k++, cursor++) {
+            const idx = cursor;
+            const el = document.getElementById(`admin-thumb-${idx}`);
+            if (el) {
+              batch.push(new Promise((resolve) => {
+                loadDriveImageRobust(el, null, urls[idx], () => resolve(), 240);
+              }));
+            }
+          }
+          if (batch.length) {
+            Promise.all(batch).then(() => {
+              if (cursor < visibleCount) setTimeout(loadNextBatch, 150);
+            });
+          }
+        }
+        loadNextBatch();
       }
 
       window.promptImportDrivePhotos = function() {
