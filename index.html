@@ -576,12 +576,12 @@
             class="w-full px-4 py-3 rounded-xl border border-stone-300 bg-white/80 focus:bg-white focus:border-sage focus:ring-2 focus:ring-sage/20 outline-none transition text-base resize-none"></textarea>
         </div>
 
-        <!-- 送出按鈕 -->
+        <!-- 送出按鈕（保留獨立 span ID，永不被動態文字覆蓋） -->
         <div class="pt-2">
           <button type="submit" id="btn-submit-rsvp"
             class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-sage to-sea-dark hover:brightness-105 text-white font-serif font-medium text-base sm:text-lg tracking-widest shadow-md hover:shadow-lg transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer">
             <span id="lbl-submit-btn">送出出席回覆</span>
-            <span>➔</span>
+            <span id="lbl-submit-arrow">➔</span>
           </button>
         </div>
       </form>
@@ -712,7 +712,7 @@
           <span class="text-ink-soft absolute left-3 top-2.5 text-sm">🔍</span>
         </div>
         <div class="flex items-center gap-2">
-          <select id="guest-event-filter" onchange="renderGuestTable()" class="px-3 py-2.5 rounded-xl border border-stone-300 bg-white text-sm outline-none">
+          <select id="guest-event-filter" onchange="handleGuestEventFilterChange()" class="px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-sm font-medium text-ink outline-none focus:border-sage">
             <option value="all">全部場次</option>
             <option value="taipei">台北訂婚場 (03/06)</option>
             <option value="kaohsiung">高雄結婚場 (03/13)</option>
@@ -720,6 +720,7 @@
         </div>
       </div>
 
+      <!-- 依所選場次動態顯示的篩選按鈕列 -->
       <div class="flex flex-wrap gap-2" id="guest-filter-chips"></div>
 
       <div class="bg-white rounded-2xl border border-stone-200/80 shadow-sm overflow-hidden">
@@ -839,7 +840,7 @@
       </div>
 
       <div class="bg-parchment/70 rounded-2xl border border-stone-200 p-5 sm:p-6 space-y-3">
-        <h3 class="font-serif text-base font-semibold text-ink">測試資料管理（正式發送前可一鍵清空）</h3>
+        <h3 class="font-serif text-base font-semibold text-ink">測試資料管理（需重新輸入後台密碼確認）</h3>
         <button type="button" onclick="promptClearAllData()" class="px-4 py-2.5 rounded-xl bg-white border border-red-300 text-red-700 hover:bg-red-50 text-sm font-medium transition cursor-pointer">
           🗑 清除所有回覆資料
         </button>
@@ -852,11 +853,17 @@
     <p class="font-display italic text-ink-muted text-sm tracking-widest">JJ &amp; Shiny &bull; March 2027</p>
   </footer>
 
-  <!-- 自訂 Modal：通用確認對話框 -->
+  <!-- 自訂 Modal：通用確認與密碼二次驗證對話框 -->
   <div id="confirm-modal" class="hidden fixed inset-0 z-50 bg-ink/40 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-xl border border-stone-200 fade-in">
       <h3 id="confirm-modal-title" class="font-serif text-lg font-semibold text-ink mb-2">確認操作</h3>
-      <p id="confirm-modal-desc" class="text-sm text-ink-muted mb-5 leading-relaxed"></p>
+      <p id="confirm-modal-desc" class="text-sm text-ink-muted mb-4 leading-relaxed"></p>
+      <div id="confirm-modal-pwd-wrap" class="hidden mb-5">
+        <label for="confirm-modal-pwd-input" class="block text-xs font-medium text-ink mb-1.5">請重新輸入總召後台密碼以確認</label>
+        <input type="password" id="confirm-modal-pwd-input" placeholder="請輸入後台密碼"
+          onkeydown="if(event.key==='Enter') document.getElementById('confirm-modal-ok').click()"
+          class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-ivory text-sm tracking-widest outline-none focus:border-red-500 focus:ring-2 focus:ring-red-200" />
+      </div>
       <div class="flex justify-end gap-2">
         <button type="button" onclick="closeConfirmModal()" class="px-4 py-2 rounded-xl text-sm text-ink-muted hover:bg-parchment cursor-pointer">取消</button>
         <button type="button" id="confirm-modal-ok" class="px-5 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-sm font-medium cursor-pointer">確認</button>
@@ -868,7 +875,6 @@
     (function() {
       // =========================================================================
       // 【後端 API 網址】已自動填入您現有的 Google Apps Script 正式部署網址
-      // （只要用「管理部署作業 ➔ 建立新版本」更新 Code.gs，這個網址就永遠不會變！）
       // =========================================================================
       const GAS_API_URL = 'https://script.google.com/macros/s/AKfycbzFB6Y4VYBjfHOT_fil2PT5o0-6Ve39e8aYHo_DTdQmlUpEsh5MHCgV9R6Z7OZaTRMz/exec';
 
@@ -881,6 +887,7 @@
       // 雙語介面文字字典（中文 / English）
       const I18N = {
         zh: {
+          pageTitle: 'JJ & Shiny｜文傑 ＆ 鄭萱 116/03 訂婚與婚禮出席統計',
           coupleSub: '文傑 ＆ 鄭萱',
           tapZoom: '點擊放大',
           catZoom: '點擊放大',
@@ -892,7 +899,7 @@
           mapBtn: '開啟 Google 地圖導航',
           traffic: '交通資訊',
           formTitle: '填寫出席回覆',
-          formSub: '標示 * 為必填項目，感謝你的用心填寫',
+          formSubHtml: '標示 <span class="text-terracotta">*</span> 為必填項目，感謝你的用心填寫',
           name: '您的大名（全名）',
           namePh: '請填寫真實姓名',
           phone: '聯絡電話（手機）',
@@ -915,7 +922,7 @@
           blessing: '想對文傑＆鄭萱說的祝福',
           blessingPh: '歡迎留下想給我們的話或悄悄話！',
           submitBtn: '送出出席回覆',
-          submittingBtn: '寫入雲端中...',
+          submittingBtn: '表單提交中',
           successTitle: '已收到您的回覆',
           addCal: '加入行事曆（下載 .ics）',
           openMap: '開啟 Google 地圖',
@@ -925,10 +932,11 @@
           errSocial: '請填寫 IG 帳號或 FB 顯示名稱',
           errAddress: '選擇紙本喜帖時，請填寫含郵遞區號的收件地址',
           errGeneral: '送出時發生錯誤，請稍後再試',
-          toastSuccess: '出席回覆已成功送出並同步至試算表！',
+          toastSuccess: '出席回覆已成功送出！',
           toastCal: '已下載行事曆檔案，請開啟並加入行事曆'
         },
         en: {
+          pageTitle: 'JJ & Shiny | March 2027 Wedding RSVP',
           coupleSub: 'Wen-Chieh & Hsuan',
           tapZoom: 'Tap to Zoom',
           catZoom: 'Tap to Zoom',
@@ -940,7 +948,7 @@
           mapBtn: 'Open in Google Maps',
           traffic: 'Getting There',
           formTitle: 'RSVP Response',
-          formSub: 'Fields marked with * are required. Thank you!',
+          formSubHtml: 'Fields marked with <span class="text-terracotta">*</span> are required. Thank you!',
           name: 'Full Name',
           namePh: 'Please enter your full name',
           phone: 'Mobile Phone',
@@ -1114,6 +1122,16 @@
         return (I18N[currentLang] && I18N[currentLang][key]) || I18N.zh[key] || '';
       }
 
+      function setText(id, val) {
+        const el = document.getElementById(id);
+        if (el) el.textContent = val;
+      }
+
+      function setPlaceholder(id, val) {
+        const el = document.getElementById(id);
+        if (el) el.placeholder = val;
+      }
+
       // ==================== 與 Google Apps Script 後端 API 通訊 ====================
       async function apiGet(queryParams) {
         const qs = new URLSearchParams(queryParams).toString();
@@ -1240,7 +1258,6 @@
                 tryNext();
               }
             };
-            // 若社群 App 內建瀏覽器卡住超過 4.5 秒，自動切換下一個節點或伺服器備援
             timeoutId = setTimeout(tryNext, 4500);
             imgEl.src = nextSrc;
           } else {
@@ -1271,7 +1288,7 @@
         }
       }
 
-      // ==================== 語言切換（保留已填寫表單內容） ====================
+      // ==================== 語言切換（完整切換包含單選選項、按鈕與成功頁） ====================
       window.setLanguage = function(lang) {
         if (lang !== 'zh' && lang !== 'en') return;
         currentLang = lang;
@@ -1282,6 +1299,7 @@
       function updateLangButtons() {
         const btnZh = document.getElementById('btn-lang-zh');
         const btnEn = document.getElementById('btn-lang-en');
+        if (!btnZh || !btnEn) return;
         if (currentLang === 'zh') {
           btnZh.className = 'px-3.5 py-1 rounded-full text-xs font-medium transition cursor-pointer bg-sage text-white shadow-xs';
           btnEn.className = 'px-3.5 py-1 rounded-full text-xs font-medium transition cursor-pointer text-ink-muted hover:text-ink';
@@ -1294,6 +1312,7 @@
       // ==================== 表單渲染 ====================
       function renderRadioGroup(containerId, name, options, onChangeHandler, preserveValue) {
         const container = document.getElementById(containerId);
+        if (!container) return;
         let selectedIdx = 0;
         if (preserveValue) {
           const found = options.findIndex(o => o.value === preserveValue);
@@ -1321,6 +1340,7 @@
         const prevAttendance = preserveSelections ? getRadioVal('attendance') : '';
         const prevInvite = preserveSelections ? getRadioVal('inviteMethod') : '';
 
+        document.title = t('pageTitle');
         updateLangButtons();
 
         const previewBanner = document.getElementById('admin-preview-banner');
@@ -1328,63 +1348,75 @@
           previewBanner.classList.toggle('hidden', !isAdminPreviewing);
         }
 
-        document.getElementById('hero-couple-sub').textContent = t('coupleSub');
-        document.getElementById('lbl-tap-zoom').textContent = t('tapZoom');
-        document.getElementById('lbl-cat-zoom').textContent = t('catZoom');
-        document.getElementById('lightbox-hint').textContent = t('lightboxHint');
+        setText('hero-couple-sub', t('coupleSub'));
+        setText('lbl-tap-zoom', t('tapZoom'));
+        setText('lbl-cat-zoom', t('catZoom'));
+        setText('lightbox-hint', t('lightboxHint'));
 
-        document.getElementById('svg-event-date').textContent = cfg.svgDate;
-        document.getElementById('svg-event-place').textContent = evTxt.svgPlace;
-        document.getElementById('polaroid-caption-left').textContent = evTxt.polaroidCaption;
-        document.getElementById('hero-title').textContent = evTxt.title;
-        document.getElementById('hero-intro').textContent = evTxt.intro;
+        setText('svg-event-date', cfg.svgDate);
+        setText('svg-event-place', evTxt.svgPlace);
+        setText('polaroid-caption-left', evTxt.polaroidCaption);
+        setText('hero-title', evTxt.title);
+        setText('hero-intro', evTxt.intro);
 
-        document.getElementById('lbl-event-info-title').textContent = t('eventInfoTitle');
-        document.getElementById('lbl-date').textContent = t('date');
-        document.getElementById('lbl-time').textContent = t('time');
-        document.getElementById('lbl-location').textContent = t('location');
-        document.getElementById('lbl-map-btn').textContent = t('mapBtn');
-        document.getElementById('lbl-traffic').textContent = t('traffic');
+        setText('lbl-event-info-title', t('eventInfoTitle'));
+        setText('lbl-date', t('date'));
+        setText('lbl-time', t('time'));
+        setText('lbl-location', t('location'));
+        setText('lbl-map-btn', t('mapBtn'));
+        setText('lbl-traffic', t('traffic'));
 
-        document.getElementById('info-date').textContent = evTxt.dateText;
-        document.getElementById('info-time').textContent = evTxt.timeText;
-        document.getElementById('info-location').textContent = evTxt.locationText;
-        document.getElementById('info-map-link').href = cfg.mapUrl;
-        document.getElementById('success-map-link').href = cfg.mapUrl;
-        document.getElementById('info-traffic').innerHTML = evTxt.trafficHtml;
-        document.getElementById('info-deadline-note').textContent = evTxt.deadlineNote;
+        setText('info-date', evTxt.dateText);
+        setText('info-time', evTxt.timeText);
+        setText('info-location', evTxt.locationText);
+        const infoMap = document.getElementById('info-map-link');
+        if (infoMap) infoMap.href = cfg.mapUrl;
+        const successMap = document.getElementById('success-map-link');
+        if (successMap) successMap.href = cfg.mapUrl;
+        const infoTraffic = document.getElementById('info-traffic');
+        if (infoTraffic) infoTraffic.innerHTML = evTxt.trafficHtml;
+        setText('info-deadline-note', evTxt.deadlineNote);
 
-        document.getElementById('lbl-form-title').textContent = t('formTitle');
-        document.getElementById('lbl-form-sub').textContent = t('formSub');
-        document.getElementById('lbl-name').textContent = t('name');
-        document.getElementById('field-name').placeholder = t('namePh');
-        document.getElementById('lbl-phone').textContent = t('phone');
-        document.getElementById('field-phone').placeholder = t('phonePh');
-        document.getElementById('lbl-social').textContent = t('social');
-        document.getElementById('field-social').placeholder = t('socialPh');
-        document.getElementById('lbl-relation').textContent = t('relation');
-        document.getElementById('lbl-attendance').textContent = t('attendance');
-        document.getElementById('lbl-headcount').textContent = t('headcount');
-        document.getElementById('lbl-children').textContent = t('children');
-        document.getElementById('lbl-vegetarian').textContent = t('vegetarian');
-        document.getElementById('lbl-parking-title').textContent = t('parkingTitle');
-        document.getElementById('lbl-optional-1').textContent = t('optional');
-        document.getElementById('lbl-parking-desc').textContent = t('parkingDesc');
-        document.getElementById('field-parking').placeholder = t('parkingPh');
-        document.getElementById('lbl-invite').textContent = t('invite');
-        document.getElementById('lbl-address').textContent = t('address');
-        document.getElementById('field-address').placeholder = t('addressPh');
-        document.getElementById('lbl-cat-quote').textContent = t('catQuote');
-        document.getElementById('lbl-blessing').textContent = t('blessing');
-        document.getElementById('lbl-optional-2').textContent = t('optional');
-        document.getElementById('field-blessing').placeholder = t('blessingPh');
-        document.getElementById('lbl-submit-btn').textContent = t('submitBtn');
-        document.getElementById('lbl-success-title').textContent = t('successTitle');
-        document.getElementById('lbl-add-cal').textContent = t('addCal');
-        document.getElementById('lbl-open-map').textContent = t('openMap');
-        document.getElementById('lbl-submit-another').textContent = t('submitAnother');
+        setText('lbl-form-title', t('formTitle'));
+        const formSubEl = document.getElementById('lbl-form-sub');
+        if (formSubEl) formSubEl.innerHTML = t('formSubHtml');
 
-        if (configLoaded) {
+        setText('lbl-name', t('name'));
+        setPlaceholder('field-name', t('namePh'));
+        setText('lbl-phone', t('phone'));
+        setPlaceholder('field-phone', t('phonePh'));
+        setText('lbl-social', t('social'));
+        setPlaceholder('field-social', t('socialPh'));
+        setText('lbl-relation', t('relation'));
+        setText('lbl-attendance', t('attendance'));
+        setText('lbl-headcount', t('headcount'));
+        setText('lbl-children', t('children'));
+        setText('lbl-vegetarian', t('vegetarian'));
+        setText('lbl-parking-title', t('parkingTitle'));
+        setText('lbl-optional-1', t('optional'));
+        setText('lbl-parking-desc', t('parkingDesc'));
+        setPlaceholder('field-parking', t('parkingPh'));
+        setText('lbl-invite', t('invite'));
+        setText('lbl-address', t('address'));
+        setPlaceholder('field-address', t('addressPh'));
+        setText('lbl-cat-quote', t('catQuote'));
+        setText('lbl-blessing', t('blessing'));
+        setText('lbl-optional-2', t('optional'));
+        setPlaceholder('field-blessing', t('blessingPh'));
+
+        const submitBtn = document.getElementById('btn-submit-rsvp');
+        if (submitBtn && !submitBtn.disabled) {
+          setText('lbl-submit-btn', t('submitBtn'));
+        }
+
+        // 同步更新成功頁文案（即使賓客在成功頁切換語言也會即時轉換）
+        setText('lbl-success-title', t('successTitle'));
+        setText('success-message-text', evTxt.thankYou);
+        setText('lbl-add-cal', t('addCal'));
+        setText('lbl-open-map', t('openMap'));
+        setText('lbl-submit-another', t('submitAnother'));
+
+        if (configLoaded && !preserveSelections) {
           setupCarouselPhotos();
           setupCatPhotoFrame();
         }
@@ -1438,7 +1470,7 @@
           nextBtn.classList.add('hidden');
           dotsWrap.classList.add('hidden');
           zoomBtn.classList.add('hidden');
-          document.getElementById('film-counter-badge').textContent = 'FILM 116-03';
+          setText('film-counter-badge', 'FILM 116-03');
           return;
         }
 
@@ -1495,7 +1527,7 @@
         }
         const curStr = String(carouselIndex + 1).padStart(2, '0');
         const totStr = String(carouselPhotos.length).padStart(2, '0');
-        document.getElementById('film-counter-badge').textContent = `FILM ${curStr} / ${totStr}`;
+        setText('film-counter-badge', `FILM ${curStr} / ${totStr}`);
       }
 
       window.stepCarousel = function(delta) {
@@ -1568,7 +1600,7 @@
         const imgEl = document.getElementById('lightbox-img');
         const prevBtn = document.getElementById('lightbox-prev');
         const nextBtn = document.getElementById('lightbox-next');
-        document.getElementById('lightbox-counter').textContent = `${lightboxIndex + 1} / ${lightboxList.length}`;
+        setText('lightbox-counter', `${lightboxIndex + 1} / ${lightboxList.length}`);
         prevBtn.classList.toggle('hidden', lightboxList.length <= 1);
         nextBtn.classList.toggle('hidden', lightboxList.length <= 1);
         imgEl.style.opacity = '0.35';
@@ -1679,15 +1711,21 @@
         };
 
         const btn = document.getElementById('btn-submit-rsvp');
+        const arrowEl = document.getElementById('lbl-submit-arrow');
         btn.disabled = true;
-        btn.innerHTML = `<span>${escapeHtml(t('submittingBtn'))}</span>`;
+        setText('lbl-submit-btn', t('submittingBtn'));
+        if (arrowEl) arrowEl.classList.add('hidden');
 
         try {
           const res = await apiPost('submitRsvp', { payload });
           if (res && res.success) {
             document.getElementById('rsvp-form-section').classList.add('hidden');
             const evTxt = EVENTS[currentEvent][currentLang] || EVENTS[currentEvent].zh;
-            document.getElementById('success-message-text').textContent = evTxt.thankYou;
+            setText('lbl-success-title', t('successTitle'));
+            setText('success-message-text', evTxt.thankYou);
+            setText('lbl-add-cal', t('addCal'));
+            setText('lbl-open-map', t('openMap'));
+            setText('lbl-submit-another', t('submitAnother'));
             document.getElementById('rsvp-success-section').classList.remove('hidden');
             window.scrollTo({ top: 0, behavior: 'smooth' });
             showToast(t('toastSuccess'), 'success');
@@ -1698,7 +1736,8 @@
           showToast(err.message || t('errGeneral'), 'error');
         } finally {
           btn.disabled = false;
-          btn.innerHTML = `<span>${escapeHtml(t('submitBtn'))}</span><span>➔</span>`;
+          setText('lbl-submit-btn', t('submitBtn'));
+          if (arrowEl) arrowEl.classList.remove('hidden');
         }
       });
 
@@ -1782,7 +1821,7 @@
             document.getElementById('guest-view').classList.add('hidden');
             document.getElementById('admin-login-gate').classList.add('hidden');
             document.getElementById('admin-view').classList.remove('hidden');
-            document.getElementById('db-status-badge').textContent = `已同步最新資料（共 ${rsvpList.length} 筆）`;
+            setText('db-status-badge', `已同步最新資料（共 ${rsvpList.length} 筆）`);
             updateShareUrls();
             populateSettingsInputs();
             window.switchAdminTab('dashboard');
@@ -1809,19 +1848,18 @@
       };
 
       window.refreshFromSheet = async function() {
-        const badge = document.getElementById('db-status-badge');
-        badge.textContent = '同步中...';
+        setText('db-status-badge', '同步中...');
         try {
           const res = await apiPost('verifyAndLoadAdmin', { password: verifiedAdminPassword });
           if (res && res.success) {
             rsvpList = res.rsvps || [];
             if (res.settings) appSettings = res.settings;
-            badge.textContent = `已同步最新資料（共 ${rsvpList.length} 筆）`;
+            setText('db-status-badge', `已同步最新資料（共 ${rsvpList.length} 筆）`);
             refreshAdminViews();
             showToast('已更新最新試算表資料', 'success');
           }
         } catch (err) {
-          badge.textContent = '同步失敗';
+          setText('db-status-badge', '同步失敗');
           showToast('同步失敗，請稍後再試', 'error');
         }
       };
@@ -1872,11 +1910,15 @@
           { label: '總回覆組數', val: list.length, unit: '組', color: 'text-ink' },
           { label: '確定出席總人數', val: totalHeadcount, unit: '人', color: 'text-sage' },
           { label: '素食總數', val: totalVeg, unit: '份', color: 'text-sage-light' },
-          { label: '兒童座椅總數', val: totalChild, unit: '張', color: 'text-terracotta' },
-          { label: '台北場車位登記', val: parkingRequests, unit: '筆', color: 'text-sea' },
+          { label: '兒童座椅總數', val: totalChild, unit: '張', color: 'text-terracotta' }
+        ];
+        if (dashboardScope !== 'kaohsiung') {
+          kpis.push({ label: '台北場車位登記', val: parkingRequests, unit: '筆', color: 'text-sea' });
+        }
+        kpis.push(
           { label: '紙本喜帖待寄', val: paperInvites, unit: '份', color: 'text-terracotta-dark' },
           { label: '無法出席祝福', val: notAttendingCount, unit: '組', color: 'text-ink-muted' }
-        ];
+        );
 
         document.getElementById('kpi-grid').innerHTML = kpis.map(k => `
           <div class="bg-white rounded-2xl border border-stone-200/80 p-4 shadow-xs">
@@ -1893,7 +1935,7 @@
 
         const attCounts = {};
         list.forEach(r => {
-          const prefix = r.event === 'taipei' ? '[台北] ' : '[高雄] ';
+          const prefix = dashboardScope === 'all' ? (r.event === 'taipei' ? '[台北] ' : '[高雄] ') : '';
           const label = prefix + (r.attendance || '未填寫');
           attCounts[label] = (attCounts[label] || 0) + 1;
         });
@@ -1923,23 +1965,91 @@
         }).join('');
       }
 
-      // ==================== 賓客名單明細 ====================
-      const FILTER_CHIPS = [
-        { id: 'all', label: '全部' },
-        { id: 'attending', label: '確定出席' },
-        { id: 'paper', label: '需紙本喜帖' },
-        { id: 'veg', label: '需素食' },
-        { id: 'parking', label: '台北場車位登記' },
-        { id: 'absent', label: '無法出席' }
-      ];
+      // ==================== 賓客名單明細（依台北／高雄場動態切換專屬篩選按鈕） ====================
+      function getFilterChipsForEvent(evFilter) {
+        if (evFilter === 'taipei') {
+          return [
+            { id: 'all', label: '全部' },
+            { id: 'attending', label: '確定出席' },
+            { id: 'tp_both', label: '儀式＋茶點都出席' },
+            { id: 'tp_ceremony', label: '僅參加訂婚儀式' },
+            { id: 'tp_party', label: '僅參加茶點派對' },
+            { id: 'absent', label: '無法出席' },
+            { id: 'parking', label: '台北場車位登記' },
+            { id: 'veg', label: '需素食' },
+            { id: 'paper', label: '需紙本喜帖' }
+          ];
+        }
+        if (evFilter === 'kaohsiung') {
+          return [
+            { id: 'all', label: '全部' },
+            { id: 'attending', label: '確定出席' },
+            { id: 'kh_both', label: '證婚＋午宴都出席' },
+            { id: 'kh_ceremony', label: '僅參加戶外證婚' },
+            { id: 'kh_banquet', label: '僅參加倉庫午宴' },
+            { id: 'absent', label: '無法出席' },
+            { id: 'veg', label: '需素食' },
+            { id: 'paper', label: '需紙本喜帖' }
+          ];
+        }
+        return [
+          { id: 'all', label: '全部' },
+          { id: 'attending', label: '確定出席' },
+          { id: 'both_all', label: '全程都出席（儀式＋餐會）' },
+          { id: 'ceremony_only', label: '僅參加儀式／證婚' },
+          { id: 'meal_only', label: '僅參加茶點／午宴' },
+          { id: 'absent', label: '無法出席' },
+          { id: 'paper', label: '需紙本喜帖' },
+          { id: 'veg', label: '需素食' },
+          { id: 'parking', label: '台北場車位登記' }
+        ];
+      }
+
+      function matchesGuestChip(r, chipId) {
+        const att = String(r.attendance || '');
+        if (chipId === 'all') return true;
+        if (chipId === 'attending') return !!r.attending;
+        if (chipId === 'absent') return !r.attending;
+        if (chipId === 'tp_both') return r.event === 'taipei' && att.includes('一定準時出席');
+        if (chipId === 'tp_ceremony') return r.event === 'taipei' && att.includes('僅參加 10:00');
+        if (chipId === 'tp_party') return r.event === 'taipei' && att.includes('僅參加 12:00');
+        if (chipId === 'kh_both') return r.event === 'kaohsiung' && att.includes('一定準時出席');
+        if (chipId === 'kh_ceremony') return r.event === 'kaohsiung' && att.includes('僅參加 10:00');
+        if (chipId === 'kh_banquet') return r.event === 'kaohsiung' && att.includes('僅參加 12:00');
+        if (chipId === 'both_all') return att.includes('一定準時出席');
+        if (chipId === 'ceremony_only') return att.includes('僅參加 10:00');
+        if (chipId === 'meal_only') return att.includes('僅參加 12:00');
+        if (chipId === 'paper') return (r.inviteMethod || '').includes('需要紙本喜帖');
+        if (chipId === 'veg') return (Number(r.vegetarian) || 0) > 0;
+        if (chipId === 'parking') return r.event === 'taipei' && !!(r.parkingNote && r.parkingNote.trim());
+        return true;
+      }
+
+      window.handleGuestEventFilterChange = function() {
+        const evFilter = document.getElementById('guest-event-filter').value;
+        const chips = getFilterChipsForEvent(evFilter);
+        if (!chips.some(c => c.id === guestFilterChip)) {
+          guestFilterChip = 'all';
+        }
+        renderGuestFilterChips();
+        renderGuestTable();
+      };
 
       function renderGuestFilterChips() {
+        const evFilter = document.getElementById('guest-event-filter').value;
+        const chips = getFilterChipsForEvent(evFilter);
+        const eventScopedList = evFilter === 'all' ? rsvpList : rsvpList.filter(r => r.event === evFilter);
+
         const wrap = document.getElementById('guest-filter-chips');
-        wrap.innerHTML = FILTER_CHIPS.map(c => {
+        wrap.innerHTML = chips.map(c => {
+          const count = eventScopedList.filter(r => matchesGuestChip(r, c.id)).length;
           const activeCls = guestFilterChip === c.id
             ? 'bg-sage text-white shadow-xs'
             : 'bg-white border border-stone-200 text-ink-muted hover:bg-parchment';
-          return `<button type="button" data-chip="${c.id}" onclick="handleFilterChipClick(this)" class="px-3.5 py-1.5 rounded-full text-xs font-medium transition cursor-pointer ${activeCls}">${c.label}</button>`;
+          const countBadgeCls = guestFilterChip === c.id
+            ? 'bg-white/25 text-white'
+            : 'bg-parchment text-ink-soft';
+          return `<button type="button" data-chip="${c.id}" onclick="handleFilterChipClick(this)" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium transition cursor-pointer ${activeCls}"><span>${c.label}</span><span class="px-1.5 py-0.2 rounded-full text-[10px] ${countBadgeCls}">${count}</span></button>`;
         }).join('');
       }
 
@@ -1958,13 +2068,9 @@
 
         const filtered = rsvpList.filter(r => {
           if (evFilter !== 'all' && r.event !== evFilter) return false;
-          if (guestFilterChip === 'attending' && !r.attending) return false;
-          if (guestFilterChip === 'absent' && r.attending) return false;
-          if (guestFilterChip === 'paper' && !(r.inviteMethod || '').includes('需要紙本喜帖')) return false;
-          if (guestFilterChip === 'veg' && !((Number(r.vegetarian) || 0) > 0)) return false;
-          if (guestFilterChip === 'parking' && !(r.event === 'taipei' && r.parkingNote && r.parkingNote.trim())) return false;
+          if (!matchesGuestChip(r, guestFilterChip)) return false;
           if (q) {
-            const hay = `${r.name} ${r.phone} ${r.social} ${r.parkingNote} ${r.address} ${r.relation}`.toLowerCase();
+            const hay = `${r.name} ${r.phone} ${r.social} ${r.parkingNote} ${r.address} ${r.relation} ${r.attendance}`.toLowerCase();
             if (!hay.includes(q)) return false;
           }
           return true;
@@ -2216,24 +2322,59 @@
         showToast(`已匯出 ${filename}`, 'success');
       };
 
-      // ==================== 刪除確認對話框 ====================
+      // ==================== 確認與密碼二次驗證對話框 ====================
       let pendingConfirmAction = null;
+      let pendingRequirePassword = false;
 
-      function openConfirmModal(title, desc, onConfirm) {
-        document.getElementById('confirm-modal-title').textContent = title;
-        document.getElementById('confirm-modal-desc').textContent = desc;
+      function openConfirmModal(title, desc, onConfirm, options = {}) {
+        setText('confirm-modal-title', title);
+        setText('confirm-modal-desc', desc);
+        setText('confirm-modal-ok', options.okText || '確認');
         pendingConfirmAction = onConfirm;
+        pendingRequirePassword = !!options.requirePassword;
+
+        const pwdWrap = document.getElementById('confirm-modal-pwd-wrap');
+        const pwdInput = document.getElementById('confirm-modal-pwd-input');
+        pwdInput.value = '';
+        pwdWrap.classList.toggle('hidden', !pendingRequirePassword);
+
         document.getElementById('confirm-modal').classList.remove('hidden');
+        if (pendingRequirePassword) {
+          setTimeout(() => pwdInput.focus(), 80);
+        }
       }
 
       window.closeConfirmModal = function() {
         document.getElementById('confirm-modal').classList.add('hidden');
+        document.getElementById('confirm-modal-pwd-input').value = '';
         pendingConfirmAction = null;
+        pendingRequirePassword = false;
       };
 
       document.getElementById('confirm-modal-ok').addEventListener('click', () => {
-        if (pendingConfirmAction) pendingConfirmAction();
-        window.closeConfirmModal();
+        if (!pendingConfirmAction) return window.closeConfirmModal();
+        if (pendingRequirePassword) {
+          const pwdInput = document.getElementById('confirm-modal-pwd-input');
+          const enteredPwd = pwdInput.value.trim();
+          if (!enteredPwd) {
+            showToast('請輸入總召後台密碼', 'error');
+            pwdInput.focus();
+            return;
+          }
+          if (enteredPwd !== verifiedAdminPassword) {
+            showToast('密碼不正確，無法執行清除', 'error');
+            pwdInput.value = '';
+            pwdInput.focus();
+            return;
+          }
+          const action = pendingConfirmAction;
+          window.closeConfirmModal();
+          action(enteredPwd);
+        } else {
+          const action = pendingConfirmAction;
+          window.closeConfirmModal();
+          action();
+        }
       });
 
       window.promptDeleteRecord = function(eventType, rowNumber, name) {
@@ -2249,24 +2390,29 @@
           } catch (err) {
             showToast('刪除失敗', 'error');
           }
-        });
+        }, { okText: '確認刪除' });
       };
 
       window.promptClearAllData = function() {
-        openConfirmModal('清除所有回覆資料', '確定要清空兩場試算表中的所有賓客回覆並重置最新欄位表頭嗎？（不會刪除您的婚紗照設定）', async () => {
-          try {
-            const res = await apiPost('clearAllRsvps', { password: verifiedAdminPassword });
-            if (res && res.success) {
-              rsvpList = [];
-              refreshAdminViews();
-              showToast('已清空試算表回覆資料', 'success');
-            } else {
-              showToast((res && res.message) || '清除失敗', 'error');
+        openConfirmModal(
+          '清除所有回覆資料',
+          '確定要清空兩場試算表中的所有賓客回覆並重置最新欄位表頭嗎？此動作無法復原（不會刪除您的婚紗照設定）。',
+          async (confirmedPwd) => {
+            try {
+              const res = await apiPost('clearAllRsvps', { password: confirmedPwd });
+              if (res && res.success) {
+                rsvpList = [];
+                refreshAdminViews();
+                showToast('已清空試算表回覆資料', 'success');
+              } else {
+                showToast((res && res.message) || '清除失敗', 'error');
+              }
+            } catch (err) {
+              showToast('清除失敗', 'error');
             }
-          } catch (err) {
-            showToast('清除失敗', 'error');
-          }
-        });
+          },
+          { requirePassword: true, okText: '驗證密碼並清除' }
+        );
       };
 
       // ==================== 共用工具函式 ====================
