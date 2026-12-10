@@ -603,16 +603,45 @@
       </div>
       <p class="font-display italic text-terracotta tracking-widest uppercase text-sm mb-1">Thank You</p>
       <h3 id="lbl-success-title" class="font-serif text-2xl font-semibold text-ink mb-4">已收到您的回覆</h3>
-      <p id="success-message-text" class="text-sm sm:text-base text-ink-muted leading-loose max-w-md mx-auto mb-7"></p>
+      <p id="success-message-text" class="text-sm sm:text-base text-ink-muted leading-loose max-w-md mx-auto mb-6"></p>
 
-      <div class="flex flex-col sm:flex-row items-center justify-center gap-3 mb-6">
-        <button type="button" onclick="downloadICS()"
-          class="w-full sm:w-auto px-5 py-3 rounded-xl bg-sage hover:bg-sage-dark text-white text-sm font-medium transition flex items-center justify-center gap-2 shadow-sm cursor-pointer">
-          <span>📅</span>
-          <span id="lbl-add-cal">加入行事曆（下載 .ics）</span>
-        </button>
+      <!-- 一鍵直連行事曆 App 區塊（自動依出席時段帶入時間，無法到場時自動隱藏） -->
+      <div id="success-calendar-box" class="rounded-2xl bg-ivory/90 border border-stone-200/80 p-4 sm:p-5 max-w-md mx-auto mb-5 space-y-3">
+        <!-- 從 LINE 切換至 Safari 後顯示的引導提示 -->
+        <div id="cal-safari-ready-banner" class="hidden px-3 py-2 rounded-xl bg-sage-pale text-sage-dark text-xs font-medium leading-relaxed">
+          <span id="lbl-cal-safari-ready">已切換至 Safari！點一下下方「加入 Apple 行事曆」即可直接加入您的 iPhone 行事曆。</span>
+        </div>
+        <div>
+          <p id="lbl-cal-box-title" class="font-serif text-sm sm:text-base font-semibold text-ink">一鍵加入行事曆</p>
+          <p id="lbl-cal-box-sub" class="text-xs text-ink-soft mt-0.5">選擇您習慣的行事曆 App，點選後直接儲存即可</p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <!-- Google 日曆：原生連結直接喚起 Google Calendar App 或網頁預填儲存 -->
+          <a id="btn-google-cal" href="#" target="_blank" rel="noopener noreferrer"
+            class="w-full px-4 py-3 rounded-xl bg-sage hover:bg-sage-dark text-white text-sm font-medium transition flex items-center justify-center gap-2 shadow-sm">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="18" rx="3" />
+              <line x1="16" y1="2" x2="16" y2="6" />
+              <line x1="8" y1="2" x2="8" y2="6" />
+              <line x1="3" y1="10" x2="21" y2="10" />
+              <path d="M9 15l2 2 4-4" />
+            </svg>
+            <span id="lbl-add-google-cal">加入 Google 日曆</span>
+          </a>
+          <!-- Apple / iOS 行事曆：直接喚起系統加入行事曆視窗（於 LINE 內自動引導切換 Safari） -->
+          <button type="button" id="btn-apple-cal" onclick="addToAppleCalendar()"
+            class="w-full px-4 py-3 rounded-xl bg-ink hover:bg-stone-800 text-white text-sm font-medium transition flex items-center justify-center gap-2 shadow-sm cursor-pointer">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.78-.96 2.84 1.04.08 2.09-.52 2.72-1.3z" />
+            </svg>
+            <span id="lbl-add-apple-cal">加入 Apple 行事曆</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-center mb-6">
         <a id="success-map-link" href="#" target="_blank" rel="noopener noreferrer"
-          class="w-full sm:w-auto px-5 py-3 rounded-xl bg-parchment hover:bg-stone-200 text-ink text-sm font-medium transition flex items-center justify-center gap-2">
+          class="w-full sm:w-auto px-6 py-3 rounded-xl bg-parchment hover:bg-stone-200 text-ink text-sm font-medium transition flex items-center justify-center gap-2">
           <span>📍</span>
           <span id="lbl-open-map">開啟 Google 地圖</span>
         </a>
@@ -892,6 +921,25 @@
     </div>
   </div>
 
+  <!-- 自訂 Modal：IG / FB 內建瀏覽器加入 Apple 行事曆引導提示 -->
+  <div id="calendar-help-modal" class="hidden fixed inset-0 z-50 bg-ink/45 backdrop-blur-xs flex items-center justify-center p-4" onclick="if(event.target===this) closeCalendarHelpModal()">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-xl border border-stone-200 fade-in text-center space-y-4">
+      <div class="w-12 h-12 mx-auto rounded-2xl bg-sage-pale text-sage flex items-center justify-center text-xl">📅</div>
+      <h3 id="cal-modal-title" class="font-serif text-lg font-semibold text-ink">改用 Safari 或 Google 日曆</h3>
+      <p id="cal-modal-desc" class="text-xs sm:text-sm text-ink-muted leading-relaxed whitespace-pre-line"></p>
+      <div class="flex flex-col gap-2 pt-1">
+        <a id="cal-modal-google-link" href="#" target="_blank" rel="noopener noreferrer" onclick="closeCalendarHelpModal()"
+          class="w-full py-2.5 px-4 rounded-xl bg-sage hover:bg-sage-dark text-white text-sm font-medium transition">
+          <span id="cal-modal-google-btn">直接加入 Google 日曆</span>
+        </a>
+        <button type="button" id="cal-modal-close-btn" onclick="closeCalendarHelpModal()"
+          class="w-full py-2.5 px-4 rounded-xl bg-parchment hover:bg-stone-200 text-ink-muted text-sm font-medium transition cursor-pointer">
+          我知道了
+        </button>
+      </div>
+    </div>
+  </div>
+
   <script>
     (function() {
       // =========================================================================
@@ -899,15 +947,20 @@
       // =========================================================================
       const GAS_API_URL = 'https://script.google.com/macros/s/AKfycbzFB6Y4VYBjfHOT_fil2PT5o0-6Ve39e8aYHo_DTdQmlUpEsh5MHCgV9R6Z7OZaTRMz/exec';
 
-      // 解析網址參數（?event=taipei / ?event=kaohsiung / ?mode=admin）
+      // 解析網址參數（?event=taipei / ?event=kaohsiung / ?mode=admin / ?lang=en / ?cal=apple）
       const urlParams = new URLSearchParams(window.location.search);
       const paramEvent = (urlParams.get('event') || '').trim().toLowerCase();
       const paramMode = (urlParams.get('mode') || '').trim().toLowerCase();
+      const paramLang = (urlParams.get('lang') || '').trim().toLowerCase();
+      const paramCal = (urlParams.get('cal') || '').trim().toLowerCase();
+      const paramSlot = (urlParams.get('slot') || '').trim().toLowerCase();
       const isAdminEntry = paramMode === 'admin';
 
       // ==================== 應用程式狀態 ====================
       let currentEvent = (paramEvent === 'kaohsiung') ? 'kaohsiung' : 'taipei';
-      let currentLang = 'zh';
+      let currentLang = (paramLang === 'en') ? 'en' : 'zh';
+      let lastSubmittedSlot = (paramSlot === 'ceremony' || paramSlot === 'party') ? paramSlot : 'full';
+      let lastSubmittedAttending = true;
       let isAdminPreview = false;
       let verifiedAdminPassword = '';
       let rsvpList = [];
@@ -976,7 +1029,17 @@
           submitBtn: '送出出席回覆',
           submittingBtn: '表單提交中',
           successTitle: '已收到您的回覆',
-          addCalBtn: '加入行事曆（下載 .ics）',
+          calBoxTitle: '一鍵加入行事曆',
+          calBoxSub: '選擇您習慣的行事曆 App，點選後直接儲存即可',
+          addGoogleCalBtn: '加入 Google 日曆',
+          addAppleCalBtn: '加入 Apple 行事曆',
+          calSafariReady: '已切換至 Safari！點一下下方「加入 Apple 行事曆」即可直接加入您的 iPhone 行事曆。',
+          calLineRedirectToast: '正在為您切換至 Safari 開啟 Apple 行事曆...',
+          calAppleOpenedToast: '已開啟行事曆活動，請於畫面中點選「加入」儲存！',
+          calInAppTitle: '使用 Safari 開啟即可加入 Apple 行事曆',
+          calInAppDesc: '此 App 內建瀏覽器會限制直接喚起 iPhone 行事曆。\n\n建議您點下方「直接加入 Google 日曆」，或點畫面角落選單「在外部瀏覽器（Safari）開啟」即可一鍵加入 Apple 行事曆！',
+          calInAppGoogleBtn: '直接加入 Google 日曆',
+          calInAppCloseBtn: '我知道了',
           openMapBtn: '開啟 Google 地圖',
           submitAnotherBtn: '幫其他親友再填寫一筆回覆',
           lightboxHint: '左右滑動或點擊箭頭切換照片・點擊空白處關閉',
@@ -1024,7 +1087,17 @@
           submitBtn: 'Submit RSVP',
           submittingBtn: 'Submitting...',
           successTitle: 'RSVP Received!',
-          addCalBtn: 'Add to Calendar (.ics)',
+          calBoxTitle: 'Add to Your Calendar',
+          calBoxSub: 'Choose your calendar app to save the event directly',
+          addGoogleCalBtn: 'Google Calendar',
+          addAppleCalBtn: 'Apple Calendar',
+          calSafariReady: 'Opened in Safari! Tap "Apple Calendar" below to add this event directly.',
+          calLineRedirectToast: 'Opening Safari to launch Apple Calendar...',
+          calAppleOpenedToast: 'Calendar prompt opened—tap Add to save!',
+          calInAppTitle: 'Open in Safari for Apple Calendar',
+          calInAppDesc: 'This in-app browser restricts launching Apple Calendar directly.\n\nTap "Use Google Calendar" below, or use the browser menu to "Open in Safari" to add it to Apple Calendar!',
+          calInAppGoogleBtn: 'Use Google Calendar',
+          calInAppCloseBtn: 'Got it',
           openMapBtn: 'Open Google Maps',
           submitAnotherBtn: 'Submit another RSVP for a friend or family member',
           lightboxHint: 'Swipe or use arrows to browse photos • Tap outside to close',
@@ -1047,8 +1120,14 @@
           ics: {
             start: '20270306T020000Z',
             end: '20270306T060000Z',
+            ceremonyEnd: '20270306T040000Z',
+            partyStart: '20270306T040000Z',
             summaryZh: '文傑 ＆ 鄭萱 訂婚儀式與山林茶點派對',
+            summaryCeremonyZh: '文傑 ＆ 鄭萱 訂婚儀式（石碇山林禮拜堂）',
+            summaryPartyZh: '文傑 ＆ 鄭萱 訂婚 After Party 山林茶點派對',
             summaryEn: 'JJ & Shiny Engagement Ceremony & Mountain After Party',
+            summaryCeremonyEn: 'JJ & Shiny Engagement Ceremony',
+            summaryPartyEn: 'JJ & Shiny Engagement After Party',
             location: '中崙教會基立溪營地 山林禮拜堂（新北市石碇區外按 15 號）',
             filename: 'JJ_Shiny_Taipei_Engagement_20270306.ics'
           },
@@ -1111,8 +1190,14 @@
           ics: {
             start: '20270313T020000Z',
             end: '20270313T060000Z',
+            ceremonyEnd: '20270313T030000Z',
+            partyStart: '20270313T040000Z',
             summaryZh: '文傑 ＆ 鄭萱 戶外草皮證婚與倉庫午宴',
+            summaryCeremonyZh: '文傑 ＆ 鄭萱 戶外草皮結婚儀式（橋頭糖廠）',
+            summaryPartyZh: '文傑 ＆ 鄭萱 婚禮倉庫午宴（橋頭糖廠物五倉庫）',
             summaryEn: 'JJ & Shiny Outdoor Lawn Wedding & Warehouse Luncheon',
+            summaryCeremonyEn: 'JJ & Shiny Outdoor Lawn Wedding Ceremony',
+            summaryPartyEn: 'JJ & Shiny Wedding Warehouse Luncheon',
             location: '橋頭糖廠百世莊園 物五草皮 ＆ 物五倉庫（825 高雄市橋頭區糖廠路 24 號物五倉庫）',
             filename: 'JJ_Shiny_Kaohsiung_Wedding_20270313.ics'
           },
@@ -1860,10 +1945,19 @@
         }
         setText('lbl-success-title', t('successTitle'));
         setText('success-message-text', evTxt.successMsg);
-        setText('lbl-add-cal', t('addCalBtn'));
+        setText('lbl-cal-box-title', t('calBoxTitle'));
+        setText('lbl-cal-box-sub', t('calBoxSub'));
+        setText('lbl-add-google-cal', t('addGoogleCalBtn'));
+        setText('lbl-add-apple-cal', t('addAppleCalBtn'));
+        setText('lbl-cal-safari-ready', t('calSafariReady'));
+        setText('cal-modal-title', t('calInAppTitle'));
+        setText('cal-modal-desc', t('calInAppDesc'));
+        setText('cal-modal-google-btn', t('calInAppGoogleBtn'));
+        setText('cal-modal-close-btn', t('calInAppCloseBtn'));
         setText('lbl-open-map', t('openMapBtn'));
         setText('lbl-submit-another', t('submitAnotherBtn'));
         setText('lightbox-hint', t('lightboxHint'));
+        updateCalendarLinks();
 
         // 場次專屬欄位切換
         document.getElementById('wrap-social').classList.toggle('hidden', currentEvent !== 'kaohsiung');
@@ -1954,6 +2048,19 @@
         try {
           const res = await apiPost('submitRsvp', { payload });
           if (res && res.success) {
+            lastSubmittedAttending = isAttending;
+            if (attendance.includes('僅參加 10:00')) {
+              lastSubmittedSlot = 'ceremony';
+            } else if (attendance.includes('僅參加 12:00')) {
+              lastSubmittedSlot = 'party';
+            } else {
+              lastSubmittedSlot = 'full';
+            }
+            updateCalendarLinks();
+            const calBox = document.getElementById('success-calendar-box');
+            if (calBox) calBox.classList.toggle('hidden', !isAttending);
+            const safariBanner = document.getElementById('cal-safari-ready-banner');
+            if (safariBanner) safariBanner.classList.add('hidden');
             document.getElementById('rsvp-form-section').classList.add('hidden');
             document.getElementById('rsvp-success-section').classList.remove('hidden');
             window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -1974,33 +2081,154 @@
         document.getElementById('field-headcount').value = 1;
         document.getElementById('field-children').value = 0;
         document.getElementById('field-vegetarian').value = 0;
+        lastSubmittedSlot = 'full';
+        lastSubmittedAttending = true;
+        const safariBanner = document.getElementById('cal-safari-ready-banner');
+        if (safariBanner) safariBanner.classList.add('hidden');
         document.getElementById('rsvp-success-section').classList.add('hidden');
         document.getElementById('rsvp-form-section').classList.remove('hidden');
         renderEventForm(false);
         window.scrollTo({ top: 0, behavior: 'smooth' });
       };
 
-      window.downloadICS = function() {
+      // ==================== 一鍵直連 Google 日曆與 Apple / iOS 行事曆 ====================
+      function getCalendarEventData() {
         const cfg = EVENTS[currentEvent] || EVENTS.taipei;
-        const summary = currentLang === 'en' ? cfg.ics.summaryEn : cfg.ics.summaryZh;
+        const isEn = currentLang === 'en';
+        let start = cfg.ics.start;
+        let end = cfg.ics.end;
+        let summary = isEn ? cfg.ics.summaryEn : cfg.ics.summaryZh;
+
+        if (lastSubmittedSlot === 'ceremony') {
+          end = cfg.ics.ceremonyEnd;
+          summary = isEn ? cfg.ics.summaryCeremonyEn : cfg.ics.summaryCeremonyZh;
+        } else if (lastSubmittedSlot === 'party') {
+          start = cfg.ics.partyStart;
+          summary = isEn ? cfg.ics.summaryPartyEn : cfg.ics.summaryPartyZh;
+        }
+
+        const evTxt = cfg[currentLang] || cfg.zh;
+        const trafficSummary = (evTxt.traffic && evTxt.traffic[0]) ? evTxt.traffic[0] : '';
+        const description = isEn
+          ? `JJ & Shiny (Wen-Chieh & Hsuan)\nTime: ${evTxt.time}\n${trafficSummary}\nMap: ${cfg.mapUrl}`
+          : `文傑 ＆ 鄭萱（JJ & Shiny）期待與你相見！\n時間：${evTxt.time}\n${trafficSummary}\n導航地圖：${cfg.mapUrl}`;
+
+        return {
+          start,
+          end,
+          summary,
+          location: cfg.ics.location,
+          description,
+          filename: cfg.ics.filename
+        };
+      }
+
+      function buildGoogleCalendarUrl(evData) {
+        const params = new URLSearchParams({
+          action: 'TEMPLATE',
+          text: evData.summary,
+          dates: `${evData.start}/${evData.end}`,
+          details: evData.description,
+          location: evData.location,
+          ctz: 'Asia/Taipei'
+        });
+        return `https://calendar.google.com/calendar/render?${params.toString()}`;
+      }
+
+      function escapeIcsText(str) {
+        return String(str || '')
+          .replace(/\\/g, '\\\\')
+          .replace(/\r?\n/g, '\\n')
+          .replace(/,/g, '\\,')
+          .replace(/;/g, '\\;');
+      }
+
+      function buildIcsContent(evData) {
+        const nowStamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d{3}Z$/, 'Z');
+        const uid = `jj-shiny-${currentEvent}-${lastSubmittedSlot}@wedding2027`;
         const lines = [
           'BEGIN:VCALENDAR',
           'VERSION:2.0',
           'PRODID:-//JJ & Shiny Wedding RSVP//EN',
+          'CALSCALE:GREGORIAN',
+          'METHOD:PUBLISH',
           'BEGIN:VEVENT',
-          `DTSTART:${cfg.ics.start}`,
-          `DTEND:${cfg.ics.end}`,
-          `SUMMARY:${summary}`,
-          `LOCATION:${cfg.ics.location}`,
-          'DESCRIPTION:JJ & Shiny (Wen-Chieh & Hsuan) March 2027',
+          `UID:${uid}`,
+          `DTSTAMP:${nowStamp}`,
+          `DTSTART:${evData.start}`,
+          `DTEND:${evData.end}`,
+          `SUMMARY:${escapeIcsText(evData.summary)}`,
+          `LOCATION:${escapeIcsText(evData.location)}`,
+          `DESCRIPTION:${escapeIcsText(evData.description)}`,
+          'BEGIN:VALARM',
+          'TRIGGER:-P1D',
+          'ACTION:DISPLAY',
+          `DESCRIPTION:${escapeIcsText(evData.summary)}`,
+          'END:VALARM',
+          'BEGIN:VALARM',
+          'TRIGGER:-PT2H',
+          'ACTION:DISPLAY',
+          `DESCRIPTION:${escapeIcsText(evData.summary)}`,
+          'END:VALARM',
           'END:VEVENT',
           'END:VCALENDAR'
         ];
-        const blob = new Blob([lines.join('\r\n')], { type: 'text/calendar;charset=utf-8' });
+        return lines.join('\r\n');
+      }
+
+      function updateCalendarLinks() {
+        const evData = getCalendarEventData();
+        const gcalUrl = buildGoogleCalendarUrl(evData);
+        const btnGoogle = document.getElementById('btn-google-cal');
+        if (btnGoogle) btnGoogle.href = gcalUrl;
+        const modalGoogle = document.getElementById('cal-modal-google-link');
+        if (modalGoogle) modalGoogle.href = gcalUrl;
+      }
+
+      window.closeCalendarHelpModal = function() {
+        const m = document.getElementById('calendar-help-modal');
+        if (m) m.classList.add('hidden');
+      };
+
+      window.addToAppleCalendar = function() {
+        const ua = navigator.userAgent || '';
+        const isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+        const isMac = /Macintosh/.test(ua) && !isIOS;
+        const isLine = /Line\//i.test(ua);
+        const isRestrictedInApp = /Instagram|FBAN|FBAV|FB_IAB|Twitter|Threads|MicroMessenger/i.test(ua);
+
+        // 1. iPhone 於 LINE 內建瀏覽器：自動透過 LINE 官方參數切換至 Safari，再一鍵喚起 iOS 原生行事曆
+        if (isIOS && isLine) {
+          showToast(t('calLineRedirectToast'), 'success');
+          const targetUrl = `${getCurrentBaseUrl()}?event=${currentEvent}&lang=${currentLang}&cal=apple&slot=${lastSubmittedSlot}&openExternalBrowser=1`;
+          window.location.href = targetUrl;
+          return;
+        }
+
+        // 2. iPhone 於 IG / FB 等限制型內建瀏覽器：彈出友善引導，可直接改按 Google 日曆或切換 Safari
+        if (isIOS && isRestrictedInApp) {
+          updateCalendarLinks();
+          const m = document.getElementById('calendar-help-modal');
+          if (m) m.classList.remove('hidden');
+          return;
+        }
+
+        const evData = getCalendarEventData();
+        const icsContent = buildIcsContent(evData);
+
+        // 3. iOS Safari / macOS：直接透過 data:text/calendar 喚起系統原生「加入行事曆」授權與匯入視窗
+        if (isIOS || isMac) {
+          window.location.href = 'data:text/calendar;charset=utf-8,' + encodeURIComponent(icsContent);
+          showToast(t('calAppleOpenedToast'), 'success');
+          return;
+        }
+
+        // 4. Android / Windows 其他裝置：以系統行事曆開啟活動檔案
+        const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = cfg.ics.filename;
+        a.download = evData.filename;
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
@@ -2801,6 +3029,14 @@
       } else {
         renderEventForm(false);
         fetchPublicConfig();
+        // 若從 LINE 切換至 Safari 要加入 Apple 行事曆，直接顯示感謝頁與一鍵按鈕
+        if (paramCal === 'apple') {
+          document.getElementById('rsvp-form-section').classList.add('hidden');
+          document.getElementById('rsvp-success-section').classList.remove('hidden');
+          const safariBanner = document.getElementById('cal-safari-ready-banner');
+          if (safariBanner) safariBanner.classList.remove('hidden');
+          updateCalendarLinks();
+        }
       }
     })();
   </script>
