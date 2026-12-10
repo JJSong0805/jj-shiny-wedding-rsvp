@@ -3,10 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>JJ &amp; Shiny｜文傑 ＆ 鄭萱 116/03 訂婚與婚禮出席統計</title>
-  <!-- 社群分享預覽卡片（LINE / IG / Telegram / FB 分享時顯示精緻標題與簡介） -->
-  <meta property="og:title" content="JJ &amp; Shiny｜文傑 ＆ 鄭萱 116/03 訂婚與婚禮出席統計" />
-  <meta property="og:description" content="從石碇山林到橋頭糖廠，誠摯邀請生命中重要的你見證我們的幸福時刻 💌" />
+  <title>JJ &amp; Shiny｜文傑 ＆ 鄭萱 出席統計表單</title>
+  <meta name="description" content="誠摯邀請生命中重要的你，見證我們的幸福時刻，點此填寫出席回覆 💌" />
+  <!-- 社群分享預覽卡片（通用預設值；若要讓台北／高雄顯示各自專屬縮圖卡片，請於後台下載 taipei.html 與 kaohsiung.html 一併上傳至 GitHub） -->
+  <meta property="og:title" content="JJ &amp; Shiny｜文傑 ＆ 鄭萱 出席統計表單" />
+  <meta property="og:description" content="誠摯邀請生命中重要的你，見證我們的幸福時刻，點此填寫出席回覆 💌" />
   <meta property="og:type" content="website" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -752,20 +753,32 @@
       <div class="bg-white rounded-2xl border border-stone-200/80 p-5 sm:p-6 shadow-sm space-y-4">
         <h3 class="font-serif text-lg font-semibold text-ink">賓客專屬分享連結 ＆ 新人協作後台連結</h3>
         <p class="text-xs sm:text-sm text-ink-muted">以下連結皆可直接於 <strong>LINE、Instagram、Telegram、Facebook</strong> 一鍵開啟且不會出現 Google 警告條；賓客連結亦已完全隱藏後台入口。</p>
+        <div class="p-3.5 rounded-xl bg-sage-pale/60 border border-sage/25 text-xs text-sage-dark leading-relaxed">
+          💡 <strong>讓台北／高雄場顯示「各自獨立」的連結縮圖與文案：</strong><br/>
+          請點擊下方兩個下載按鈕取得 <code>taipei.html</code> 與 <code>kaohsiung.html</code>（會自動帶入您排好順序的第 1 張婚紗照當縮圖），上傳到 GitHub 與 <code>index.html</code> 同一層資料夾後，直接分享下方對應網址即可，兩場資訊完全不會互相曝光！
+        </div>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div class="p-4 rounded-xl bg-ivory border border-stone-200">
-            <p class="text-xs font-medium text-sage mb-1">03/06 台北訂婚場（私訊受邀專用）</p>
-            <div class="flex items-center gap-2 mt-2">
+          <div class="p-4 rounded-xl bg-ivory border border-stone-200 space-y-2.5">
+            <p class="text-xs font-medium text-sage">03/06 台北訂婚場（私訊受邀專用・獨立預覽縮圖）</p>
+            <div class="flex items-center gap-2">
               <input type="text" id="share-url-taipei" readonly class="flex-1 text-xs bg-white px-3 py-2 rounded-lg border border-stone-200 text-ink-muted" />
               <button type="button" onclick="copyShareUrl('taipei')" class="px-3.5 py-2 rounded-lg bg-sage hover:bg-sage-dark text-white text-xs font-medium shrink-0 cursor-pointer">複製</button>
             </div>
+            <button type="button" onclick="downloadEventEntryFile('taipei')"
+              class="w-full py-2 px-3 rounded-lg border border-sage/40 bg-white hover:bg-sage-pale text-sage-dark text-xs font-medium transition cursor-pointer">
+              ⬇ 下載台北場專屬預覽入口（taipei.html）
+            </button>
           </div>
-          <div class="p-4 rounded-xl bg-ivory border border-stone-200">
-            <p class="text-xs font-medium text-terracotta mb-1">03/13 高雄結婚場（私訊與公開貼文用）</p>
-            <div class="flex items-center gap-2 mt-2">
+          <div class="p-4 rounded-xl bg-ivory border border-stone-200 space-y-2.5">
+            <p class="text-xs font-medium text-terracotta">03/13 高雄結婚場（私訊與公開貼文用・獨立預覽縮圖）</p>
+            <div class="flex items-center gap-2">
               <input type="text" id="share-url-kaohsiung" readonly class="flex-1 text-xs bg-white px-3 py-2 rounded-lg border border-stone-200 text-ink-muted" />
               <button type="button" onclick="copyShareUrl('kaohsiung')" class="px-3.5 py-2 rounded-lg bg-terracotta hover:bg-terracotta-dark text-white text-xs font-medium shrink-0 cursor-pointer">複製</button>
             </div>
+            <button type="button" onclick="downloadEventEntryFile('kaohsiung')"
+              class="w-full py-2 px-3 rounded-lg border border-terracotta/40 bg-white hover:bg-terracotta-pale text-terracotta-dark text-xs font-medium transition cursor-pointer">
+              ⬇ 下載高雄場專屬預覽入口（kaohsiung.html）
+            </button>
           </div>
           <div class="md:col-span-2 p-4 rounded-xl bg-sea-pale/60 border border-sea/25 space-y-3">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
@@ -884,392 +897,423 @@
       const paramMode = (urlParams.get('mode') || '').trim().toLowerCase();
       const isAdminEntry = paramMode === 'admin';
 
-      // 雙語介面文字字典（中文 / English）
-      const I18N = {
-        zh: {
-          pageTitle: 'JJ & Shiny｜文傑 ＆ 鄭萱 116/03 訂婚與婚禮出席統計',
-          coupleSub: '文傑 ＆ 鄭萱',
-          tapZoom: '點擊放大',
-          catZoom: '點擊放大',
-          lightboxHint: '左右滑動或點擊箭頭切換照片・點擊空白處關閉',
-          eventInfoTitle: '活動資訊',
-          date: '日期',
-          time: '時間',
-          location: '地點',
-          mapBtn: '開啟 Google 地圖導航',
-          traffic: '交通資訊',
-          formTitle: '填寫出席回覆',
-          formSubHtml: '標示 <span class="text-terracotta">*</span> 為必填項目，感謝你的用心填寫',
-          name: '您的大名（全名）',
-          namePh: '請填寫真實姓名',
-          phone: '聯絡電話（手機）',
-          phonePh: '09xx-xxx-xxx',
-          social: 'IG 帳號或 FB 顯示名稱',
-          socialPh: '方便從公開貼文填寫的朋友相認聯繫',
-          relation: '與新人的關係',
-          attendance: '出席意願',
-          headcount: '出席總人數（含本人）',
-          children: '兒童人數（需兒童座椅）',
-          vegetarian: '素食人數',
-          parkingTitle: '交通備註（停車位登記）',
-          optional: '（選填）',
-          parkingDesc: '因禮拜堂停車位有限，如果同車人數有四人以上欲自行開車前往的人可以登記，我們會再通知是否有足夠車位。',
-          parkingPh: '例如：同車 4 人欲登記車位（可填寫同車親友姓名或車號）；搭公車免填',
-          invite: '喜帖寄送方式',
-          address: '紙本喜帖收件地址（含 3+2 或 3+3 郵遞區號）',
-          addressPh: '例如：11001 台北市信義區...',
-          catQuote: '「把你想對文傑與鄭萱說的祝福，寫在下方吧」',
-          blessing: '想對文傑＆鄭萱說的祝福',
-          blessingPh: '歡迎留下想給我們的話或悄悄話！',
-          submitBtn: '送出出席回覆',
-          submittingBtn: '表單提交中',
-          successTitle: '已收到您的回覆',
-          addCal: '加入行事曆（下載 .ics）',
-          openMap: '開啟 Google 地圖',
-          submitAnother: '幫其他親友再填寫一筆回覆',
-          errName: '請填寫您的大名',
-          errPhone: '請填寫聯絡電話（手機）',
-          errSocial: '請填寫 IG 帳號或 FB 顯示名稱',
-          errAddress: '選擇紙本喜帖時，請填寫含郵遞區號的收件地址',
-          errGeneral: '送出時發生錯誤，請稍後再試',
-          toastSuccess: '出席回覆已成功送出！',
-          toastCal: '已下載行事曆檔案，請開啟並加入行事曆'
-        },
-        en: {
-          pageTitle: 'JJ & Shiny | March 2027 Wedding RSVP',
-          coupleSub: 'Wen-Chieh & Hsuan',
-          tapZoom: 'Tap to Zoom',
-          catZoom: 'Tap to Zoom',
-          lightboxHint: 'Swipe or use arrows to browse photos • Tap outside to close',
-          eventInfoTitle: 'Event Details',
-          date: 'Date',
-          time: 'Time',
-          location: 'Venue',
-          mapBtn: 'Open in Google Maps',
-          traffic: 'Getting There',
-          formTitle: 'RSVP Response',
-          formSubHtml: 'Fields marked with <span class="text-terracotta">*</span> are required. Thank you!',
-          name: 'Full Name',
-          namePh: 'Please enter your full name',
-          phone: 'Mobile Phone',
-          phonePh: '09xx-xxx-xxx or +886...',
-          social: 'Instagram or Facebook Name',
-          socialPh: 'So we can easily recognize and reach out to you',
-          relation: 'Relationship to the Couple',
-          attendance: 'Will You Attend?',
-          headcount: 'Total Guests (incl. yourself)',
-          children: 'Children (High Chair Needed)',
-          vegetarian: 'Vegetarian Meals',
-          parkingTitle: 'Transportation Note (Parking Request)',
-          optional: '(Optional)',
-          parkingDesc: 'Parking at the chapel is limited. If you are driving with 4 or more guests in one car, please register below and we will confirm availability.',
-          parkingPh: 'e.g., Carpooling with 4 guests (names or license plate); skip if taking the bus',
-          invite: 'Invitation Preference',
-          address: 'Mailing Address (with Postal Code)',
-          addressPh: 'Please include postal code and full mailing address',
-          catQuote: '"Leave your warmest wishes & notes for JJ & Shiny below"',
-          blessing: 'Wishes for JJ & Shiny',
-          blessingPh: 'Share your blessings or a sweet note for us!',
-          submitBtn: 'Submit RSVP',
-          submittingBtn: 'Submitting...',
-          successTitle: 'RSVP Received!',
-          addCal: 'Add to Calendar (.ics)',
-          openMap: 'Open Google Maps',
-          submitAnother: 'Submit another response for family or friends',
-          errName: 'Please enter your full name',
-          errPhone: 'Please enter your mobile phone number',
-          errSocial: 'Please enter your Instagram or Facebook name',
-          errAddress: 'Please provide your mailing address with postal code for a printed invitation',
-          errGeneral: 'Submission failed. Please try again later.',
-          toastSuccess: 'Your RSVP has been submitted! Thank you!',
-          toastCal: 'Calendar file (.ics) downloaded'
-        }
-      };
-
-      const EVENTS = {
-        taipei: {
-          id: 'taipei',
-          svgDate: '2027.03.06',
-          mapUrl: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('中崙教會基立溪營地 新北市石碇區外按15號'),
-          ics: {
-            title: '文傑 ＆ 鄭萱 訂婚儀式與山林茶點派對 (JJ & Shiny Engagement)',
-            start: '20270306T020000Z',
-            end: '20270306T060000Z',
-            location: '中崙教會基立溪營地 山林禮拜堂（新北市石碇區外按 15 號）',
-            description: '10:00 教會訂婚儀式｜12:00 After Party ＆ 茶點同樂'
-          },
-          zh: {
-            polaroidCaption: '116/03/06 台北訂婚場',
-            svgPlace: '石碇・山林禮拜堂',
-            title: '116/03/06 我們訂婚了｜文傑 ＆ 鄭萱\n訂婚儀式與山林茶點派對',
-            intro: '在春光剛好的三月早晨，我們想邀請生命中重要的你，一起走進石碇的山林裡，見證我們在上帝與親友面前的訂婚誓約。\n儀式結束後，我們準備了輕鬆溫暖的 After Party 與精緻茶點，想和你一起同樂，把這份喜悅好好分享給你。',
-            dateText: '116 年 3 月 6 日（星期六）',
-            timeText: '10:00 – 14:00（10:00 教會訂婚儀式｜12:00 After Party ＆ 茶點同樂）',
-            locationText: '中崙教會基立溪營地 山林禮拜堂（新北市石碇區外按 15 號）',
-            trafficHtml: '<div><strong class="text-ink">【公車路線（推薦）】</strong>搭乘台北捷運文湖線至<strong class="text-ink">「木柵站」</strong>，或松山新店線至<strong class="text-ink">「景美站」</strong>，轉乘 <strong class="text-sage">666 號公車</strong>（往烏塗窟／皇帝殿／華梵大學方向），於<strong class="text-ink">「外按橋」站</strong>下車，步行約 3–5 分鐘即可抵達營地。</div><div><strong class="text-ink">【貼心提醒】</strong>山區車位極為有限，建議優先搭乘大眾運輸或相約共乘；若同車人數有四人以上欲自行開車，可於下方表單登記。</div>',
-            deadlineNote: '※ 因山林場地席次有限，本表單僅限私訊受邀親友填寫，再請於 116/01/31（日）前協助回覆，讓我們為你預留最舒適的位置！',
-            thankYou: '謝謝你的回覆！我們已經收到你的訊息囉～三月見，期待在石碇山林裡與你相聚！若行程有任何變動，隨時私訊文傑或鄭萱告訴我們：）'
-          },
-          en: {
-            polaroidCaption: 'Mar 6, 2027 • Taipei Engagement',
-            svgPlace: 'Shiding Mountain Chapel',
-            title: "Mar 6, 2027 • We're Engaged!\nJJ & Shiny Engagement Ceremony & Mountain Tea Party",
-            intro: 'On a gentle spring morning in March, we warmly invite you into the serene hills of Shiding to witness our engagement vows before God and our loved ones.\nAfter the ceremony, we have prepared a relaxed After Party with curated refreshments—we cannot wait to celebrate and share this joy with you!',
-            dateText: 'Saturday, March 6, 2027',
-            timeText: '10:00 – 14:00 (10:00 Church Engagement Ceremony | 12:00 After Party & Refreshments)',
-            locationText: 'Zhonglun Church Jilixi Camp — Mountain Chapel (No. 15, Waian, Shiding Dist., New Taipei City)',
-            trafficHtml: '<div><strong class="text-ink">[By Bus (Recommended)]</strong> Take Taipei MRT Brown Line to <strong class="text-ink">Muzha Station</strong> or Green Line to <strong class="text-ink">Jingmei Station</strong>, then transfer to <strong class="text-sage">Bus 666</strong> (toward Wutuku / Huangdidian / Huafan Univ.) and get off at <strong class="text-ink">Waian Bridge (外按橋)</strong>. Walk 3–5 mins to the camp.</div><div><strong class="text-ink">[Driving Note]</strong> Parking is very limited. Public transit or carpooling is recommended. Cars with 4+ guests may register for parking below.</div>',
-            deadlineNote: '※ Due to limited mountain chapel seating, this invitation is by personal message only. Please kindly RSVP by Jan 31, 2027 so we can save your seat!',
-            thankYou: 'Thank you so much for your RSVP! We have received your response and cannot wait to see you in the mountains of Shiding this March. Feel free to message JJ or Shiny if your plans change!'
-          },
-          relations: [
-            { value: '新郎文傑的親友', zh: '新郎文傑的親友', en: "Groom's Family & Friends (JJ)" },
-            { value: '新娘鄭萱的親友', zh: '新娘鄭萱的親友', en: "Bride's Family & Friends (Shiny)" },
-            { value: '教會與團契夥伴', zh: '教會與團契夥伴', en: 'Church & Fellowship Friends' },
-            { value: '雙方共同好友', zh: '雙方共同好友', en: 'Mutual Friends' }
-          ],
-          attendanceOptions: [
-            { value: '一定準時出席（10:00 儀式＋12:00 茶點派對）', zh: '一定準時出席（10:00 儀式＋12:00 茶點派對）', en: 'Attending both (10:00 Ceremony + 12:00 Tea Party)' },
-            { value: '僅參加 10:00 訂婚儀式', zh: '僅參加 10:00 訂婚儀式', en: 'Attending 10:00 Engagement Ceremony only' },
-            { value: '僅參加 12:00 After Party 茶點', zh: '僅參加 12:00 After Party 茶點', en: 'Attending 12:00 After Party Tea only' },
-            { value: '遺憾無法到場，送上滿滿祝福', zh: '遺憾無法到場，送上滿滿祝福', en: 'Regretfully unable to attend, sending warmest wishes' }
-          ],
-          inviteOptions: [
-            { value: '電子喜帖即可（環保愛地球，儀式前兩週寄送）', zh: '電子喜帖即可（環保愛地球，儀式前兩週寄送）', en: 'Digital Invitation (Eco-friendly, sent 2 weeks prior)' },
-            { value: '需要紙本喜帖（珍藏紀念）', zh: '需要紙本喜帖（珍藏紀念）', en: 'Printed Keepsake Invitation (Mailed to address)' }
-          ]
-        },
-        kaohsiung: {
-          id: 'kaohsiung',
-          svgDate: '2027.03.13',
-          mapUrl: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('橋頭糖廠百世莊園 高雄市橋頭區糖廠路24號物五倉庫'),
-          ics: {
-            title: '文傑 ＆ 鄭萱 戶外草皮證婚與倉庫午宴 (JJ & Shiny Wedding)',
-            start: '20270313T020000Z',
-            end: '20270313T060000Z',
-            location: '橋頭糖廠百世莊園 物五草皮 ＆ 物五倉庫（高雄市橋頭區糖廠路 24 號物五倉庫）',
-            description: '10:00–11:00 戶外草皮結婚儀式｜12:00–14:00 倉庫內午宴'
-          },
-          zh: {
-            polaroidCaption: '116/03/13 高雄結婚場',
-            svgPlace: '橋頭糖廠・百世莊園',
-            title: '116/03/13 我們結婚了｜文傑 ＆ 鄭萱\n戶外草皮證婚與倉庫午宴',
-            intro: '從山海之間走到陽光灑落的糖廠草皮，我們決定攜手走進人生的下一個篇章！\n誠摯邀請你來到高雄橋頭糖廠，在微風與綠意中見證我們的戶外結婚儀式，接著一起走進老倉庫裡享用溫暖豐盛的午宴。無論是收到私訊的你，或是看到貼文想來現場抱抱我們的你，都非常歡迎填寫表單讓我們知道！',
-            dateText: '116 年 3 月 13 日（星期六）',
-            timeText: '10:00 – 14:00（10:00–11:00 戶外草皮結婚儀式｜12:00–14:00 倉庫內午宴）',
-            locationText: '橋頭糖廠百世莊園 物五草皮 ＆ 物五倉庫（825 高雄市橋頭區糖廠路 24 號物五倉庫）',
-            trafficHtml: '<div><strong class="text-ink">【高雄捷運（最推薦）】</strong>搭乘高雄捷運紅線至<strong class="text-sage">「橋頭糖廠站（R22A）」</strong>，由 <strong class="text-ink">2 號出口</strong>出站後沿糖廠路步行約 6–8 分鐘即可抵達物五倉庫。</div><div><strong class="text-ink">【高鐵轉乘】</strong>高鐵左營站下車後，直接轉乘高雄捷運紅線（往岡山方向）約 15 分鐘即達橋頭糖廠站。</div><div><strong class="text-ink">【自行開車】</strong>園區周邊設有糖廠收費停車場，導航設定「橋頭糖廠百世莊園」即可。</div>',
-            deadlineNote: '※ 再請於 116/01/17（日）前完成填寫，方便我們統計桌次與餐點喔！',
-            thankYou: '收到你的回覆了，超級感謝！期待 3/13 在橋頭糖廠的草皮與陽光下見到你，一起吃飯聊天！'
-          },
-          en: {
-            polaroidCaption: 'Mar 13, 2027 • Kaohsiung Wedding',
-            svgPlace: 'Ciaotou Sugar Refinery',
-            title: "Mar 13, 2027 • We're Getting Married!\nJJ & Shiny Outdoor Lawn Ceremony & Vintage Warehouse Banquet",
-            intro: 'From mountains and sea to the sunlit lawn of Ciaotou Sugar Refinery, we are stepping hand-in-hand into our next chapter!\nWe warmly invite you to join our outdoor wedding ceremony under the spring breeze, followed by a cozy lunch banquet inside the historic warehouse. Please RSVP below so we can welcome you!',
-            dateText: 'Saturday, March 13, 2027',
-            timeText: '10:00 – 14:00 (10:00–11:00 Outdoor Lawn Ceremony | 12:00–14:00 Warehouse Lunch Banquet)',
-            locationText: 'Ciaotou Sugar Refinery — Baisi Manor Lawn & Warehouse No. 5 (No. 24, Tangchang Rd., Qiaotou Dist., Kaohsiung)',
-            trafficHtml: '<div><strong class="text-ink">[Kaohsiung MRT (Recommended)]</strong> Take MRT Red Line to <strong class="text-sage">Ciaotou Sugar Refinery Station (R22A)</strong>, Exit 2. Walk 6–8 mins along Tangchang Rd. to Warehouse No. 5.</div><div><strong class="text-ink">[From HSR Zuoying]</strong> Transfer to Kaohsiung MRT Red Line (Northbound toward Gangshan) for ~15 mins to Station R22A.</div><div><strong class="text-ink">[By Car]</strong> Paid public parking lots are available right around the Sugar Refinery park.</div>',
-            deadlineNote: '※ Please kindly complete your RSVP by Jan 17, 2027 so we can finalize seating and dining arrangements!',
-            thankYou: 'Thank you so much for your RSVP! We cannot wait to celebrate with you under the sunny skies of Ciaotou Sugar Refinery on March 13!'
-          },
-          relations: [
-            { value: '新郎文傑的親友', zh: '新郎文傑的親友', en: "Groom's Family & Friends (JJ)" },
-            { value: '新娘鄭萱的親友', zh: '新娘鄭萱的親友', en: "Bride's Family & Friends (Shiny)" },
-            { value: '教會與團契夥伴', zh: '教會與團契夥伴', en: 'Church & Fellowship Friends' },
-            { value: '雙方共同好友', zh: '雙方共同好友', en: 'Mutual Friends' }
-          ],
-          attendanceOptions: [
-            { value: '一定準時出席（10:00 戶外草皮證婚＋12:00 倉庫午宴）', zh: '一定準時出席（10:00 戶外草皮證婚＋12:00 倉庫午宴）', en: 'Attending both (10:00 Lawn Ceremony + 12:00 Warehouse Banquet)' },
-            { value: '僅參加 10:00 戶外草皮結婚儀式', zh: '僅參加 10:00 戶外草皮結婚儀式', en: 'Attending 10:00 Outdoor Lawn Ceremony only' },
-            { value: '僅參加 12:00 倉庫午宴', zh: '僅參加 12:00 倉庫午宴', en: 'Attending 12:00 Warehouse Lunch Banquet only' },
-            { value: '遺憾無法到場，送上滿滿祝福', zh: '遺憾無法到場，送上滿滿祝福', en: 'Regretfully unable to attend, sending warmest wishes' }
-          ],
-          inviteOptions: [
-            { value: '電子喜帖即可（環保愛地球，婚禮前兩週寄送）', zh: '電子喜帖即可（環保愛地球，婚禮前兩週寄送）', en: 'Digital Invitation (Eco-friendly, sent 2 weeks prior)' },
-            { value: '需要紙本喜帖（珍藏紀念）', zh: '需要紙本喜帖（珍藏紀念）', en: 'Printed Keepsake Invitation (Mailed to address)' }
-          ]
-        }
-      };
-
-      // 全域狀態
-      let currentLang = 'zh';
+      // ==================== 應用程式狀態 ====================
       let currentEvent = (paramEvent === 'kaohsiung') ? 'kaohsiung' : 'taipei';
-      let isAdminPreviewing = false;
-      let currentAdminTab = 'dashboard';
-      let dashboardScope = 'all';
-      let guestFilterChip = 'all';
-      let rsvpList = [];
+      let currentLang = 'zh';
+      let isAdminPreview = false;
       let verifiedAdminPassword = '';
-      let configLoaded = false;
+      let rsvpList = [];
       let appSettings = {
         coverTaipei: '',
         coverKaohsiung: '',
         catPhoto: '',
         adminPassword: '0306'
       };
+      let dashboardScope = 'all';
+      let activeGuestChip = 'all';
 
-      // 輪播與滿版燈箱狀態
+      // 輪播與滿版 Lightbox 狀態
       let carouselPhotos = [];
       let carouselIndex = 0;
       let carouselTimer = null;
-      let lightboxList = [];
+      let lightboxPhotos = [];
       let lightboxIndex = 0;
-      const base64Cache = {};
+      const resolvedPhotoUrlCache = {};
 
+      // ==================== 雙語介面文字字典（中文 / English） ====================
+      const I18N = {
+        zh: {
+          pageTitle: 'JJ & Shiny｜文傑 ＆ 鄭萱 出席統計表單',
+          coupleSub: '文傑 ＆ 鄭萱',
+          tapZoom: '點擊放大',
+          eventInfoTitle: '活動資訊',
+          dateLabel: '日期',
+          timeLabel: '時間',
+          locationLabel: '地點',
+          mapBtn: '開啟 Google 地圖導航',
+          trafficLabel: '交通資訊',
+          formTitle: '填寫出席回覆',
+          formSubHtml: '標示 <span class="text-terracotta">*</span> 為必填項目，感謝你的用心填寫',
+          nameLabel: '您的大名（全名）',
+          namePlaceholder: '請填寫真實姓名',
+          phoneLabel: '聯絡電話（手機）',
+          phonePlaceholder: '09xx-xxx-xxx',
+          socialLabel: 'IG 帳號或 FB 顯示名稱',
+          socialPlaceholder: '方便從公開貼文填寫的朋友相認聯繫',
+          relationLabel: '與新人的關係',
+          headcountLabel: '出席總人數（含本人）',
+          childrenLabel: '兒童人數（需兒童座椅）',
+          vegetarianLabel: '素食人數',
+          parkingTitle: '交通備註（停車位登記）',
+          parkingDesc: '因禮拜堂停車位有限，如果同車人數有四人以上欲自行開車前往的人可以登記，我們會再通知是否有足夠車位。',
+          parkingPlaceholder: '例如：同車 4 人欲登記車位（可填寫同車親友姓名或車號）；搭公車免填',
+          optionalTag: '（選填）',
+          inviteLabel: '喜帖寄送方式',
+          addressLabel: '紙本喜帖收件地址（含 3+2 或 3+3 郵遞區號）',
+          addressPlaceholder: '例如：11001 台北市信義區...',
+          catQuote: '「把你想對文傑與鄭萱說的祝福，寫在下方吧」',
+          blessingLabel: '想對文傑＆鄭萱說的祝福',
+          blessingPlaceholder: '歡迎留下想給我們的話或悄悄話！',
+          submitBtn: '送出出席回覆',
+          submittingBtn: '表單提交中',
+          successTitle: '已收到您的回覆',
+          addCalBtn: '加入行事曆（下載 .ics）',
+          openMapBtn: '開啟 Google 地圖',
+          submitAnotherBtn: '幫其他親友再填寫一筆回覆',
+          lightboxHint: '左右滑動或點擊箭頭切換照片・點擊空白處關閉',
+          errName: '請填寫您的大名',
+          errPhone: '請填寫聯絡電話',
+          errSocial: '請填寫 IG 帳號或 FB 顯示名稱',
+          errRelation: '請選擇與新人的關係',
+          errAttendance: '請選擇出席意願',
+          errInvite: '請選擇喜帖寄送方式',
+          errAddress: '您選擇了紙本喜帖，請填寫收件地址',
+          submitFail: '送出失敗，請檢查網路連線後再試一次'
+        },
+        en: {
+          pageTitle: 'JJ & Shiny | Wedding & Engagement RSVP',
+          coupleSub: 'Wen-Chieh & Hsuan',
+          tapZoom: 'Tap to Zoom',
+          eventInfoTitle: 'Event Details',
+          dateLabel: 'Date',
+          timeLabel: 'Time',
+          locationLabel: 'Venue',
+          mapBtn: 'Open in Google Maps',
+          trafficLabel: 'Getting There',
+          formTitle: 'RSVP Form',
+          formSubHtml: 'Fields marked with <span class="text-terracotta">*</span> are required. Thank you!',
+          nameLabel: 'Full Name',
+          namePlaceholder: 'Please enter your full name',
+          phoneLabel: 'Mobile Phone',
+          phonePlaceholder: 'e.g. 09xx-xxx-xxx',
+          socialLabel: 'Instagram Handle or Facebook Name',
+          socialPlaceholder: 'So we can easily recognize and reach out to you',
+          relationLabel: 'Relationship to the Couple',
+          headcountLabel: 'Total Guests (incl. you)',
+          childrenLabel: 'Kids (Need High Chair)',
+          vegetarianLabel: 'Vegetarian Guests',
+          parkingTitle: 'Parking Registration',
+          parkingDesc: 'Parking at the mountain chapel is limited. If you are carpooling with 4 or more people in one vehicle, please note it below and we will confirm availability.',
+          parkingPlaceholder: 'e.g. Carpooling with 4 guests (names or license plate); leave blank if taking the bus',
+          optionalTag: '(Optional)',
+          inviteLabel: 'Invitation Preference',
+          addressLabel: 'Mailing Address (with Postal Code)',
+          addressPlaceholder: 'Please include postal code and full mailing address',
+          catQuote: '"Leave your warmest wishes & notes for JJ & Shiny below"',
+          blessingLabel: 'Wishes for JJ & Shiny',
+          blessingPlaceholder: 'Share your blessings or a sweet note for us!',
+          submitBtn: 'Submit RSVP',
+          submittingBtn: 'Submitting...',
+          successTitle: 'RSVP Received!',
+          addCalBtn: 'Add to Calendar (.ics)',
+          openMapBtn: 'Open Google Maps',
+          submitAnotherBtn: 'Submit another RSVP for a friend or family member',
+          lightboxHint: 'Swipe or use arrows to browse photos • Tap outside to close',
+          errName: 'Please enter your full name',
+          errPhone: 'Please enter your phone number',
+          errSocial: 'Please enter your IG handle or FB display name',
+          errRelation: 'Please select your relationship to the couple',
+          errAttendance: 'Please select your attendance option',
+          errInvite: 'Please select your invitation preference',
+          errAddress: 'Please enter your mailing address for the printed invitation',
+          submitFail: 'Submission failed. Please check your connection and try again.'
+        }
+      };
+
+      // ==================== 雙場次設定（中文值寫入試算表以維持統一統計，前端可即時切換中英文） ====================
+      const EVENTS = {
+        taipei: {
+          svgDate: '2027.03.06',
+          mapUrl: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('中崙教會基立溪營地 新北市石碇區外按15號'),
+          ics: {
+            start: '20270306T020000Z',
+            end: '20270306T060000Z',
+            summaryZh: '文傑 ＆ 鄭萱 訂婚儀式與山林茶點派對',
+            summaryEn: 'JJ & Shiny Engagement Ceremony & Mountain After Party',
+            location: '中崙教會基立溪營地 山林禮拜堂（新北市石碇區外按 15 號）',
+            filename: 'JJ_Shiny_Taipei_Engagement_20270306.ics'
+          },
+          zh: {
+            pageTitle: '116/03/06 我們訂婚了｜文傑 ＆ 鄭萱 訂婚儀式與山林茶點派對',
+            polaroidCaption: '116/03/06 台北訂婚場',
+            svgPlace: '石碇・山林禮拜堂',
+            title: '116/03/06 我們訂婚了｜文傑 ＆ 鄭萱\n訂婚儀式與山林茶點派對',
+            intro: '在春光剛好的三月早晨，我們想邀請生命中重要的你，一起走進石碇的山林裡，見證我們在上帝與親友面前的訂婚誓約。\n\n儀式結束後，我們準備了輕鬆溫暖的 After Party 與精緻茶點，想和你一起同樂，把這份喜悅好好分享給你。',
+            date: '116 年 3 月 6 日（星期六）',
+            time: '10:00 – 14:00（10:00 教會訂婚儀式｜12:00 After Party ＆ 茶點同樂）',
+            location: '中崙教會基立溪營地 山林禮拜堂（新北市石碇區外按 15 號）',
+            traffic: [
+              '【公車路線（推薦）】搭乘 666 號公車（可於捷運景美站或捷運木柵站上車），至「外按橋站」下車，步行約 5 分鐘即可抵達營地山林禮拜堂。',
+              '【班次提醒】666 號公車往返石碇班距較長，建議提前以台北等公車 App 確認發車時刻，預留充裕車程時間。',
+              '【自行開車】園區內停車位非常有限，若同車有四人以上欲開車前往，請於下方表單登記，我們將統一統計並通知車位安排。'
+            ],
+            deadlineNote: '※ 因山林場地席次有限，本表單僅限私訊受邀親友填寫，再請於 116/01/31（日）前協助回覆，讓我們為你預留最舒適的位置！',
+            attendanceLabel: '116/03/06 (六) 台北訂婚儀式＆After Party 出席意願',
+            successMsg: '謝謝你的回覆！我們已經收到你的訊息囉～三月見，期待在石碇山林裡與你相聚！若行程有任何變動，隨時私訊文傑或鄭萱告訴我們：）'
+          },
+          en: {
+            pageTitle: 'Mar 6, 2027 | JJ & Shiny Engagement RSVP',
+            polaroidCaption: 'Mar 6, 2027 • Taipei Engagement',
+            svgPlace: 'Shiding Mountain Chapel',
+            title: 'March 6, 2027 | We Are Engaged!\nJJ & Shiny Engagement & Mountain After Party',
+            intro: 'On a gentle spring morning in March, we would love to invite you into the quiet hills of Shiding to witness our engagement vows before God, family, and friends.\n\nFollowing the ceremony, we have prepared a warm After Party with refreshments—we cannot wait to celebrate and share this joy with you!',
+            date: 'Saturday, March 6, 2027',
+            time: '10:00 – 14:00 (10:00 Church Engagement Ceremony | 12:00 After Party & Refreshments)',
+            location: 'Zhonglun Church Cherith Creek Camp – Mountain Chapel (No. 15, Waian, Shiding Dist., New Taipei City)',
+            traffic: [
+              '[By Bus (Recommended)] Take Bus 666 from MRT Jingmei or MRT Muzha Station, get off at "Waian Bridge" (外按橋站), and walk about 5 minutes to the Mountain Chapel.',
+              '[Schedule Tip] Bus 666 runs at longer intervals; please check the live bus timetable in advance and allow extra travel time.',
+              '[By Car] On-site parking is very limited. If you are carpooling with 4+ guests in one car, please note it in the parking section below and we will confirm availability.'
+            ],
+            deadlineNote: '※ Due to limited seating at the mountain chapel, this invitation is for personally invited guests only. Please kindly RSVP by Jan 31, 2027 so we can reserve your spot!',
+            attendanceLabel: 'Will You Attend? (Mar 6 Engagement & After Party)',
+            successMsg: 'Thank you so much for your RSVP! We have received your response and cannot wait to gather with you in the hills of Shiding this March. Feel free to message JJ or Shiny anytime if your plans change!'
+          },
+          relationOptions: [
+            { value: '新郎文傑的親友', zh: '新郎文傑的親友', en: "JJ's Family & Friends" },
+            { value: '新娘鄭萱的親友', zh: '新娘鄭萱的親友', en: "Shiny's Family & Friends" },
+            { value: '教會與團契夥伴', zh: '教會與團契夥伴', en: 'Church & Fellowship' },
+            { value: '雙方共同好友', zh: '雙方共同好友', en: 'Mutual Friends' }
+          ],
+          attendanceOptions: [
+            { value: '一定準時出席（10:00 儀式＋12:00 茶點派對）', zh: '一定準時出席（10:00 儀式＋12:00 茶點派對）', en: 'Attending Both (10:00 Ceremony + 12:00 After Party)' },
+            { value: '僅參加 10:00 訂婚儀式', zh: '僅參加 10:00 訂婚儀式', en: 'Attending 10:00 Engagement Ceremony Only' },
+            { value: '僅參加 12:00 After Party 茶點', zh: '僅參加 12:00 After Party 茶點', en: 'Attending 12:00 After Party Only' },
+            { value: '遺憾無法到場，送上滿滿祝福', zh: '遺憾無法到場，送上滿滿祝福', en: 'Unable to Attend — Sending Warmest Wishes' }
+          ],
+          inviteOptions: [
+            { value: '電子喜帖即可（環保愛地球，儀式前兩週寄送）', zh: '電子喜帖即可（環保愛地球，儀式前兩週寄送）', en: 'Digital Invitation Only (Eco-friendly, sent 2 weeks prior)' },
+            { value: '需要紙本喜帖（珍藏紀念）', zh: '需要紙本喜帖（珍藏紀念）', en: 'Printed Invitation (Keepsake by mail)' }
+          ]
+        },
+        kaohsiung: {
+          svgDate: '2027.03.13',
+          mapUrl: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('橋頭糖廠百世莊園 物五倉庫 高雄市橋頭區糖廠路24號'),
+          ics: {
+            start: '20270313T020000Z',
+            end: '20270313T060000Z',
+            summaryZh: '文傑 ＆ 鄭萱 戶外草皮證婚與倉庫午宴',
+            summaryEn: 'JJ & Shiny Outdoor Lawn Wedding & Warehouse Luncheon',
+            location: '橋頭糖廠百世莊園 物五草皮 ＆ 物五倉庫（825 高雄市橋頭區糖廠路 24 號物五倉庫）',
+            filename: 'JJ_Shiny_Kaohsiung_Wedding_20270313.ics'
+          },
+          zh: {
+            pageTitle: '116/03/13 我們結婚了｜文傑 ＆ 鄭萱 戶外草皮證婚與倉庫午宴',
+            polaroidCaption: '116/03/13 高雄結婚場',
+            svgPlace: '橋頭糖廠・百世莊園',
+            title: '116/03/13 我們結婚了｜文傑 ＆ 鄭萱\n戶外草皮證婚與倉庫午宴',
+            intro: '從山海之間走到陽光灑落的糖廠草皮，我們決定攜手走進人生的下一個篇章！\n\n誠摯邀請你來到高雄橋頭糖廠，在微風與綠意中見證我們的戶外結婚儀式，接著一起走進老倉庫裡享用溫暖豐盛的午宴。無論是收到私訊的你，或是看到貼文想來現場抱抱我們的你，都非常歡迎填寫表單讓我們知道！',
+            date: '116 年 3 月 13 日（星期六）',
+            time: '10:00 – 14:00（10:00–11:00 戶外草皮結婚儀式｜12:00–14:00 倉庫內午宴）',
+            location: '橋頭糖廠百世莊園 物五草皮 ＆ 物五倉庫（825 高雄市橋頭區糖廠路 24 號物五倉庫）',
+            traffic: [
+              '【高雄捷運（最推薦）】搭乘高雄捷運紅線至「橋頭糖廠站（R22A）」2 號出口，出站後沿糖廠園區步行約 5 分鐘即可抵達物五草皮＆物五倉庫。',
+              '【高鐵轉乘】外縣市親友搭高鐵至「左營站」後，直接轉乘高雄捷運紅線往岡山方向，約 15 分鐘即可抵達「橋頭糖廠站」。',
+              '【自行開車】橋頭糖廠園區周邊備有多處收費公共停車場，停車便利。'
+            ],
+            deadlineNote: '※ 再請於 116/01/17（日）前完成填寫，方便我們統計桌次與餐點喔！',
+            attendanceLabel: '116/03/13 (六) 高雄戶外證婚＆倉庫午宴 出席意願',
+            successMsg: '收到你的回覆了，超級感謝！期待 3/13 在橋頭糖廠的草皮與陽光下見到你，一起吃飯聊天！'
+          },
+          en: {
+            pageTitle: 'Mar 13, 2027 | JJ & Shiny Wedding RSVP',
+            polaroidCaption: 'Mar 13, 2027 • Kaohsiung Wedding',
+            svgPlace: 'Ciaotou Sugar Refinery',
+            title: 'March 13, 2027 | We Are Getting Married!\nJJ & Shiny Outdoor Lawn Ceremony & Luncheon',
+            intro: 'From the mountains and the sea to the sun-drenched lawn of Ciaotou Sugar Refinery, we are ready to step into our next chapter together!\n\nWe warmly invite you to witness our outdoor wedding ceremony amidst the breeze and greenery, followed by a joyful luncheon inside the heritage warehouse. We would love to celebrate with you!',
+            date: 'Saturday, March 13, 2027',
+            time: '10:00 – 14:00 (10:00–11:00 Outdoor Lawn Ceremony | 12:00–14:00 Warehouse Luncheon)',
+            location: 'Ciaotou Sugar Refinery – Warehouse No. 5 & Lawn (No. 24, Tangchang Rd., Qiaotou Dist., Kaohsiung City 825)',
+            traffic: [
+              '[By Kaohsiung MRT (Recommended)] Take the Red Line to Ciaotou Sugar Refinery Station (R22A), Exit 2, and walk about 5 minutes into the park to Warehouse No. 5.',
+              '[From HSR Zuoying] Transfer directly to the Kaohsiung MRT Red Line (northbound toward Gangshan); it takes about 15 minutes to reach R22A.',
+              '[By Car] Paid public parking lots are available right around the Sugar Refinery park.'
+            ],
+            deadlineNote: '※ Please kindly complete your RSVP by Jan 17, 2027 so we can finalize seating and dining arrangements!',
+            attendanceLabel: 'Will You Attend? (Mar 13 Ceremony & Luncheon)',
+            successMsg: 'Thank you so much for your RSVP! We cannot wait to celebrate with you under the sunny skies of Ciaotou Sugar Refinery on March 13!'
+          },
+          relationOptions: [
+            { value: '新郎文傑的親友', zh: '新郎文傑的親友', en: "JJ's Family & Friends" },
+            { value: '新娘鄭萱的親友', zh: '新娘鄭萱的親友', en: "Shiny's Family & Friends" },
+            { value: '教會與團契夥伴', zh: '教會與團契夥伴', en: 'Church & Fellowship' },
+            { value: '雙方共同好友', zh: '雙方共同好友', en: 'Mutual Friends' }
+          ],
+          attendanceOptions: [
+            { value: '一定準時出席（10:00 戶外草皮證婚＋12:00 倉庫午宴）', zh: '一定準時出席（10:00 戶外草皮證婚＋12:00 倉庫午宴）', en: 'Attending Both (10:00 Lawn Ceremony + 12:00 Luncheon)' },
+            { value: '僅參加 10:00 戶外草皮結婚儀式', zh: '僅參加 10:00 戶外草皮結婚儀式', en: 'Attending 10:00 Outdoor Ceremony Only' },
+            { value: '僅參加 12:00 倉庫午宴', zh: '僅參加 12:00 倉庫午宴', en: 'Attending 12:00 Warehouse Luncheon Only' },
+            { value: '遺憾無法到場，送上滿滿祝福', zh: '遺憾無法到場，送上滿滿祝福', en: 'Unable to Attend — Sending Warmest Wishes' }
+          ],
+          inviteOptions: [
+            { value: '電子喜帖即可（環保愛地球，婚禮前兩週寄送）', zh: '電子喜帖即可（環保愛地球，婚禮前兩週寄送）', en: 'Digital Invitation Only (Eco-friendly, sent 2 weeks prior)' },
+            { value: '需要紙本喜帖（珍藏紀念）', zh: '需要紙本喜帖（珍藏紀念）', en: 'Printed Invitation (Keepsake by mail)' }
+          ]
+        }
+      };
+
+      // ==================== 基礎輔助函式 ====================
       function t(key) {
         return (I18N[currentLang] && I18N[currentLang][key]) || I18N.zh[key] || '';
       }
 
-      function setText(id, val) {
+      function setText(id, text) {
         const el = document.getElementById(id);
-        if (el) el.textContent = val;
+        if (el) el.textContent = text;
       }
 
-      function setPlaceholder(id, val) {
+      function setPlaceholder(id, text) {
         const el = document.getElementById(id);
-        if (el) el.placeholder = val;
+        if (el) el.placeholder = text;
       }
 
-      // ==================== 與 Google Apps Script 後端 API 通訊 ====================
-      async function apiGet(queryParams) {
-        const qs = new URLSearchParams(queryParams).toString();
+      function getRadioVal(name) {
+        const checked = document.querySelector(`input[name="${name}"]:checked`);
+        return checked ? checked.value : '';
+      }
+
+      function parsePhotoUrls(rawStr) {
+        if (!rawStr) return [];
+        return String(rawStr)
+          .split(/[\r\n,]+/)
+          .map(s => s.trim())
+          .filter(Boolean);
+      }
+
+      function extractDriveFileId(url) {
+        if (!url) return '';
+        const str = String(url).trim();
+        const patterns = [
+          new RegExp('/file/d/([a-zA-Z0-9_-]{10,})'),
+          new RegExp('[?&]id=([a-zA-Z0-9_-]{10,})'),
+          new RegExp('/d/([a-zA-Z0-9_-]{10,})')
+        ];
+        for (let i = 0; i < patterns.length; i++) {
+          const m = str.match(patterns[i]);
+          if (m && m[1]) return m[1];
+        }
+        return '';
+      }
+
+      // ==================== 與 Google Apps Script API 通訊 ====================
+      async function apiGet(params) {
+        const qs = new URLSearchParams(params).toString();
         const resp = await fetch(`${GAS_API_URL}?${qs}`, {
           method: 'GET',
           redirect: 'follow'
         });
-        const text = await resp.text();
-        try {
-          return JSON.parse(text);
-        } catch (err) {
-          throw new Error('後端尚未更新為新版 API，請確認已重新部署 Code.gs');
-        }
+        if (!resp.ok) throw new Error('HTTP ' + resp.status);
+        return await resp.json();
       }
 
-      async function apiPost(action, dataObj) {
+      async function apiPost(action, data = {}) {
         const resp = await fetch(GAS_API_URL, {
           method: 'POST',
+          redirect: 'follow',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ action, ...dataObj }),
-          redirect: 'follow'
+          body: JSON.stringify({ action, ...data })
         });
-        const text = await resp.text();
-        try {
-          return JSON.parse(text);
-        } catch (err) {
-          throw new Error('後端尚未更新為新版 API，請確認已重新部署 Code.gs');
+        if (!resp.ok) throw new Error('HTTP ' + resp.status);
+        return await resp.json();
+      }
+
+      // ==================== 高穩定度 Google 雲端照片載入（多節點 + 逾時自動切換 + GAS 代理備援） ====================
+      function loadDriveImageRobust(imgEl, bgEl, rawUrl, onDone) {
+        if (!imgEl || !rawUrl) {
+          if (onDone) onDone(false);
+          return;
         }
-      }
+        imgEl.referrerPolicy = 'no-referrer';
+        if (bgEl) bgEl.referrerPolicy = 'no-referrer';
 
-      // ==================== 圖片多節點＋逾時自動切換＋伺服器快取備援 ====================
-      function extractDriveFileId(rawUrl) {
-        const u = String(rawUrl || '').trim();
-        if (!u) return '';
-        const m1 = u.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
-        if (m1 && m1[1]) return m1[1];
-        const m2 = u.match(/[?&]id=([a-zA-Z0-9_-]+)/);
-        if (m2 && m2[1]) return m2[1];
-        if (/^[a-zA-Z0-9_-]{20,}$/.test(u)) return u;
-        return '';
-      }
+        const cleanUrl = String(rawUrl).trim();
+        if (resolvedPhotoUrlCache[cleanUrl]) {
+          imgEl.src = resolvedPhotoUrlCache[cleanUrl];
+          if (bgEl) bgEl.src = resolvedPhotoUrlCache[cleanUrl];
+          if (onDone) onDone(true);
+          return;
+        }
 
-      function buildPhotoCandidates(rawUrl) {
-        const u = String(rawUrl || '').trim();
-        const id = extractDriveFileId(u);
-        if (!id) return u ? [u] : [];
-        return [
-          `https://drive.google.com/thumbnail?id=${id}&sz=w1000`,
-          `https://lh3.googleusercontent.com/d/${id}=w1000`
-        ];
-      }
+        const fileId = extractDriveFileId(cleanUrl);
+        const candidates = fileId
+          ? [
+              `https://lh3.googleusercontent.com/d/${fileId}=w1400`,
+              `https://drive.google.com/thumbnail?id=${fileId}&sz=w1400`,
+              `https://drive.google.com/uc?export=view&id=${fileId}`
+            ]
+          : [cleanUrl];
 
-      function loadDriveImageRobust(imgEl, blurBgEl, rawUrl, onDone, onAllFailed) {
-        const candidates = buildPhotoCandidates(rawUrl);
-        const fileId = extractDriveFileId(rawUrl);
-        let attempt = 0;
+        let idx = 0;
         let finished = false;
-        let timeoutId = null;
+        let timerId = null;
 
-        function clearGuard() {
-          if (timeoutId) {
-            clearTimeout(timeoutId);
-            timeoutId = null;
+        function clearTimer() {
+          if (timerId) {
+            clearTimeout(timerId);
+            timerId = null;
           }
         }
 
-        function markSuccess(src) {
+        function succeed(finalSrc) {
           if (finished) return;
           finished = true;
-          clearGuard();
-          imgEl.onerror = null;
-          imgEl.onload = null;
-          if (blurBgEl) {
-            blurBgEl.referrerPolicy = 'no-referrer';
-            blurBgEl.src = src;
-          }
-          if (onDone) onDone();
+          clearTimer();
+          resolvedPhotoUrlCache[cleanUrl] = finalSrc;
+          if (bgEl) bgEl.src = finalSrc;
+          const parent = imgEl.parentElement;
+          if (parent) parent.classList.remove('photo-shimmer');
+          if (onDone) onDone(true);
         }
 
         async function tryServerProxy() {
           if (finished) return;
           if (!fileId) {
             finished = true;
-            if (onAllFailed) onAllFailed();
-            return;
-          }
-          if (base64Cache[fileId]) {
-            imgEl.src = base64Cache[fileId];
-            markSuccess(base64Cache[fileId]);
+            if (onDone) onDone(false);
             return;
           }
           try {
             const res = await apiGet({ api: 'photo', id: fileId });
-            if (res && res.success && res.dataUrl) {
-              base64Cache[fileId] = res.dataUrl;
+            if (!finished && res && res.success && res.dataUrl) {
+              imgEl.onload = () => succeed(res.dataUrl);
+              imgEl.onerror = () => {
+                finished = true;
+                if (onDone) onDone(false);
+              };
               imgEl.src = res.dataUrl;
-              markSuccess(res.dataUrl);
             } else {
               finished = true;
-              if (onAllFailed) onAllFailed();
+              if (onDone) onDone(false);
             }
-          } catch (e) {
+          } catch (err) {
             finished = true;
-            if (onAllFailed) onAllFailed();
+            if (onDone) onDone(false);
           }
         }
 
         function tryNext() {
-          clearGuard();
           if (finished) return;
-          if (fileId && base64Cache[fileId]) {
-            imgEl.src = base64Cache[fileId];
-            markSuccess(base64Cache[fileId]);
+          clearTimer();
+          if (idx >= candidates.length) {
+            tryServerProxy();
             return;
           }
-          if (attempt < candidates.length) {
-            const nextSrc = candidates[attempt++];
-            imgEl.referrerPolicy = 'no-referrer';
-            imgEl.onerror = tryNext;
-            imgEl.onload = function() {
-              if (imgEl.naturalWidth > 0) {
-                markSuccess(nextSrc);
-              } else {
-                tryNext();
-              }
-            };
-            timeoutId = setTimeout(tryNext, 4500);
-            imgEl.src = nextSrc;
-          } else {
-            tryServerProxy();
-          }
+          const urlToTry = candidates[idx++];
+          imgEl.onload = () => succeed(urlToTry);
+          imgEl.onerror = () => tryNext();
+          // 若社群內建瀏覽器（如 Telegram / IG / LINE）超過 4.5 秒無回應，自動跳下一個備援節點
+          timerId = setTimeout(() => {
+            if (!finished) tryNext();
+          }, 4500);
+          imgEl.src = urlToTry;
         }
 
         tryNext();
       }
 
-      // ==================== 啟動時讀取您在試算表排好順序的照片設定 ====================
+      // ==================== 讀取公開設定（婚紗照順序與橘貓相框） ====================
       async function fetchPublicConfig() {
+        const loadingEl = document.getElementById('hero-photo-loading');
         try {
           const res = await apiGet({ api: 'config' });
           if (res && res.success) {
@@ -1278,24 +1322,235 @@
             appSettings.catPhoto = res.catPhoto || '';
           }
         } catch (err) {
-          console.warn('讀取雲端照片設定失敗:', err);
+          // 若讀取失敗則退回藝術插畫
         } finally {
-          configLoaded = true;
-          const loader = document.getElementById('hero-photo-loading');
-          if (loader) loader.classList.add('hidden');
-          setupCarouselPhotos();
-          setupCatPhotoFrame();
+          if (loadingEl) loadingEl.classList.add('hidden');
+          renderHeroCarousel();
+          renderCatPhotoFrame();
         }
       }
 
-      // ==================== 語言切換（完整切換包含單選選項、按鈕與成功頁） ====================
-      window.setLanguage = function(lang) {
-        if (lang !== 'zh' && lang !== 'en') return;
-        currentLang = lang;
-        document.documentElement.lang = lang === 'zh' ? 'zh-Hant' : 'en';
-        renderEventForm(true);
+      // ==================== 婚紗照淡入淡出輪播 ====================
+      function stopCarouselTimer() {
+        if (carouselTimer) {
+          clearInterval(carouselTimer);
+          carouselTimer = null;
+        }
+      }
+
+      function startCarouselTimer() {
+        stopCarouselTimer();
+        if (carouselPhotos.length > 1) {
+          carouselTimer = setInterval(() => {
+            window.stepCarousel(1);
+          }, 3800);
+        }
+      }
+
+      function updateCarouselUI() {
+        const slides = document.querySelectorAll('#hero-carousel-track .carousel-slide');
+        slides.forEach((el, i) => {
+          el.classList.toggle('is-active', i === carouselIndex);
+        });
+        const dots = document.querySelectorAll('#carousel-dots button');
+        dots.forEach((dot, i) => {
+          dot.className = i === carouselIndex
+            ? 'w-5 h-1.5 rounded-full bg-white transition-all cursor-pointer'
+            : 'w-1.5 h-1.5 rounded-full bg-white/50 hover:bg-white/80 transition-all cursor-pointer';
+        });
+        const badge = document.getElementById('film-counter-badge');
+        if (badge) {
+          if (carouselPhotos.length > 0) {
+            const cur = String(carouselIndex + 1).padStart(2, '0');
+            const tot = String(carouselPhotos.length).padStart(2, '0');
+            badge.textContent = `FILM ${cur} / ${tot}`;
+          } else {
+            badge.textContent = 'FILM 116-03';
+          }
+        }
+      }
+
+      function renderHeroCarousel() {
+        stopCarouselTimer();
+        const rawStr = currentEvent === 'taipei' ? appSettings.coverTaipei : appSettings.coverKaohsiung;
+        carouselPhotos = parsePhotoUrls(rawStr);
+        carouselIndex = 0;
+
+        const track = document.getElementById('hero-carousel-track');
+        const svgFallback = document.getElementById('hero-cover-svg');
+        const prevBtn = document.getElementById('carousel-prev');
+        const nextBtn = document.getElementById('carousel-next');
+        const dotsWrap = document.getElementById('carousel-dots');
+        const expandBtn = document.getElementById('btn-expand-carousel');
+
+        if (!carouselPhotos.length) {
+          track.classList.add('hidden');
+          track.innerHTML = '';
+          svgFallback.classList.remove('hidden');
+          prevBtn.classList.add('hidden');
+          nextBtn.classList.add('hidden');
+          dotsWrap.classList.add('hidden');
+          expandBtn.classList.add('hidden');
+          updateCarouselUI();
+          return;
+        }
+
+        svgFallback.classList.add('hidden');
+        track.classList.remove('hidden');
+        expandBtn.classList.remove('hidden');
+
+        track.innerHTML = carouselPhotos.map((_, i) => `
+          <div class="carousel-slide ${i === 0 ? 'is-active' : ''} bg-[#EFE8DC] photo-shimmer cursor-zoom-in" onclick="openCarouselLightbox()">
+            <img id="carousel-bg-${i}" alt="" aria-hidden="true" class="absolute inset-0 w-full h-full object-cover blur-xl scale-110 opacity-40 pointer-events-none" />
+            <img id="carousel-img-${i}" alt="文傑＆鄭萱 婚紗照 ${i + 1}" class="relative z-10 w-full h-full object-contain" />
+          </div>
+        `).join('');
+
+        carouselPhotos.forEach((url, i) => {
+          const imgEl = document.getElementById(`carousel-img-${i}`);
+          const bgEl = document.getElementById(`carousel-bg-${i}`);
+          loadDriveImageRobust(imgEl, bgEl, url);
+        });
+
+        if (carouselPhotos.length > 1) {
+          prevBtn.classList.remove('hidden');
+          nextBtn.classList.remove('hidden');
+          dotsWrap.classList.remove('hidden');
+          dotsWrap.innerHTML = carouselPhotos.map((_, i) =>
+            `<button type="button" onclick="event.stopPropagation(); goToCarouselSlide(${i})" aria-label="第 ${i + 1} 張照片"></button>`
+          ).join('');
+          startCarouselTimer();
+        } else {
+          prevBtn.classList.add('hidden');
+          nextBtn.classList.add('hidden');
+          dotsWrap.classList.add('hidden');
+          dotsWrap.innerHTML = '';
+        }
+
+        updateCarouselUI();
+      }
+
+      window.stepCarousel = function(delta) {
+        if (carouselPhotos.length <= 1) return;
+        carouselIndex = (carouselIndex + delta + carouselPhotos.length) % carouselPhotos.length;
+        updateCarouselUI();
+        startCarouselTimer();
       };
 
+      window.goToCarouselSlide = function(idx) {
+        if (idx < 0 || idx >= carouselPhotos.length) return;
+        carouselIndex = idx;
+        updateCarouselUI();
+        startCarouselTimer();
+      };
+
+      // 輪播區塊手機左右滑動手勢
+      (function bindCarouselSwipe() {
+        const vp = document.getElementById('carousel-viewport');
+        if (!vp) return;
+        let startX = 0;
+        vp.addEventListener('touchstart', (e) => {
+          if (e.touches && e.touches.length === 1) startX = e.touches[0].clientX;
+        }, { passive: true });
+        vp.addEventListener('touchend', (e) => {
+          if (!startX || !e.changedTouches || !e.changedTouches.length) return;
+          const dx = e.changedTouches[0].clientX - startX;
+          startX = 0;
+          if (Math.abs(dx) > 40) {
+            window.stepCarousel(dx < 0 ? 1 : -1);
+          }
+        }, { passive: true });
+      })();
+
+      // ==================== 祝福區上方「陽光橘貓互動」專屬相框 ====================
+      function renderCatPhotoFrame() {
+        const showcase = document.getElementById('cat-photo-showcase');
+        const catUrl = parsePhotoUrls(appSettings.catPhoto)[0] || '';
+        if (!catUrl) {
+          showcase.classList.add('hidden');
+          return;
+        }
+        showcase.classList.remove('hidden');
+        const imgEl = document.getElementById('cat-photo-img');
+        const bgEl = document.getElementById('cat-photo-bg');
+        loadDriveImageRobust(imgEl, bgEl, catUrl);
+      }
+
+      // ==================== 滿版婚紗照檢視視窗 (Lightbox) ====================
+      function renderLightboxImage() {
+        const imgEl = document.getElementById('lightbox-img');
+        const counterEl = document.getElementById('lightbox-counter');
+        const prevBtn = document.getElementById('lightbox-prev');
+        const nextBtn = document.getElementById('lightbox-next');
+
+        if (!lightboxPhotos.length) return;
+        const url = lightboxPhotos[lightboxIndex];
+        counterEl.textContent = `${lightboxIndex + 1} / ${lightboxPhotos.length}`;
+        prevBtn.classList.toggle('hidden', lightboxPhotos.length <= 1);
+        nextBtn.classList.toggle('hidden', lightboxPhotos.length <= 1);
+
+        imgEl.style.opacity = '0.35';
+        loadDriveImageRobust(imgEl, null, url, () => {
+          imgEl.style.opacity = '1';
+        });
+      }
+
+      function openLightboxWith(urls, startIdx) {
+        if (!urls || !urls.length) return;
+        lightboxPhotos = urls.slice();
+        lightboxIndex = Math.max(0, Math.min(startIdx || 0, lightboxPhotos.length - 1));
+        stopCarouselTimer();
+        document.getElementById('photo-lightbox').classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+        renderLightboxImage();
+      }
+
+      window.openCarouselLightbox = function() {
+        openLightboxWith(carouselPhotos, carouselIndex);
+      };
+
+      window.openCatLightbox = function() {
+        const catUrl = parsePhotoUrls(appSettings.catPhoto)[0] || '';
+        if (catUrl) openLightboxWith([catUrl], 0);
+      };
+
+      window.closeLightbox = function() {
+        document.getElementById('photo-lightbox').classList.add('hidden');
+        document.body.style.overflow = '';
+        startCarouselTimer();
+      };
+
+      window.stepLightbox = function(delta) {
+        if (lightboxPhotos.length <= 1) return;
+        lightboxIndex = (lightboxIndex + delta + lightboxPhotos.length) % lightboxPhotos.length;
+        renderLightboxImage();
+      };
+
+      // Lightbox 手機滑動與鍵盤控制
+      (function bindLightboxControls() {
+        const stage = document.getElementById('lightbox-stage');
+        if (stage) {
+          let startX = 0;
+          stage.addEventListener('touchstart', (e) => {
+            if (e.touches && e.touches.length === 1) startX = e.touches[0].clientX;
+          }, { passive: true });
+          stage.addEventListener('touchend', (e) => {
+            if (!startX || !e.changedTouches || !e.changedTouches.length) return;
+            const dx = e.changedTouches[0].clientX - startX;
+            startX = 0;
+            if (Math.abs(dx) > 40) window.stepLightbox(dx < 0 ? 1 : -1);
+          }, { passive: true });
+        }
+        document.addEventListener('keydown', (e) => {
+          const lb = document.getElementById('photo-lightbox');
+          if (!lb || lb.classList.contains('hidden')) return;
+          if (e.key === 'Escape') window.closeLightbox();
+          if (e.key === 'ArrowLeft') window.stepLightbox(-1);
+          if (e.key === 'ArrowRight') window.stepLightbox(1);
+        });
+      })();
+
+      // ==================== 語言切換與賓客表單渲染 ====================
       function updateLangButtons() {
         const btnZh = document.getElementById('btn-lang-zh');
         const btnEn = document.getElementById('btn-lang-en');
@@ -1304,27 +1559,30 @@
           btnZh.className = 'px-3.5 py-1 rounded-full text-xs font-medium transition cursor-pointer bg-sage text-white shadow-xs';
           btnEn.className = 'px-3.5 py-1 rounded-full text-xs font-medium transition cursor-pointer text-ink-muted hover:text-ink';
         } else {
-          btnEn.className = 'px-3.5 py-1 rounded-full text-xs font-medium transition cursor-pointer bg-sea text-white shadow-xs';
+          btnEn.className = 'px-3.5 py-1 rounded-full text-xs font-medium transition cursor-pointer bg-sage text-white shadow-xs';
           btnZh.className = 'px-3.5 py-1 rounded-full text-xs font-medium transition cursor-pointer text-ink-muted hover:text-ink';
         }
       }
 
-      // ==================== 表單渲染 ====================
-      function renderRadioGroup(containerId, name, options, onChangeHandler, preserveValue) {
-        const container = document.getElementById(containerId);
-        if (!container) return;
-        let selectedIdx = 0;
-        if (preserveValue) {
-          const found = options.findIndex(o => o.value === preserveValue);
-          if (found !== -1) selectedIdx = found;
-        }
-        container.innerHTML = options.map((opt, idx) => {
+      window.setLanguage = function(lang) {
+        if (lang !== 'zh' && lang !== 'en') return;
+        currentLang = lang;
+        renderEventForm(true);
+      };
+
+      function renderRadioGroup(containerId, name, options, selectedValue, onChangeHandlerName) {
+        const wrap = document.getElementById(containerId);
+        if (!wrap) return;
+        const effectiveSelected = selectedValue || (options[0] ? options[0].value : '');
+        wrap.innerHTML = options.map((opt) => {
           const labelText = currentLang === 'en' ? opt.en : opt.zh;
+          const isChecked = opt.value === effectiveSelected;
+          const onChangeAttr = onChangeHandlerName ? `onchange="${onChangeHandlerName}()"` : '';
           return `
-            <label class="radio-card block cursor-pointer">
-              <input type="radio" name="${name}" value="${escapeHtml(opt.value)}" ${idx === selectedIdx ? 'checked' : ''} class="sr-only" onchange="${onChangeHandler}" />
-              <div class="radio-card-body flex items-center gap-3 px-4 py-3 rounded-xl border border-stone-200 bg-white/75 hover:bg-ivory transition-all">
-                <span class="radio-dot w-4 h-4 rounded-full border border-stone-400 flex items-center justify-center shrink-0 transition-colors"></span>
+            <label class="radio-card block cursor-pointer select-none">
+              <input type="radio" name="${name}" value="${escapeHtml(opt.value)}" ${isChecked ? 'checked' : ''} ${onChangeAttr} class="sr-only" />
+              <div class="radio-card-body flex items-center gap-3 px-4 py-3 rounded-xl border border-stone-200 bg-white/80 hover:border-sage/50 transition">
+                <span class="radio-dot w-4 h-4 rounded-full border-2 border-stone-300 flex items-center justify-center shrink-0 transition"></span>
                 <span class="text-sm text-ink leading-snug">${escapeHtml(labelText)}</span>
               </div>
             </label>
@@ -1332,353 +1590,132 @@
         }).join('');
       }
 
-      function renderEventForm(preserveSelections) {
-        const cfg = EVENTS[currentEvent];
-        const evTxt = cfg[currentLang] || cfg.zh;
+      function renderEventForm(preserveSelections = false) {
+        const evCfg = EVENTS[currentEvent] || EVENTS.taipei;
+        const evTxt = evCfg[currentLang] || evCfg.zh;
 
         const prevRelation = preserveSelections ? getRadioVal('relation') : '';
         const prevAttendance = preserveSelections ? getRadioVal('attendance') : '';
         const prevInvite = preserveSelections ? getRadioVal('inviteMethod') : '';
 
-        document.title = t('pageTitle');
+        document.title = evTxt.pageTitle || t('pageTitle');
         updateLangButtons();
 
-        const previewBanner = document.getElementById('admin-preview-banner');
-        if (previewBanner) {
-          previewBanner.classList.toggle('hidden', !isAdminPreviewing);
-        }
-
+        // Hero 與藝術插畫文字
         setText('hero-couple-sub', t('coupleSub'));
         setText('lbl-tap-zoom', t('tapZoom'));
-        setText('lbl-cat-zoom', t('catZoom'));
-        setText('lightbox-hint', t('lightboxHint'));
-
-        setText('svg-event-date', cfg.svgDate);
-        setText('svg-event-place', evTxt.svgPlace);
+        setText('lbl-cat-zoom', t('tapZoom'));
         setText('polaroid-caption-left', evTxt.polaroidCaption);
+        setText('svg-event-date', evCfg.svgDate);
+        setText('svg-event-place', evTxt.svgPlace);
         setText('hero-title', evTxt.title);
         setText('hero-intro', evTxt.intro);
 
+        // 活動資訊卡
         setText('lbl-event-info-title', t('eventInfoTitle'));
-        setText('lbl-date', t('date'));
-        setText('lbl-time', t('time'));
-        setText('lbl-location', t('location'));
+        setText('lbl-date', t('dateLabel'));
+        setText('info-date', evTxt.date);
+        setText('lbl-time', t('timeLabel'));
+        setText('info-time', evTxt.time);
+        setText('lbl-location', t('locationLabel'));
+        setText('info-location', evTxt.location);
         setText('lbl-map-btn', t('mapBtn'));
-        setText('lbl-traffic', t('traffic'));
-
-        setText('info-date', evTxt.dateText);
-        setText('info-time', evTxt.timeText);
-        setText('info-location', evTxt.locationText);
-        const infoMap = document.getElementById('info-map-link');
-        if (infoMap) infoMap.href = cfg.mapUrl;
-        const successMap = document.getElementById('success-map-link');
-        if (successMap) successMap.href = cfg.mapUrl;
-        const infoTraffic = document.getElementById('info-traffic');
-        if (infoTraffic) infoTraffic.innerHTML = evTxt.trafficHtml;
+        setText('lbl-traffic', t('trafficLabel'));
         setText('info-deadline-note', evTxt.deadlineNote);
 
+        const mapLink = document.getElementById('info-map-link');
+        const successMapLink = document.getElementById('success-map-link');
+        if (mapLink) mapLink.href = evCfg.mapUrl;
+        if (successMapLink) successMapLink.href = evCfg.mapUrl;
+
+        const trafficWrap = document.getElementById('info-traffic');
+        if (trafficWrap) {
+          trafficWrap.innerHTML = evTxt.traffic.map(line => `<p>${escapeHtml(line)}</p>`).join('');
+        }
+
+        // 表單標題與欄位標籤
         setText('lbl-form-title', t('formTitle'));
         const formSubEl = document.getElementById('lbl-form-sub');
         if (formSubEl) formSubEl.innerHTML = t('formSubHtml');
 
-        setText('lbl-name', t('name'));
-        setPlaceholder('field-name', t('namePh'));
-        setText('lbl-phone', t('phone'));
-        setPlaceholder('field-phone', t('phonePh'));
-        setText('lbl-social', t('social'));
-        setPlaceholder('field-social', t('socialPh'));
-        setText('lbl-relation', t('relation'));
-        setText('lbl-attendance', t('attendance'));
-        setText('lbl-headcount', t('headcount'));
-        setText('lbl-children', t('children'));
-        setText('lbl-vegetarian', t('vegetarian'));
+        setText('lbl-name', t('nameLabel'));
+        setPlaceholder('field-name', t('namePlaceholder'));
+        setText('lbl-phone', t('phoneLabel'));
+        setPlaceholder('field-phone', t('phonePlaceholder'));
+        setText('lbl-social', t('socialLabel'));
+        setPlaceholder('field-social', t('socialPlaceholder'));
+        setText('lbl-relation', t('relationLabel'));
+        setText('lbl-attendance', evTxt.attendanceLabel);
+        setText('lbl-headcount', t('headcountLabel'));
+        setText('lbl-children', t('childrenLabel'));
+        setText('lbl-vegetarian', t('vegetarianLabel'));
         setText('lbl-parking-title', t('parkingTitle'));
-        setText('lbl-optional-1', t('optional'));
         setText('lbl-parking-desc', t('parkingDesc'));
-        setPlaceholder('field-parking', t('parkingPh'));
-        setText('lbl-invite', t('invite'));
-        setText('lbl-address', t('address'));
-        setPlaceholder('field-address', t('addressPh'));
+        setPlaceholder('field-parking', t('parkingPlaceholder'));
+        setText('lbl-optional-1', t('optionalTag'));
+        setText('lbl-optional-2', t('optionalTag'));
+        setText('lbl-invite', t('inviteLabel'));
+        setText('lbl-address', t('addressLabel'));
+        setPlaceholder('field-address', t('addressPlaceholder'));
         setText('lbl-cat-quote', t('catQuote'));
-        setText('lbl-blessing', t('blessing'));
-        setText('lbl-optional-2', t('optional'));
-        setPlaceholder('field-blessing', t('blessingPh'));
+        setText('lbl-blessing', t('blessingLabel'));
+        setPlaceholder('field-blessing', t('blessingPlaceholder'));
 
+        // 送出按鈕與成功畫面文字
         const submitBtn = document.getElementById('btn-submit-rsvp');
-        if (submitBtn && !submitBtn.disabled) {
+        if (!submitBtn || !submitBtn.disabled) {
           setText('lbl-submit-btn', t('submitBtn'));
         }
-
-        // 同步更新成功頁文案（即使賓客在成功頁切換語言也會即時轉換）
         setText('lbl-success-title', t('successTitle'));
-        setText('success-message-text', evTxt.thankYou);
-        setText('lbl-add-cal', t('addCal'));
-        setText('lbl-open-map', t('openMap'));
-        setText('lbl-submit-another', t('submitAnother'));
+        setText('success-message-text', evTxt.successMsg);
+        setText('lbl-add-cal', t('addCalBtn'));
+        setText('lbl-open-map', t('openMapBtn'));
+        setText('lbl-submit-another', t('submitAnotherBtn'));
+        setText('lightbox-hint', t('lightboxHint'));
 
-        if (configLoaded && !preserveSelections) {
-          setupCarouselPhotos();
-          setupCatPhotoFrame();
-        }
+        // 場次專屬欄位切換
+        document.getElementById('wrap-social').classList.toggle('hidden', currentEvent !== 'kaohsiung');
+        document.getElementById('wrap-taipei-parking').classList.toggle('hidden', currentEvent !== 'taipei');
 
-        renderRadioGroup('relation-options', 'relation', cfg.relations, '', prevRelation);
-        renderRadioGroup('attendance-options', 'attendance', cfg.attendanceOptions, 'handleAttendanceChange()', prevAttendance);
-        renderRadioGroup('invite-options', 'inviteMethod', cfg.inviteOptions, 'handleInviteChange()', prevInvite);
+        // 渲染單選卡片
+        renderRadioGroup('relation-options', 'relation', evCfg.relationOptions, prevRelation, '');
+        renderRadioGroup('attendance-options', 'attendance', evCfg.attendanceOptions, prevAttendance, 'handleAttendanceChange');
+        renderRadioGroup('invite-options', 'inviteMethod', evCfg.inviteOptions, prevInvite, 'handleInviteChange');
 
-        if (currentEvent === 'taipei') {
-          document.getElementById('wrap-social').classList.add('hidden');
-          document.getElementById('wrap-taipei-parking').classList.remove('hidden');
-        } else {
-          document.getElementById('wrap-social').classList.remove('hidden');
-          document.getElementById('wrap-taipei-parking').classList.add('hidden');
-        }
-
-        handleAttendanceChange();
-        handleInviteChange();
-      }
-
-      // ==================== 上方婚紗照淡入淡出輪播 ====================
-      function parsePhotoUrls(rawStr) {
-        return String(rawStr || '')
-          .split(/\r?\n|,/)
-          .map(s => s.trim())
-          .filter(s => s.startsWith('http') || extractDriveFileId(s));
-      }
-
-      function setupCarouselPhotos() {
-        const raw = currentEvent === 'taipei' ? appSettings.coverTaipei : appSettings.coverKaohsiung;
-        carouselPhotos = parsePhotoUrls(raw);
-        carouselIndex = 0;
-
-        const track = document.getElementById('hero-carousel-track');
-        const svgEl = document.getElementById('hero-cover-svg');
-        const prevBtn = document.getElementById('carousel-prev');
-        const nextBtn = document.getElementById('carousel-next');
-        const dotsWrap = document.getElementById('carousel-dots');
-        const zoomBtn = document.getElementById('btn-expand-carousel');
-
-        if (carouselTimer) {
-          clearInterval(carouselTimer);
-          carouselTimer = null;
-        }
-
-        if (!carouselPhotos.length) {
-          track.innerHTML = '';
-          track.classList.add('hidden');
-          svgEl.classList.remove('hidden');
-          prevBtn.classList.add('hidden');
-          nextBtn.classList.add('hidden');
-          dotsWrap.classList.add('hidden');
-          zoomBtn.classList.add('hidden');
-          setText('film-counter-badge', 'FILM 116-03');
-          return;
-        }
-
-        svgEl.classList.add('hidden');
-        track.classList.remove('hidden');
-        zoomBtn.classList.remove('hidden');
-
-        track.innerHTML = carouselPhotos.map((_, idx) => `
-          <div id="carousel-slide-${idx}" onclick="openCarouselLightbox()"
-            class="carousel-slide ${idx === 0 ? 'is-active' : ''} cursor-zoom-in overflow-hidden bg-[#ECE5D9] photo-shimmer">
-            <img id="carousel-blur-${idx}" alt="" aria-hidden="true" class="absolute inset-0 w-full h-full object-cover blur-xl scale-110 opacity-35 pointer-events-none" />
-            <img id="carousel-img-${idx}" alt="文傑＆鄭萱 婚紗照 ${idx + 1}" class="relative z-10 w-full h-full object-contain opacity-0 transition-opacity duration-500" />
-          </div>
-        `).join('');
-
-        carouselPhotos.forEach((url, idx) => {
-          const slideEl = document.getElementById(`carousel-slide-${idx}`);
-          const imgEl = document.getElementById(`carousel-img-${idx}`);
-          const blurEl = document.getElementById(`carousel-blur-${idx}`);
-          loadDriveImageRobust(imgEl, blurEl, url, () => {
-            imgEl.classList.remove('opacity-0');
-            if (slideEl) slideEl.classList.remove('photo-shimmer');
-          }, () => {
-            if (slideEl) slideEl.classList.remove('photo-shimmer');
-          });
-        });
-
-        if (carouselPhotos.length > 1) {
-          prevBtn.classList.remove('hidden');
-          nextBtn.classList.remove('hidden');
-          dotsWrap.classList.remove('hidden');
-          dotsWrap.innerHTML = carouselPhotos.map((_, idx) => `
-            <button type="button" onclick="event.stopPropagation(); goToSlide(${idx})" id="carousel-dot-${idx}"
-              class="h-2 rounded-full transition-all cursor-pointer ${idx === 0 ? 'bg-white w-4' : 'bg-white/50 w-2'}" aria-label="第 ${idx + 1} 張"></button>
-          `).join('');
-
-          carouselTimer = setInterval(() => window.stepCarousel(1), 4200);
-        } else {
-          prevBtn.classList.add('hidden');
-          nextBtn.classList.add('hidden');
-          dotsWrap.classList.add('hidden');
-        }
-
-        updateCarouselUi();
-      }
-
-      function updateCarouselUi() {
-        if (!carouselPhotos.length) return;
-        for (let i = 0; i < carouselPhotos.length; i++) {
-          const slide = document.getElementById(`carousel-slide-${i}`);
-          if (slide) slide.classList.toggle('is-active', i === carouselIndex);
-          const dot = document.getElementById(`carousel-dot-${i}`);
-          if (dot) dot.className = `h-2 rounded-full transition-all cursor-pointer ${i === carouselIndex ? 'bg-white w-4' : 'bg-white/50 w-2'}`;
-        }
-        const curStr = String(carouselIndex + 1).padStart(2, '0');
-        const totStr = String(carouselPhotos.length).padStart(2, '0');
-        setText('film-counter-badge', `FILM ${curStr} / ${totStr}`);
-      }
-
-      window.stepCarousel = function(delta) {
-        if (!carouselPhotos.length) return;
-        carouselIndex = (carouselIndex + delta + carouselPhotos.length) % carouselPhotos.length;
-        updateCarouselUi();
-      };
-
-      window.goToSlide = function(idx) {
-        if (!carouselPhotos.length) return;
-        carouselIndex = idx;
-        updateCarouselUi();
-      };
-
-      // 輪播框手機左右滑動手勢
-      (function bindCarouselSwipe() {
-        const viewport = document.getElementById('carousel-viewport');
-        if (!viewport) return;
-        let startX = 0;
-        viewport.addEventListener('touchstart', (e) => {
-          if (e.touches && e.touches.length) startX = e.touches[0].clientX;
-        }, { passive: true });
-        viewport.addEventListener('touchend', (e) => {
-          if (!e.changedTouches || !e.changedTouches.length) return;
-          const diff = e.changedTouches[0].clientX - startX;
-          if (Math.abs(diff) > 38) window.stepCarousel(diff < 0 ? 1 : -1);
-        }, { passive: true });
-      })();
-
-      // ==================== 祝福區上方專屬橘貓婚紗相框 ====================
-      function setupCatPhotoFrame() {
-        const box = document.getElementById('cat-photo-showcase');
-        const raw = String(appSettings.catPhoto || '').trim();
-        if (!raw) {
-          box.classList.add('hidden');
-          return;
-        }
-        box.classList.remove('hidden');
-        const imgEl = document.getElementById('cat-photo-img');
-        const bgEl = document.getElementById('cat-photo-bg');
-        loadDriveImageRobust(imgEl, bgEl, raw, () => {
-          if (imgEl.parentElement) imgEl.parentElement.classList.remove('photo-shimmer');
-        }, () => {
-          box.classList.add('hidden');
-        });
-      }
-
-      // ==================== 滿版婚紗照檢視視窗 (Lightbox) ====================
-      window.openCarouselLightbox = function() {
-        if (!carouselPhotos.length) return;
-        openLightboxWithList(carouselPhotos, carouselIndex);
-      };
-
-      window.openCatLightbox = function() {
-        const raw = String(appSettings.catPhoto || '').trim();
-        if (!raw) return;
-        openLightboxWithList([raw], 0);
-      };
-
-      function openLightboxWithList(list, startIdx) {
-        lightboxList = list.slice();
-        lightboxIndex = startIdx || 0;
-        document.getElementById('photo-lightbox').classList.remove('hidden');
-        document.body.style.overflow = 'hidden';
-        renderLightboxSlide();
-      }
-
-      function renderLightboxSlide() {
-        if (!lightboxList.length) return;
-        const imgEl = document.getElementById('lightbox-img');
-        const prevBtn = document.getElementById('lightbox-prev');
-        const nextBtn = document.getElementById('lightbox-next');
-        setText('lightbox-counter', `${lightboxIndex + 1} / ${lightboxList.length}`);
-        prevBtn.classList.toggle('hidden', lightboxList.length <= 1);
-        nextBtn.classList.toggle('hidden', lightboxList.length <= 1);
-        imgEl.style.opacity = '0.35';
-        loadDriveImageRobust(imgEl, null, lightboxList[lightboxIndex], () => {
-          imgEl.style.opacity = '1';
-        });
-      }
-
-      window.stepLightbox = function(delta) {
-        if (lightboxList.length <= 1) return;
-        lightboxIndex = (lightboxIndex + delta + lightboxList.length) % lightboxList.length;
-        renderLightboxSlide();
-      };
-
-      window.closeLightbox = function() {
-        document.getElementById('photo-lightbox').classList.add('hidden');
-        document.body.style.overflow = '';
-      };
-
-      (function bindLightboxControls() {
-        const stage = document.getElementById('lightbox-stage');
-        let startX = 0;
-        if (stage) {
-          stage.addEventListener('touchstart', (e) => {
-            if (e.touches && e.touches.length) startX = e.touches[0].clientX;
-          }, { passive: true });
-          stage.addEventListener('touchend', (e) => {
-            if (!e.changedTouches || !e.changedTouches.length) return;
-            const diff = e.changedTouches[0].clientX - startX;
-            if (Math.abs(diff) > 38) window.stepLightbox(diff < 0 ? 1 : -1);
-          }, { passive: true });
-        }
-        document.addEventListener('keydown', (e) => {
-          const modal = document.getElementById('photo-lightbox');
-          if (!modal || modal.classList.contains('hidden')) return;
-          if (e.key === 'Escape') window.closeLightbox();
-          if (e.key === 'ArrowLeft') window.stepLightbox(-1);
-          if (e.key === 'ArrowRight') window.stepLightbox(1);
-        });
-      })();
-
-      // ==================== 表單互動與送出 ====================
-      function getRadioVal(name) {
-        const checked = document.querySelector(`input[name="${name}"]:checked`);
-        return checked ? checked.value : '';
-      }
-
-      function isGuestAttending() {
-        return !getRadioVal('attendance').includes('遺憾無法到場');
+        window.handleAttendanceChange();
+        window.handleInviteChange();
       }
 
       window.handleAttendanceChange = function() {
-        const attending = isGuestAttending();
+        const att = getRadioVal('attendance');
+        const isNotAttending = att.includes('遺憾無法到場');
         const detailsBlock = document.getElementById('attending-details-block');
-        if (attending) {
-          detailsBlock.classList.remove('hidden');
-          if (parseInt(document.getElementById('field-headcount').value, 10) < 1) {
-            document.getElementById('field-headcount').value = 1;
-          }
-        } else {
-          detailsBlock.classList.add('hidden');
+        if (detailsBlock) {
+          detailsBlock.classList.toggle('hidden', isNotAttending);
         }
       };
 
       window.handleInviteChange = function() {
-        const val = getRadioVal('inviteMethod');
-        document.getElementById('wrap-address').classList.toggle('hidden', !val.includes('需要紙本喜帖'));
+        const inv = getRadioVal('inviteMethod');
+        const needsPaper = inv.includes('需要紙本喜帖');
+        const wrapAddr = document.getElementById('wrap-address');
+        if (wrapAddr) {
+          wrapAddr.classList.toggle('hidden', !needsPaper);
+        }
       };
 
-      window.stepNumber = function(inputId, delta, min, max) {
-        const el = document.getElementById(inputId);
-        let val = parseInt(el.value, 10) || 0;
-        val = Math.min(max, Math.max(min, val + delta));
-        el.value = val;
+      window.stepNumber = function(fieldId, delta, minVal, maxVal) {
+        const input = document.getElementById(fieldId);
+        if (!input) return;
+        const cur = parseInt(input.value, 10) || 0;
+        const next = Math.max(minVal, Math.min(maxVal, cur + delta));
+        input.value = next;
       };
 
+      // ==================== 表單驗證與送出 ====================
       document.getElementById('rsvp-form').addEventListener('submit', async (e) => {
         e.preventDefault();
+
         const name = document.getElementById('field-name').value.trim();
         const phone = document.getElementById('field-phone').value.trim();
         const social = document.getElementById('field-social').value.trim();
@@ -1686,14 +1723,20 @@
         const attendance = getRadioVal('attendance');
         const inviteMethod = getRadioVal('inviteMethod');
         const address = document.getElementById('field-address').value.trim();
+        const parkingNote = document.getElementById('field-parking').value.trim();
         const blessing = document.getElementById('field-blessing').value.trim();
 
         if (!name) return showToast(t('errName'), 'error');
         if (!phone) return showToast(t('errPhone'), 'error');
         if (currentEvent === 'kaohsiung' && !social) return showToast(t('errSocial'), 'error');
-        if (inviteMethod.includes('需要紙本喜帖') && !address) return showToast(t('errAddress'), 'error');
+        if (!relation) return showToast(t('errRelation'), 'error');
+        if (!attendance) return showToast(t('errAttendance'), 'error');
+        if (!inviteMethod) return showToast(t('errInvite'), 'error');
 
-        const attending = isGuestAttending();
+        const needsPaper = inviteMethod.includes('需要紙本喜帖');
+        if (needsPaper && !address) return showToast(t('errAddress'), 'error');
+
+        const isAttending = !attendance.includes('遺憾無法到場');
         const payload = {
           event: currentEvent,
           name,
@@ -1701,12 +1744,12 @@
           social: currentEvent === 'kaohsiung' ? social : '',
           relation,
           attendance,
-          headcount: attending ? parseInt(document.getElementById('field-headcount').value, 10) : 0,
-          children: attending ? parseInt(document.getElementById('field-children').value, 10) : 0,
-          vegetarian: attending ? parseInt(document.getElementById('field-vegetarian').value, 10) : 0,
-          parkingNote: (currentEvent === 'taipei' && attending) ? document.getElementById('field-parking').value.trim() : '',
+          headcount: isAttending ? (parseInt(document.getElementById('field-headcount').value, 10) || 1) : 0,
+          children: isAttending ? (parseInt(document.getElementById('field-children').value, 10) || 0) : 0,
+          vegetarian: isAttending ? (parseInt(document.getElementById('field-vegetarian').value, 10) || 0) : 0,
+          parkingNote: (currentEvent === 'taipei' && isAttending) ? parkingNote : '',
           inviteMethod,
-          address: inviteMethod.includes('需要紙本喜帖') ? address : '',
+          address: needsPaper ? address : '',
           blessing
         };
 
@@ -1720,20 +1763,13 @@
           const res = await apiPost('submitRsvp', { payload });
           if (res && res.success) {
             document.getElementById('rsvp-form-section').classList.add('hidden');
-            const evTxt = EVENTS[currentEvent][currentLang] || EVENTS[currentEvent].zh;
-            setText('lbl-success-title', t('successTitle'));
-            setText('success-message-text', evTxt.thankYou);
-            setText('lbl-add-cal', t('addCal'));
-            setText('lbl-open-map', t('openMap'));
-            setText('lbl-submit-another', t('submitAnother'));
             document.getElementById('rsvp-success-section').classList.remove('hidden');
             window.scrollTo({ top: 0, behavior: 'smooth' });
-            showToast(t('toastSuccess'), 'success');
           } else {
-            showToast((res && res.message) || t('errGeneral'), 'error');
+            showToast((res && res.message) || t('submitFail'), 'error');
           }
         } catch (err) {
-          showToast(err.message || t('errGeneral'), 'error');
+          showToast(t('submitFail'), 'error');
         } finally {
           btn.disabled = false;
           setText('lbl-submit-btn', t('submitBtn'));
@@ -1749,396 +1785,417 @@
         document.getElementById('rsvp-success-section').classList.add('hidden');
         document.getElementById('rsvp-form-section').classList.remove('hidden');
         renderEventForm(false);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
       };
 
       window.downloadICS = function() {
-        const ev = EVENTS[currentEvent].ics;
-        const icsContent = [
+        const cfg = EVENTS[currentEvent] || EVENTS.taipei;
+        const summary = currentLang === 'en' ? cfg.ics.summaryEn : cfg.ics.summaryZh;
+        const lines = [
           'BEGIN:VCALENDAR',
           'VERSION:2.0',
-          'PRODID:-//JJShinyWedding//RSVP//ZH',
+          'PRODID:-//JJ & Shiny Wedding RSVP//EN',
           'BEGIN:VEVENT',
-          `DTSTART:${ev.start}`,
-          `DTEND:${ev.end}`,
-          `SUMMARY:${ev.title}`,
-          `LOCATION:${ev.location}`,
-          `DESCRIPTION:${ev.description}`,
+          `DTSTART:${cfg.ics.start}`,
+          `DTEND:${cfg.ics.end}`,
+          `SUMMARY:${summary}`,
+          `LOCATION:${cfg.ics.location}`,
+          'DESCRIPTION:JJ & Shiny (Wen-Chieh & Hsuan) March 2027',
           'END:VEVENT',
           'END:VCALENDAR'
-        ].join('\r\n');
-
-        const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+        ];
+        const blob = new Blob([lines.join('\r\n')], { type: 'text/calendar;charset=utf-8' });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = `${currentEvent === 'taipei' ? '1160306_JJShiny訂婚' : '1160313_JJShiny結婚'}.ics`;
+        a.download = cfg.ics.filename;
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
         URL.revokeObjectURL(url);
-        showToast(t('toastCal'), 'success');
       };
 
-      // ==================== 後台預覽切換 ====================
-      window.previewEventFromAdmin = function(ev) {
-        isAdminPreviewing = true;
-        currentEvent = ev;
-        configLoaded = true;
-        const loader = document.getElementById('hero-photo-loading');
-        if (loader) loader.classList.add('hidden');
-        document.getElementById('admin-view').classList.add('hidden');
-        document.getElementById('admin-login-gate').classList.add('hidden');
-        document.getElementById('guest-view').classList.remove('hidden');
-        document.getElementById('rsvp-success-section').classList.add('hidden');
-        document.getElementById('rsvp-form-section').classList.remove('hidden');
-        renderEventForm(false);
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      };
-
-      window.returnToAdminFromPreview = function() {
-        isAdminPreviewing = false;
-        document.getElementById('guest-view').classList.add('hidden');
-        document.getElementById('admin-view').classList.remove('hidden');
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      };
-
-      // ==================== 後台驗證與操作（?mode=admin） ====================
+      // ==================== 新人總召後台登入、預覽與分頁控制 ====================
       window.verifyAdminPassword = async function() {
-        const input = document.getElementById('admin-password-input').value.trim();
-        if (!input) return showToast('請輸入後台密碼', 'error');
+        const input = document.getElementById('admin-password-input');
+        const pwd = (input.value || '').trim();
+        if (!pwd) return showToast('請輸入後台密碼', 'error');
 
         const btn = document.getElementById('btn-verify-pwd');
         btn.disabled = true;
-        btn.textContent = '驗證中...';
+        btn.textContent = '驗證並載入試算表資料中...';
 
         try {
-          const res = await apiPost('verifyAndLoadAdmin', { password: input });
+          const res = await apiPost('verifyAndLoadAdmin', { password: pwd });
           if (res && res.success) {
-            verifiedAdminPassword = input;
+            verifiedAdminPassword = pwd;
             rsvpList = res.rsvps || [];
             if (res.settings) appSettings = res.settings;
-            isAdminPreviewing = false;
-            document.getElementById('guest-view').classList.add('hidden');
+
             document.getElementById('admin-login-gate').classList.add('hidden');
+            document.getElementById('guest-view').classList.add('hidden');
             document.getElementById('admin-view').classList.remove('hidden');
-            setText('db-status-badge', `已同步最新資料（共 ${rsvpList.length} 筆）`);
+            document.title = 'JJ & Shiny｜婚禮總召統計後台';
+
             updateShareUrls();
             populateSettingsInputs();
             window.switchAdminTab('dashboard');
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+            refreshAdminViews();
+            showToast('登入成功，已同步最新試算表資料！', 'success');
           } else {
-            showToast((res && res.message) || '密碼不正確（預設密碼為 0306）', 'error');
+            showToast((res && res.message) || '密碼錯誤', 'error');
+            input.value = '';
+            input.focus();
           }
         } catch (err) {
-          showToast(err.message || '連線驗證失敗，請稍後再試', 'error');
+          showToast('連線後台失敗，請稍後再試', 'error');
         } finally {
           btn.disabled = false;
           btn.textContent = '登入總召後台';
         }
       };
 
-      window.logoutAdmin = function() {
-        verifiedAdminPassword = '';
-        isAdminPreviewing = false;
-        document.getElementById('admin-password-input').value = '';
-        document.getElementById('admin-view').classList.add('hidden');
-        document.getElementById('guest-view').classList.add('hidden');
-        document.getElementById('admin-login-gate').classList.remove('hidden');
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      };
-
       window.refreshFromSheet = async function() {
-        setText('db-status-badge', '同步中...');
+        const badge = document.getElementById('db-status-badge');
+        if (badge) badge.textContent = '同步中...';
         try {
           const res = await apiPost('verifyAndLoadAdmin', { password: verifiedAdminPassword });
           if (res && res.success) {
             rsvpList = res.rsvps || [];
             if (res.settings) appSettings = res.settings;
-            setText('db-status-badge', `已同步最新資料（共 ${rsvpList.length} 筆）`);
+            populateSettingsInputs();
             refreshAdminViews();
-            showToast('已更新最新試算表資料', 'success');
+            if (badge) badge.textContent = '已同步最新資料（' + new Date().toLocaleTimeString('zh-TW', { hour12: false }) + '）';
+            showToast('已重新載入試算表最新資料', 'success');
+          } else {
+            showToast((res && res.message) || '同步失敗', 'error');
           }
         } catch (err) {
-          setText('db-status-badge', '同步失敗');
           showToast('同步失敗，請稍後再試', 'error');
         }
       };
 
-      window.switchAdminTab = function(tab) {
-        currentAdminTab = tab;
-        ['dashboard', 'guests', 'blessings', 'settings'].forEach((tName) => {
-          document.getElementById(`admin-tab-${tName}`).classList.toggle('hidden', tName !== tab);
-          const btn = document.getElementById(`tab-btn-${tName}`);
-          btn.className = tName === tab
-            ? 'admin-tab-btn px-4 py-2.5 rounded-xl text-sm font-medium whitespace-nowrap transition cursor-pointer bg-sage text-white shadow-sm'
-            : 'admin-tab-btn px-4 py-2.5 rounded-xl text-sm font-medium whitespace-nowrap transition cursor-pointer bg-white text-ink-muted hover:bg-parchment';
+      window.logoutAdmin = function() {
+        verifiedAdminPassword = '';
+        rsvpList = [];
+        document.getElementById('admin-view').classList.add('hidden');
+        document.getElementById('admin-login-gate').classList.remove('hidden');
+        const pwdEl = document.getElementById('admin-password-input');
+        if (pwdEl) {
+          pwdEl.value = '';
+          pwdEl.focus();
+        }
+        showToast('已登出總召後台', 'success');
+      };
+
+      window.previewEventFromAdmin = function(ev) {
+        isAdminPreview = true;
+        currentEvent = ev;
+        document.getElementById('admin-view').classList.add('hidden');
+        document.getElementById('guest-view').classList.remove('hidden');
+        document.getElementById('admin-preview-banner').classList.remove('hidden');
+        document.getElementById('rsvp-success-section').classList.add('hidden');
+        document.getElementById('rsvp-form-section').classList.remove('hidden');
+        const loadingEl = document.getElementById('hero-photo-loading');
+        if (loadingEl) loadingEl.classList.add('hidden');
+        renderEventForm(false);
+        renderHeroCarousel();
+        renderCatPhotoFrame();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      };
+
+      window.returnToAdminFromPreview = function() {
+        isAdminPreview = false;
+        stopCarouselTimer();
+        document.getElementById('guest-view').classList.add('hidden');
+        document.getElementById('admin-preview-banner').classList.add('hidden');
+        document.getElementById('admin-view').classList.remove('hidden');
+        document.title = 'JJ & Shiny｜婚禮總召統計後台';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      };
+
+      window.switchAdminTab = function(tabName) {
+        ['dashboard', 'guests', 'blessings', 'settings'].forEach((name) => {
+          const panel = document.getElementById(`admin-tab-${name}`);
+          const btn = document.getElementById(`tab-btn-${name}`);
+          if (panel) panel.classList.toggle('hidden', name !== tabName);
+          if (btn) {
+            btn.className = name === tabName
+              ? 'admin-tab-btn px-4 py-2.5 rounded-xl text-sm font-medium whitespace-nowrap transition cursor-pointer bg-sage text-white shadow-sm'
+              : 'admin-tab-btn px-4 py-2.5 rounded-xl text-sm font-medium whitespace-nowrap transition cursor-pointer bg-white border border-stone-200 text-ink-muted hover:text-ink';
+          }
         });
-        refreshAdminViews();
+        if (tabName === 'dashboard') renderDashboard();
+        if (tabName === 'guests') {
+          renderGuestFilterChips();
+          renderGuestTable();
+        }
+        if (tabName === 'blessings') renderBlessings();
+        if (tabName === 'settings') {
+          updateShareUrls();
+          renderAdminPhotoThumbs();
+        }
       };
 
       function refreshAdminViews() {
         renderDashboard();
         renderGuestFilterChips();
         renderGuestTable();
-        renderBlessingsWall();
+        renderBlessings();
       }
 
-      // ==================== 儀表板 ====================
+      // ==================== 總覽儀表板 ====================
       window.setDashboardScope = function(scope) {
         dashboardScope = scope;
         renderDashboard();
       };
 
-      function renderDashboard() {
-        ['all', 'taipei', 'kaohsiung'].forEach((s) => {
-          const btn = document.getElementById(`scope-btn-${s}`);
-          btn.className = s === dashboardScope
-            ? 'scope-btn px-4 py-1.5 rounded-lg text-sm font-medium transition cursor-pointer bg-white text-ink shadow-xs'
-            : 'scope-btn px-4 py-1.5 rounded-lg text-sm font-medium transition cursor-pointer text-ink-muted hover:text-ink';
-        });
-
-        const list = dashboardScope === 'all' ? rsvpList : rsvpList.filter(r => r.event === dashboardScope);
-        const attendingList = list.filter(r => r.attending);
-        const notAttendingCount = list.length - attendingList.length;
-        const totalHeadcount = attendingList.reduce((acc, r) => acc + (Number(r.headcount) || 0), 0);
-        const totalVeg = attendingList.reduce((acc, r) => acc + (Number(r.vegetarian) || 0), 0);
-        const totalChild = attendingList.reduce((acc, r) => acc + (Number(r.children) || 0), 0);
-        const parkingRequests = list.filter(r => r.event === 'taipei' && r.attending && r.parkingNote && r.parkingNote.trim()).length;
-        const paperInvites = list.filter(r => (r.inviteMethod || '').includes('需要紙本喜帖')).length;
-
-        const kpis = [
-          { label: '總回覆組數', val: list.length, unit: '組', color: 'text-ink' },
-          { label: '確定出席總人數', val: totalHeadcount, unit: '人', color: 'text-sage' },
-          { label: '素食總數', val: totalVeg, unit: '份', color: 'text-sage-light' },
-          { label: '兒童座椅總數', val: totalChild, unit: '張', color: 'text-terracotta' }
-        ];
-        if (dashboardScope !== 'kaohsiung') {
-          kpis.push({ label: '台北場車位登記', val: parkingRequests, unit: '筆', color: 'text-sea' });
-        }
-        kpis.push(
-          { label: '紙本喜帖待寄', val: paperInvites, unit: '份', color: 'text-terracotta-dark' },
-          { label: '無法出席祝福', val: notAttendingCount, unit: '組', color: 'text-ink-muted' }
-        );
-
-        document.getElementById('kpi-grid').innerHTML = kpis.map(k => `
-          <div class="bg-white rounded-2xl border border-stone-200/80 p-4 shadow-xs">
-            <p class="text-xs text-ink-muted mb-1">${k.label}</p>
-            <p class="text-2xl sm:text-3xl font-serif font-semibold ${k.color}">
-              ${k.val}<span class="text-xs font-sans font-normal text-ink-soft ml-1">${k.unit}</span>
-            </p>
-          </div>
-        `).join('');
-
-        const relCounts = {};
-        list.forEach(r => { const k = r.relation || '未填寫'; relCounts[k] = (relCounts[k] || 0) + 1; });
-        renderBarChart('chart-relation', relCounts, list.length, 'bg-sage');
-
-        const attCounts = {};
-        list.forEach(r => {
-          const prefix = dashboardScope === 'all' ? (r.event === 'taipei' ? '[台北] ' : '[高雄] ') : '';
-          const label = prefix + (r.attendance || '未填寫');
-          attCounts[label] = (attCounts[label] || 0) + 1;
-        });
-        renderBarChart('chart-attendance', attCounts, list.length, 'bg-terracotta');
-      }
-
-      function renderBarChart(containerId, countsObj, total, barColorClass) {
-        const container = document.getElementById(containerId);
-        const entries = Object.entries(countsObj).sort((a, b) => b[1] - a[1]);
-        if (!entries.length) {
-          container.innerHTML = '<p class="text-xs text-ink-soft py-4 text-center">尚無回覆資料</p>';
+      function renderBarChart(containerId, countsMap, barColorClass) {
+        const wrap = document.getElementById(containerId);
+        if (!wrap) return;
+        const entries = Object.entries(countsMap).sort((a, b) => b[1] - a[1]);
+        const total = entries.reduce((sum, [, c]) => sum + c, 0);
+        if (!entries.length || total === 0) {
+          wrap.innerHTML = '<p class="text-xs text-ink-soft py-4 text-center">尚無回覆資料</p>';
           return;
         }
-        container.innerHTML = entries.map(([label, count]) => {
-          const pct = total > 0 ? Math.round((count / total) * 100) : 0;
+        wrap.innerHTML = entries.map(([label, count]) => {
+          const pct = Math.round((count / total) * 100);
           return `
-            <div>
-              <div class="flex justify-between text-xs mb-1">
-                <span class="text-ink truncate pr-2">${escapeHtml(label)}</span>
-                <span class="text-ink-muted font-medium shrink-0">${count} 組 (${pct}%)</span>
+            <div class="space-y-1">
+              <div class="flex items-center justify-between text-xs">
+                <span class="text-ink font-medium truncate pr-2">${escapeHtml(label)}</span>
+                <span class="text-ink-muted shrink-0">${count} 組（${pct}%）</span>
               </div>
-              <div class="w-full h-2.5 bg-parchment rounded-full overflow-hidden">
-                <div class="${barColorClass} h-full rounded-full transition-all duration-500" style="width: ${pct}%"></div>
+              <div class="w-full h-2.5 rounded-full bg-parchment overflow-hidden">
+                <div class="h-full rounded-full ${barColorClass}" style="width:${pct}%"></div>
               </div>
             </div>
           `;
         }).join('');
       }
 
-      // ==================== 賓客名單明細（依台北／高雄場動態切換專屬篩選按鈕） ====================
-      function getFilterChipsForEvent(evFilter) {
-        if (evFilter === 'taipei') {
+      function renderDashboard() {
+        ['all', 'taipei', 'kaohsiung'].forEach((s) => {
+          const btn = document.getElementById(`scope-btn-${s}`);
+          if (!btn) return;
+          btn.className = s === dashboardScope
+            ? 'scope-btn px-4 py-1.5 rounded-lg text-sm font-medium transition cursor-pointer bg-white text-sage-dark shadow-xs'
+            : 'scope-btn px-4 py-1.5 rounded-lg text-sm font-medium transition cursor-pointer text-ink-muted hover:text-ink';
+        });
+
+        const scoped = dashboardScope === 'all' ? rsvpList : rsvpList.filter(r => r.event === dashboardScope);
+        const attending = scoped.filter(r => r.attending);
+        const totalHeadcount = attending.reduce((sum, r) => sum + (Number(r.headcount) || 0), 0);
+        const totalVeg = attending.reduce((sum, r) => sum + (Number(r.vegetarian) || 0), 0);
+        const totalKids = attending.reduce((sum, r) => sum + (Number(r.children) || 0), 0);
+        const paperInvites = scoped.filter(r => (r.inviteMethod || '').includes('需要紙本喜帖')).length;
+        const taipeiParking = scoped.filter(r => r.event === 'taipei' && r.attending && String(r.parkingNote || '').trim()).length;
+
+        const kpis = [
+          { label: '總回覆組數', value: scoped.length, unit: '組', tone: 'text-ink' },
+          { label: '確定出席組數', value: attending.length, unit: '組', tone: 'text-sage' },
+          { label: '出席總人數', value: totalHeadcount, unit: '人', tone: 'text-sage-dark' },
+          { label: '素食人數', value: totalVeg, unit: '人', tone: 'text-sea' },
+          { label: '兒童座椅需求', value: totalKids, unit: '張', tone: 'text-terracotta' },
+          { label: '紙本喜帖需求', value: paperInvites, unit: '份', tone: 'text-terracotta-dark' }
+        ];
+        // 僅在「雙場總覽」或「台北訂婚場」顯示台北場車位登記，高雄場隱藏
+        if (dashboardScope !== 'kaohsiung') {
+          kpis.push({ label: '台北場車位登記', value: taipeiParking, unit: '組', tone: 'text-sage' });
+        }
+
+        const grid = document.getElementById('kpi-grid');
+        if (grid) {
+          grid.innerHTML = kpis.map(k => `
+            <div class="bg-white rounded-2xl border border-stone-200/80 p-4 shadow-xs">
+              <p class="text-xs text-ink-muted mb-1">${escapeHtml(k.label)}</p>
+              <p class="font-serif text-2xl sm:text-3xl font-semibold ${k.tone}">${k.value} <span class="text-xs font-sans font-normal text-ink-soft">${k.unit}</span></p>
+            </div>
+          `).join('');
+        }
+
+        const relMap = {};
+        const attMap = {};
+        scoped.forEach((r) => {
+          const rel = r.relation || '未分類';
+          const att = r.attendance || '未填寫';
+          relMap[rel] = (relMap[rel] || 0) + 1;
+          attMap[att] = (attMap[att] || 0) + 1;
+        });
+
+        renderBarChart('chart-relation', relMap, 'bg-sage');
+        renderBarChart('chart-attendance', attMap, 'bg-terracotta');
+      }
+
+      // ==================== 賓客名單明細（依場次動態切換出席篩選按鈕） ====================
+      function getFilterChipDefs(eventScope) {
+        if (eventScope === 'taipei') {
           return [
-            { id: 'all', label: '全部' },
-            { id: 'attending', label: '確定出席' },
-            { id: 'tp_both', label: '儀式＋茶點都出席' },
-            { id: 'tp_ceremony', label: '僅參加訂婚儀式' },
-            { id: 'tp_party', label: '僅參加茶點派對' },
-            { id: 'absent', label: '無法出席' },
-            { id: 'parking', label: '台北場車位登記' },
-            { id: 'veg', label: '需素食' },
-            { id: 'paper', label: '需紙本喜帖' }
+            { key: 'all', label: '全部', fn: () => true },
+            { key: 'attending', label: '確定出席', fn: r => r.attending },
+            { key: 'tp_both', label: '儀式＋茶點都出席', fn: r => (r.attendance || '').includes('一定準時出席') },
+            { key: 'tp_ceremony', label: '僅參加訂婚儀式', fn: r => (r.attendance || '').includes('僅參加 10:00') },
+            { key: 'tp_party', label: '僅參加茶點派對', fn: r => (r.attendance || '').includes('僅參加 12:00') },
+            { key: 'not_attending', label: '無法出席', fn: r => !r.attending },
+            { key: 'parking', label: '台北場車位登記', fn: r => r.attending && !!String(r.parkingNote || '').trim() },
+            { key: 'veg', label: '需素食', fn: r => r.attending && Number(r.vegetarian) > 0 },
+            { key: 'paper', label: '需紙本喜帖', fn: r => (r.inviteMethod || '').includes('需要紙本喜帖') }
           ];
         }
-        if (evFilter === 'kaohsiung') {
+        if (eventScope === 'kaohsiung') {
           return [
-            { id: 'all', label: '全部' },
-            { id: 'attending', label: '確定出席' },
-            { id: 'kh_both', label: '證婚＋午宴都出席' },
-            { id: 'kh_ceremony', label: '僅參加戶外證婚' },
-            { id: 'kh_banquet', label: '僅參加倉庫午宴' },
-            { id: 'absent', label: '無法出席' },
-            { id: 'veg', label: '需素食' },
-            { id: 'paper', label: '需紙本喜帖' }
+            { key: 'all', label: '全部', fn: () => true },
+            { key: 'attending', label: '確定出席', fn: r => r.attending },
+            { key: 'kh_both', label: '證婚＋午宴都出席', fn: r => (r.attendance || '').includes('一定準時出席') },
+            { key: 'kh_ceremony', label: '僅參加戶外證婚', fn: r => (r.attendance || '').includes('僅參加 10:00') },
+            { key: 'kh_banquet', label: '僅參加倉庫午宴', fn: r => (r.attendance || '').includes('僅參加 12:00') },
+            { key: 'not_attending', label: '無法出席', fn: r => !r.attending },
+            { key: 'veg', label: '需素食', fn: r => r.attending && Number(r.vegetarian) > 0 },
+            { key: 'paper', label: '需紙本喜帖', fn: r => (r.inviteMethod || '').includes('需要紙本喜帖') }
           ];
         }
         return [
-          { id: 'all', label: '全部' },
-          { id: 'attending', label: '確定出席' },
-          { id: 'both_all', label: '全程都出席（儀式＋餐會）' },
-          { id: 'ceremony_only', label: '僅參加儀式／證婚' },
-          { id: 'meal_only', label: '僅參加茶點／午宴' },
-          { id: 'absent', label: '無法出席' },
-          { id: 'paper', label: '需紙本喜帖' },
-          { id: 'veg', label: '需素食' },
-          { id: 'parking', label: '台北場車位登記' }
+          { key: 'all', label: '全部', fn: () => true },
+          { key: 'attending', label: '確定出席', fn: r => r.attending },
+          { key: 'both', label: '全程參與', fn: r => (r.attendance || '').includes('一定準時出席') },
+          { key: 'ceremony_only', label: '僅參加儀式／證婚', fn: r => (r.attendance || '').includes('僅參加 10:00') },
+          { key: 'party_only', label: '僅參加茶點／午宴', fn: r => (r.attendance || '').includes('僅參加 12:00') },
+          { key: 'not_attending', label: '無法出席', fn: r => !r.attending },
+          { key: 'parking', label: '台北場車位登記', fn: r => r.event === 'taipei' && r.attending && !!String(r.parkingNote || '').trim() },
+          { key: 'veg', label: '需素食', fn: r => r.attending && Number(r.vegetarian) > 0 },
+          { key: 'paper', label: '需紙本喜帖', fn: r => (r.inviteMethod || '').includes('需要紙本喜帖') }
         ];
       }
 
-      function matchesGuestChip(r, chipId) {
-        const att = String(r.attendance || '');
-        if (chipId === 'all') return true;
-        if (chipId === 'attending') return !!r.attending;
-        if (chipId === 'absent') return !r.attending;
-        if (chipId === 'tp_both') return r.event === 'taipei' && att.includes('一定準時出席');
-        if (chipId === 'tp_ceremony') return r.event === 'taipei' && att.includes('僅參加 10:00');
-        if (chipId === 'tp_party') return r.event === 'taipei' && att.includes('僅參加 12:00');
-        if (chipId === 'kh_both') return r.event === 'kaohsiung' && att.includes('一定準時出席');
-        if (chipId === 'kh_ceremony') return r.event === 'kaohsiung' && att.includes('僅參加 10:00');
-        if (chipId === 'kh_banquet') return r.event === 'kaohsiung' && att.includes('僅參加 12:00');
-        if (chipId === 'both_all') return att.includes('一定準時出席');
-        if (chipId === 'ceremony_only') return att.includes('僅參加 10:00');
-        if (chipId === 'meal_only') return att.includes('僅參加 12:00');
-        if (chipId === 'paper') return (r.inviteMethod || '').includes('需要紙本喜帖');
-        if (chipId === 'veg') return (Number(r.vegetarian) || 0) > 0;
-        if (chipId === 'parking') return r.event === 'taipei' && !!(r.parkingNote && r.parkingNote.trim());
-        return true;
-      }
-
       window.handleGuestEventFilterChange = function() {
-        const evFilter = document.getElementById('guest-event-filter').value;
-        const chips = getFilterChipsForEvent(evFilter);
-        if (!chips.some(c => c.id === guestFilterChip)) {
-          guestFilterChip = 'all';
-        }
+        activeGuestChip = 'all';
+        renderGuestFilterChips();
+        renderGuestTable();
+      };
+
+      window.setGuestFilterChip = function(key) {
+        activeGuestChip = key;
         renderGuestFilterChips();
         renderGuestTable();
       };
 
       function renderGuestFilterChips() {
-        const evFilter = document.getElementById('guest-event-filter').value;
-        const chips = getFilterChipsForEvent(evFilter);
-        const eventScopedList = evFilter === 'all' ? rsvpList : rsvpList.filter(r => r.event === evFilter);
+        const container = document.getElementById('guest-filter-chips');
+        const eventScope = document.getElementById('guest-event-filter').value;
+        if (!container) return;
 
-        const wrap = document.getElementById('guest-filter-chips');
-        wrap.innerHTML = chips.map(c => {
-          const count = eventScopedList.filter(r => matchesGuestChip(r, c.id)).length;
-          const activeCls = guestFilterChip === c.id
-            ? 'bg-sage text-white shadow-xs'
-            : 'bg-white border border-stone-200 text-ink-muted hover:bg-parchment';
-          const countBadgeCls = guestFilterChip === c.id
-            ? 'bg-white/25 text-white'
-            : 'bg-parchment text-ink-soft';
-          return `<button type="button" data-chip="${c.id}" onclick="handleFilterChipClick(this)" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium transition cursor-pointer ${activeCls}"><span>${c.label}</span><span class="px-1.5 py-0.2 rounded-full text-[10px] ${countBadgeCls}">${count}</span></button>`;
+        const baseRows = eventScope === 'all' ? rsvpList : rsvpList.filter(r => r.event === eventScope);
+        const defs = getFilterChipDefs(eventScope);
+        if (!defs.some(d => d.key === activeGuestChip)) activeGuestChip = 'all';
+
+        container.innerHTML = defs.map((d) => {
+          const count = baseRows.filter(d.fn).length;
+          const active = d.key === activeGuestChip;
+          const cls = active
+            ? 'px-3 py-1.5 rounded-full text-xs font-medium bg-sage text-white shadow-xs transition cursor-pointer'
+            : 'px-3 py-1.5 rounded-full text-xs font-medium bg-white border border-stone-200 text-ink-muted hover:border-sage/50 hover:text-ink transition cursor-pointer';
+          return `<button type="button" onclick="setGuestFilterChip('${d.key}')" class="${cls}">${escapeHtml(d.label)} (${count})</button>`;
         }).join('');
       }
 
-      window.handleFilterChipClick = function(btn) {
-        const id = btn.getAttribute('data-chip');
-        if (id) {
-          guestFilterChip = id;
-          renderGuestFilterChips();
-          renderGuestTable();
-        }
-      };
-
       window.renderGuestTable = function() {
-        const q = (document.getElementById('guest-search-input').value || '').trim().toLowerCase();
-        const evFilter = document.getElementById('guest-event-filter').value;
+        const tbody = document.getElementById('guest-table-body');
+        if (!tbody) return;
+        const query = (document.getElementById('guest-search-input').value || '').trim().toLowerCase();
+        const eventScope = document.getElementById('guest-event-filter').value;
+        const defs = getFilterChipDefs(eventScope);
+        const activeDef = defs.find(d => d.key === activeGuestChip) || defs[0];
 
-        const filtered = rsvpList.filter(r => {
-          if (evFilter !== 'all' && r.event !== evFilter) return false;
-          if (!matchesGuestChip(r, guestFilterChip)) return false;
-          if (q) {
-            const hay = `${r.name} ${r.phone} ${r.social} ${r.parkingNote} ${r.address} ${r.relation} ${r.attendance}`.toLowerCase();
-            if (!hay.includes(q)) return false;
+        const filtered = rsvpList.filter((r) => {
+          if (eventScope !== 'all' && r.event !== eventScope) return false;
+          if (activeDef && !activeDef.fn(r)) return false;
+          if (query) {
+            const hay = `${r.name} ${r.phone} ${r.social} ${r.relation} ${r.attendance} ${r.parkingNote} ${r.address} ${r.blessing}`.toLowerCase();
+            if (!hay.includes(query)) return false;
           }
           return true;
         });
 
-        const tbody = document.getElementById('guest-table-body');
         if (!filtered.length) {
-          tbody.innerHTML = '<tr><td colspan="6" class="py-10 text-center text-ink-soft text-sm">目前沒有符合條件的賓客資料</td></tr>';
+          tbody.innerHTML = '<tr><td colspan="6" class="py-10 text-center text-sm text-ink-soft">沒有符合篩選條件的賓客紀錄</td></tr>';
           return;
         }
 
-        tbody.innerHTML = filtered.map(r => {
+        tbody.innerHTML = filtered.map((r) => {
           const isTp = r.event === 'taipei';
-          const badge = isTp
-            ? '<span class="inline-block px-2 py-0.5 rounded text-[11px] font-medium bg-sage-pale text-sage-dark mb-1">03/06 台北訂婚</span>'
-            : '<span class="inline-block px-2 py-0.5 rounded text-[11px] font-medium bg-terracotta-pale text-terracotta-dark mb-1">03/13 高雄結婚</span>';
+          const evBadge = isTp
+            ? '<span class="inline-block px-2 py-0.5 rounded-md text-[11px] font-medium bg-sage-pale text-sage-dark mb-1">03/06 台北</span>'
+            : '<span class="inline-block px-2 py-0.5 rounded-md text-[11px] font-medium bg-terracotta-pale text-terracotta-dark mb-1">03/13 高雄</span>';
+          const attBadge = r.attending
+            ? `<span class="inline-block px-2 py-0.5 rounded-md text-xs bg-sage-pale/80 text-sage-dark font-medium">${escapeHtml(r.attendance)}</span>`
+            : `<span class="inline-block px-2 py-0.5 rounded-md text-xs bg-stone-100 text-ink-soft">${escapeHtml(r.attendance)}</span>`;
+          const notes = [];
+          if (r.attending) {
+            notes.push(`總人數：<strong>${r.headcount}</strong>`);
+            if (Number(r.children) > 0) notes.push(`兒童椅：${r.children}`);
+            if (Number(r.vegetarian) > 0) notes.push(`素食：${r.vegetarian}`);
+            if (isTp && r.parkingNote) notes.push(`<span class="text-sage-dark">🚗 ${escapeHtml(r.parkingNote)}</span>`);
+          } else {
+            notes.push('<span class="text-ink-soft">—</span>');
+          }
+          const paperTag = (r.inviteMethod || '').includes('需要紙本喜帖')
+            ? `<span class="text-terracotta-dark font-medium">紙本喜帖</span><p class="text-xs text-ink-muted mt-0.5">${escapeHtml(r.address || '未填地址')}</p>`
+            : '<span class="text-xs text-ink-soft">電子喜帖</span>';
 
-          const detailLines = r.attending ? [
-            `<span class="font-medium text-ink">共 ${r.headcount} 人</span>` + (r.children > 0 ? `（兒椅 ${r.children}）` : ''),
-            r.vegetarian > 0 ? `<span class="text-sage">素食 ${r.vegetarian} 份</span>` : '',
-            (isTp && r.parkingNote) ? `<span class="text-sea-dark font-medium">車位登記：${escapeHtml(r.parkingNote)}</span>` : ''
-          ].filter(Boolean).join('<br/>') : '<span class="text-ink-soft">無法到場</span>';
-
-          const inviteInfo = (r.inviteMethod || '').includes('需要紙本喜帖')
-            ? `<span class="text-terracotta-dark font-medium">紙本喜帖</span><div class="text-xs text-ink-muted mt-0.5">${escapeHtml(r.address)}</div>`
-            : '<span class="text-ink-soft text-xs">電子喜帖</span>';
-
+          const safeNameArg = escapeHtml(r.name).replace(/'/g, '&#39;');
           return `
-            <tr class="hover:bg-ivory/60 transition-colors align-top">
-              <td class="py-3.5 px-4">${badge}<div class="font-medium text-ink">${escapeHtml(r.name)}</div></td>
+            <tr class="hover:bg-ivory/60 transition align-top">
+              <td class="py-3.5 px-4">
+                ${evBadge}
+                <div class="font-medium text-ink">${escapeHtml(r.name)}</div>
+                <div class="text-[11px] text-ink-soft mt-0.5">${escapeHtml(r.createdAt)}</div>
+              </td>
               <td class="py-3.5 px-4 text-xs space-y-0.5">
-                <div class="font-mono text-ink">${escapeHtml(r.phone)}</div>
-                ${r.social ? `<div class="text-terracotta">IG/FB: ${escapeHtml(r.social)}</div>` : ''}
+                <div class="text-ink font-mono">${escapeHtml(r.phone)}</div>
+                ${r.social ? `<div class="text-terracotta-dark">IG/FB：${escapeHtml(r.social)}</div>` : ''}
                 <div class="text-ink-muted">${escapeHtml(r.relation)}</div>
               </td>
-              <td class="py-3.5 px-4 text-xs leading-relaxed ${r.attending ? 'text-ink' : 'text-ink-soft'}">${escapeHtml(r.attendance)}</td>
-              <td class="py-3.5 px-4 text-xs leading-relaxed">${detailLines}</td>
-              <td class="py-3.5 px-4 text-xs max-w-[200px]">${inviteInfo}</td>
+              <td class="py-3.5 px-4">${attBadge}</td>
+              <td class="py-3.5 px-4 text-xs text-ink space-y-1">${notes.map(n => `<div>${n}</div>`).join('')}</td>
+              <td class="py-3.5 px-4 text-xs">${paperTag}</td>
               <td class="py-3.5 px-4 text-right">
-                <button type="button" data-ev="${escapeHtml(r.event)}" data-row="${r.rowNumber}" data-name="${escapeHtml(r.name)}" onclick="handleDeleteClick(this)" class="text-xs text-red-600 hover:text-red-800 hover:underline cursor-pointer">刪除</button>
+                <button type="button" onclick="promptDeleteRecord('${r.event}', ${Number(r.rowNumber)}, '${safeNameArg}')"
+                  class="px-2.5 py-1 rounded-lg text-xs text-red-600 hover:bg-red-50 border border-transparent hover:border-red-200 transition cursor-pointer">
+                  刪除
+                </button>
               </td>
             </tr>
           `;
         }).join('');
       };
 
-      window.handleDeleteClick = function(btn) {
-        window.promptDeleteRecord(btn.getAttribute('data-ev'), Number(btn.getAttribute('data-row')), btn.getAttribute('data-name'));
-      };
-
       // ==================== 祝福留言牆 ====================
-      function renderBlessingsWall() {
-        const list = rsvpList.filter(r => r.blessing && r.blessing.trim());
+      function renderBlessings() {
         const grid = document.getElementById('blessings-grid');
-        if (!list.length) {
-          grid.innerHTML = '<div class="col-span-full py-12 text-center text-ink-soft text-sm bg-white rounded-2xl border border-stone-200">目前還沒有賓客留下祝福語喔！</div>';
+        if (!grid) return;
+        const withBlessing = rsvpList.filter(r => String(r.blessing || '').trim());
+        if (!withBlessing.length) {
+          grid.innerHTML = '<div class="col-span-full py-12 text-center text-sm text-ink-soft bg-white rounded-2xl border border-stone-200">目前還沒有祝福留言，等親友填寫後會變成明信片牆顯示在這裡 💌</div>';
           return;
         }
-        grid.innerHTML = list.map(r => `
-          <div class="bg-white rounded-2xl border border-stone-200/80 p-5 shadow-xs flex flex-col justify-between relative overflow-hidden">
-            <div class="absolute top-0 left-0 w-full h-1 ${r.event === 'taipei' ? 'bg-sage' : 'bg-terracotta'}"></div>
-            <p class="font-serif text-sm sm:text-base text-ink leading-relaxed mb-4 whitespace-pre-line">「${escapeHtml(r.blessing)}」</p>
-            <div class="flex items-center justify-between pt-3 border-t border-stone-100 text-xs">
-              <span class="font-medium text-ink">— ${escapeHtml(r.name)}</span>
-              <span class="text-ink-soft">${r.event === 'taipei' ? '台北訂婚場' : '高雄結婚場'}</span>
+        grid.innerHTML = withBlessing.map((r) => {
+          const isTp = r.event === 'taipei';
+          return `
+            <div class="bg-white rounded-2xl border border-stone-200/80 p-5 shadow-xs flex flex-col justify-between gap-4">
+              <p class="text-sm text-ink leading-relaxed whitespace-pre-line">「${escapeHtml(r.blessing)}」</p>
+              <div class="pt-3 border-t border-stone-100 flex items-center justify-between text-xs">
+                <div>
+                  <span class="font-semibold text-ink">${escapeHtml(r.name)}</span>
+                  <span class="text-ink-soft ml-1.5">${escapeHtml(r.relation)}</span>
+                </div>
+                <span class="px-2 py-0.5 rounded-full text-[11px] ${isTp ? 'bg-sage-pale text-sage-dark' : 'bg-terracotta-pale text-terracotta-dark'}">
+                  ${isTp ? '台北場' : '高雄場'}
+                </span>
+              </div>
             </div>
-          </div>
-        `).join('');
+          `;
+        }).join('');
       }
 
       // ==================== 分享連結、雲端捷徑、CSV 匯出與設定 ====================
@@ -2146,12 +2203,87 @@
         return window.location.href.split('?')[0].split('#')[0];
       }
 
-      function updateShareUrls() {
-        const base = getCurrentBaseUrl();
-        document.getElementById('share-url-taipei').value = `${base}?event=taipei`;
-        document.getElementById('share-url-kaohsiung').value = `${base}?event=kaohsiung`;
-        document.getElementById('share-url-admin').value = `${base}?mode=admin`;
+      function getDirectoryBaseUrl() {
+        const clean = getCurrentBaseUrl();
+        if (clean.endsWith('/')) return clean;
+        if (clean.endsWith('.html') || clean.endsWith('.htm')) {
+          return clean.substring(0, clean.lastIndexOf('/') + 1);
+        }
+        return clean + '/';
       }
+
+      function updateShareUrls() {
+        const dirBase = getDirectoryBaseUrl();
+        document.getElementById('share-url-taipei').value = `${dirBase}taipei.html`;
+        document.getElementById('share-url-kaohsiung').value = `${dirBase}kaohsiung.html`;
+        document.getElementById('share-url-admin').value = `${dirBase}?mode=admin`;
+      }
+
+      /**
+       * 產生台北／高雄獨立 Open Graph 社群縮圖入口檔（供 LINE / IG / FB 抓取專屬單場預覽卡片，
+       * 真實賓客點開後會毫秒級無縫導向對應場次的 RSVP 表單）
+       */
+      window.downloadEventEntryFile = function(ev) {
+        const isTp = ev === 'taipei';
+        const filename = isTp ? 'taipei.html' : 'kaohsiung.html';
+        const rawPhotos = isTp ? appSettings.coverTaipei : appSettings.coverKaohsiung;
+        const firstPhoto = parsePhotoUrls(rawPhotos)[0] || '';
+        const firstPhotoId = extractDriveFileId(firstPhoto);
+        const ogImageUrl = firstPhotoId
+          ? `https://lh3.googleusercontent.com/d/${firstPhotoId}=w1200`
+          : firstPhoto;
+
+        const title = isTp
+          ? '116/03/06 我們訂婚了｜文傑 ＆ 鄭萱 訂婚儀式與山林茶點派對'
+          : '116/03/13 我們結婚了｜文傑 ＆ 鄭萱 戶外草皮證婚與倉庫午宴';
+        const desc = isTp
+          ? '誠摯邀請生命中重要的你，3/6 一起走進石碇山林禮拜堂，見證文傑＆鄭萱的訂婚誓約與 After Party 茶點同樂 💌'
+          : '誠摯邀請生命中重要的你，3/13 來到高雄橋頭糖廠，在微風與陽光下見證文傑＆鄭萱的戶外證婚與倉庫午宴 💌';
+
+        const ogImageLines = ogImageUrl
+          ? [
+              `  <meta property="og:image" content="${escapeHtml(ogImageUrl)}" />`,
+              '  <meta name="twitter:card" content="summary_large_image" />'
+            ]
+          : [];
+
+        const htmlDoc = [
+          '<!DOCTYPE html>',
+          '<html lang="zh-Hant">',
+          '<head>',
+          '  <meta charset="UTF-8" />',
+          '  <meta name="viewport" content="width=device-width, initial-scale=1.0" />',
+          `  <title>${escapeHtml(title)}</title>`,
+          `  <meta name="description" content="${escapeHtml(desc)}" />`,
+          `  <meta property="og:title" content="${escapeHtml(title)}" />`,
+          `  <meta property="og:description" content="${escapeHtml(desc)}" />`,
+          '  <meta property="og:type" content="website" />',
+          ...ogImageLines,
+          '  <style>body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#FAF8F4;color:#4E6557;font-family:sans-serif;text-align:center;padding:24px;}a{color:#4E6557;}</style>',
+          '  <script>',
+          `    (function(){ var target = (window.location.protocol === 'file:' ? './index.html' : './') + '?event=${ev}'; window.location.replace(target); })();`,
+          '  <' + '/script>',
+          '</head>',
+          '<body>',
+          '  <div>',
+          `    <p>正在為您開啟「${escapeHtml(isTp ? '116/03/06 台北訂婚場' : '116/03/13 高雄結婚場')}」出席回覆表單...</p>`,
+          `    <p><a href="./?event=${ev}">若未自動跳轉，請點此進入</a></p>`,
+          '  </div>',
+          '</body>',
+          '</html>'
+        ].join('\n');
+
+        const blob = new Blob([htmlDoc], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast(`已下載 ${filename}，請上傳至 GitHub 與 index.html 同一層資料夾！`, 'success');
+      };
 
       window.copyShareUrl = function(ev) {
         const input = document.getElementById(`share-url-${ev}`);
