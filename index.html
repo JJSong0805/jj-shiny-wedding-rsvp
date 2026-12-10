@@ -1,0 +1,2311 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JJ &amp; Shiny｜文傑 ＆ 鄭萱 116/03 訂婚與婚禮出席統計</title>
+  <!-- 社群分享預覽卡片（LINE / IG / Telegram / FB 分享時顯示精緻標題與簡介） -->
+  <meta property="og:title" content="JJ &amp; Shiny｜文傑 ＆ 鄭萱 116/03 訂婚與婚禮出席統計" />
+  <meta property="og:description" content="從石碇山林到橋頭糖廠，誠摯邀請生命中重要的你見證我們的幸福時刻 💌" />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Sans+TC:wght@300;400;500;600&family=Noto+Serif+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ivory: '#FAF8F4',
+            parchment: '#F2ECE2',
+            sage: {
+              DEFAULT: '#4E6557',
+              light: '#6D8576',
+              pale: '#E6EFEA',
+              dark: '#364A3E'
+            },
+            sea: {
+              DEFAULT: '#4A6E7A',
+              light: '#6D929E',
+              pale: '#E3EEF2',
+              dark: '#33505A'
+            },
+            terracotta: {
+              DEFAULT: '#A96B52',
+              light: '#C68A72',
+              pale: '#F6EAE4',
+              dark: '#86503B'
+            },
+            ink: {
+              DEFAULT: '#2D2B27',
+              muted: '#666058',
+              soft: '#948C82'
+            }
+          },
+          fontFamily: {
+            serif: ['"Noto Serif TC"', 'serif'],
+            sans: ['"Noto Sans TC"', 'sans-serif'],
+            display: ['"Cormorant Garamond"', '"Noto Serif TC"', 'serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* 山海主題自然紙紋與晨光水彩氛圍背景 */
+    body {
+      background-color: #FAF8F4;
+      color: #2D2B27;
+      font-family: "Noto Sans TC", sans-serif;
+      background-image:
+        radial-gradient(circle at 82% 8%, rgba(232, 185, 146, 0.22) 0%, transparent 42%),
+        radial-gradient(circle at 14% 28%, rgba(110, 138, 121, 0.14) 0%, transparent 48%),
+        radial-gradient(circle at 85% 78%, rgba(74, 110, 122, 0.14) 0%, transparent 50%),
+        radial-gradient(rgba(78, 101, 87, 0.04) 1px, transparent 0);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 26px 26px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* 固定山海背景層（遠山剪影與微動海浪） */
+    .mountain-sea-backdrop {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    @keyframes gentleWave {
+      0%, 100% { transform: translateX(0px); }
+      50% { transform: translateX(-16px); }
+    }
+    .wave-drift {
+      animation: gentleWave 11s ease-in-out infinite;
+    }
+
+    /* 喜帖質感磨砂信箋卡片 */
+    .stationery-card {
+      background: rgba(255, 253, 249, 0.88);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      box-shadow:
+        0 14px 36px -14px rgba(45, 43, 39, 0.10),
+        0 2px 10px -2px rgba(78, 101, 87, 0.06);
+    }
+
+    /* 拍立得相框質感 */
+    .polaroid-frame {
+      background: #FFFDF9;
+      box-shadow:
+        0 18px 42px -12px rgba(45, 43, 39, 0.16),
+        0 4px 14px -4px rgba(74, 110, 122, 0.08),
+        inset 0 0 0 1px rgba(169, 107, 82, 0.14);
+    }
+
+    /* 祝福區上方專屬畫廊卡紙相框 */
+    .gallery-mat-frame {
+      background: linear-gradient(145deg, #FFFDF9 0%, #F7F1E7 100%);
+      box-shadow:
+        0 12px 30px -10px rgba(45, 43, 39, 0.12),
+        inset 0 0 0 1px rgba(169, 107, 82, 0.22);
+    }
+
+    /* 婚紗照淡入淡出輪播圖層（原比例完整縮放不裁切） */
+    .carousel-slide {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.95s ease-in-out, visibility 0.95s ease-in-out;
+      pointer-events: none;
+    }
+    .carousel-slide.is-active {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      z-index: 2;
+    }
+
+    /* 圖片載入柔和微光動畫 */
+    @keyframes shimmer {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+    .photo-shimmer {
+      background: linear-gradient(90deg, #EFE8DC 25%, #F7F2EA 50%, #EFE8DC 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.8s infinite linear;
+    }
+
+    .fade-in {
+      animation: fadeIn 0.45s ease-out forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* 單選卡片選中效果 */
+    .radio-card input:checked + .radio-card-body {
+      border-color: #4E6557;
+      background-color: #E6EFEA;
+      box-shadow: 0 0 0 1px #4E6557;
+    }
+    .radio-card input:checked + .radio-card-body .radio-dot {
+      border-color: #4E6557;
+      background-color: #4E6557;
+    }
+    .radio-card input:checked + .radio-card-body .radio-dot::after {
+      content: '';
+      display: block;
+      width: 6px;
+      height: 6px;
+      border-radius: 9999px;
+      background: #FAF8F4;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-sage-pale selection:text-sage-dark relative">
+
+  <!-- ==================== 山海主題水彩氛圍背景層 ==================== -->
+  <div class="mountain-sea-backdrop" aria-hidden="true">
+    <svg class="w-full h-56 sm:h-72 opacity-60" viewBox="0 0 1440 320" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="topMist" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#DCE6DF" stop-opacity="0.7" />
+          <stop offset="50%" stop-color="#EFE7DA" stop-opacity="0.4" />
+          <stop offset="100%" stop-color="#D8E5EA" stop-opacity="0.65" />
+        </linearGradient>
+      </defs>
+      <path d="M0,0 L1440,0 L1440,145 Q1160,210 880,140 T260,175 L0,130 Z" fill="url(#topMist)" />
+      <path d="M0,165 Q360,95 740,160 T1440,120" fill="none" stroke="#6D8576" stroke-width="1" stroke-opacity="0.22" />
+    </svg>
+
+    <svg class="w-[106%] -left-[3%] h-48 sm:h-64 fixed bottom-0 opacity-75 wave-drift" viewBox="0 0 1440 260" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="mountainLayer" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#6D8576" stop-opacity="0.16" />
+          <stop offset="100%" stop-color="#4E6557" stop-opacity="0.24" />
+        </linearGradient>
+        <linearGradient id="seaLayer" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#4A6E7A" stop-opacity="0.18" />
+          <stop offset="100%" stop-color="#6D929E" stop-opacity="0.25" />
+        </linearGradient>
+      </defs>
+      <path d="M0,150 Q240,75 510,135 T1040,105 T1440,140 L1440,260 L0,260 Z" fill="url(#mountainLayer)" />
+      <path d="M0,185 Q320,145 680,185 T1440,165 L1440,260 L0,260 Z" fill="url(#seaLayer)" />
+      <path d="M0,202 Q360,176 720,202 T1440,192" fill="none" stroke="#FFFFFF" stroke-width="1.3" stroke-opacity="0.55" />
+    </svg>
+  </div>
+
+  <!-- 頂部山海漸層色帶 -->
+  <div class="w-full h-1.5 bg-gradient-to-r from-sage via-terracotta-light to-sea relative z-20"></div>
+
+  <!-- Toast 通知容器 -->
+  <div id="toast-container" class="fixed top-5 right-4 left-4 sm:left-auto sm:w-96 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- ==================== 滿版婚紗照檢視視窗 (LIGHTBOX) ==================== -->
+  <div id="photo-lightbox" class="hidden fixed inset-0 z-50 bg-black/92 backdrop-blur-md flex flex-col justify-between p-4 sm:p-6 select-none">
+    <div class="flex items-center justify-between text-white/85 text-xs sm:text-sm z-10">
+      <span id="lightbox-counter" class="font-mono tracking-widest bg-white/10 px-3 py-1 rounded-full">1 / 1</span>
+      <button type="button" onclick="closeLightbox()"
+        class="w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center text-lg transition cursor-pointer"
+        aria-label="關閉滿版檢視">✕</button>
+    </div>
+
+    <div id="lightbox-stage" class="relative flex-1 flex items-center justify-center overflow-hidden my-2" onclick="if(event.target===this) closeLightbox()">
+      <img id="lightbox-img" alt="婚紗照滿版預覽" class="max-w-full max-h-[82vh] w-auto h-auto object-contain rounded-lg shadow-2xl transition-opacity duration-300" />
+      <button type="button" id="lightbox-prev" onclick="stepLightbox(-1)"
+        class="hidden absolute left-1 sm:left-4 w-11 h-11 rounded-full bg-white/15 hover:bg-white/30 text-white flex items-center justify-center text-xl transition cursor-pointer"
+        aria-label="上一張">‹</button>
+      <button type="button" id="lightbox-next" onclick="stepLightbox(1)"
+        class="hidden absolute right-1 sm:right-4 w-11 h-11 rounded-full bg-white/15 hover:bg-white/30 text-white flex items-center justify-center text-xl transition cursor-pointer"
+        aria-label="下一張">›</button>
+    </div>
+
+    <p id="lightbox-hint" class="text-center text-[11px] text-white/60 tracking-wider">左右滑動或點擊箭頭切換照片・點擊空白處關閉</p>
+  </div>
+
+  <!-- ==================== 賓客前台模式 (GUEST VIEW) ==================== -->
+  <main id="guest-view" class="flex-1 w-full max-w-2xl mx-auto px-4 sm:px-6 pt-5 pb-16 relative z-10">
+
+    <!-- 新人從後台點「預覽」時才顯示的返回後台提示列（一般賓客永遠看不到） -->
+    <div id="admin-preview-banner" class="hidden mb-4 px-4 py-2.5 rounded-2xl bg-sage-dark text-white text-xs sm:text-sm flex items-center justify-between gap-2 shadow-md">
+      <span>👀 總召預覽模式（賓客不會看到此列與場次分頁）</span>
+      <button type="button" onclick="returnToAdminFromPreview()"
+        class="px-3 py-1 rounded-full bg-white text-sage-dark font-medium text-xs hover:bg-ivory transition cursor-pointer shrink-0">
+        返回後台
+      </button>
+    </div>
+
+    <!-- 頂部右上角語言切換（中文 / EN） -->
+    <div class="flex items-center justify-end mb-5">
+      <div class="inline-flex p-1 rounded-full bg-white/85 backdrop-blur-sm border border-stone-200/80 shadow-xs">
+        <button type="button" id="btn-lang-zh" onclick="setLanguage('zh')"
+          class="px-3.5 py-1 rounded-full text-xs font-medium transition cursor-pointer">
+          中文
+        </button>
+        <button type="button" id="btn-lang-en" onclick="setLanguage('en')"
+          class="px-3.5 py-1 rounded-full text-xs font-medium transition cursor-pointer">
+          EN
+        </button>
+      </div>
+    </div>
+
+    <!-- Hero 區域：喜帖主視覺與拍立得婚紗輪播框 -->
+    <section class="text-center mb-7 fade-in">
+      <p class="font-display italic tracking-[0.24em] text-terracotta text-sm sm:text-base uppercase mb-1.5">
+        Save the Date &bull; RSVP
+      </p>
+      <h1 class="font-display text-3xl sm:text-4xl font-semibold text-ink tracking-wide mb-1">
+        JJ &amp; Shiny
+      </h1>
+      <p id="hero-couple-sub" class="font-serif text-lg sm:text-xl text-sage font-medium tracking-[0.22em] mb-6">
+        文傑 ＆ 鄭萱
+      </p>
+
+      <!-- 放大拍立得相框（原比例完整呈現不裁切 ＋ 淡入淡出輪播 ＋ 點擊滿版檢視） -->
+      <div class="polaroid-frame rounded-2xl p-3 sm:p-4 max-w-xl mx-auto mb-7">
+        <div id="carousel-viewport" class="relative w-full aspect-[4/3] rounded-xl overflow-hidden bg-parchment select-none">
+          <!-- 載入中柔和佔位動畫 -->
+          <div id="hero-photo-loading" class="absolute inset-0 z-20 photo-shimmer flex flex-col items-center justify-center text-ink-soft gap-2">
+            <span class="font-display italic text-sm tracking-widest text-terracotta">Loading Photos...</span>
+          </div>
+
+          <!-- 動態注入的淡入淡出輪播圖片層 -->
+          <div id="hero-carousel-track" class="hidden absolute inset-0 w-full h-full"></div>
+
+          <!-- 預設山海自然光與植物線條藝術插畫（無圖片時顯示） -->
+          <div id="hero-cover-svg" class="hidden absolute inset-0 w-full h-full flex items-center justify-center bg-gradient-to-br from-[#EFE8DC] via-[#F7F2EA] to-[#DCE8EC]">
+            <svg viewBox="0 0 640 480" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <radialGradient id="sunGlow" cx="72%" cy="26%" r="55%">
+                  <stop offset="0%" stop-color="#E7C29E" stop-opacity="0.58" />
+                  <stop offset="55%" stop-color="#F3DFC8" stop-opacity="0.22" />
+                  <stop offset="100%" stop-color="#FAF8F4" stop-opacity="0" />
+                </radialGradient>
+                <linearGradient id="hillGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#6D8576" stop-opacity="0.25" />
+                  <stop offset="100%" stop-color="#4E6557" stop-opacity="0.42" />
+                </linearGradient>
+                <linearGradient id="seaWaveGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#4A6E7A" stop-opacity="0.32" />
+                  <stop offset="100%" stop-color="#6D929E" stop-opacity="0.38" />
+                </linearGradient>
+              </defs>
+              <rect width="640" height="480" fill="url(#sunGlow)" />
+              <path d="M0,360 Q175,280 355,345 T640,315 L640,480 L0,480 Z" fill="url(#hillGrad)" />
+              <path d="M0,398 Q220,362 430,396 T640,382 L640,480 L0,480 Z" fill="url(#seaWaveGrad)" />
+              <path d="M0,418 Q180,402 360,418 T640,412" fill="none" stroke="#FFFFFF" stroke-width="1.4" stroke-opacity="0.6" />
+              <g stroke="#4E6557" stroke-width="1.4" fill="none" stroke-linecap="round" opacity="0.72">
+                <path d="M44,465 C78,365 98,275 138,155" />
+                <path d="M74,365 C48,345 38,318 52,298 C68,315 78,338 74,365 Z" fill="#4E6557" fill-opacity="0.15" />
+                <path d="M90,308 C120,292 138,272 130,248 C108,265 92,285 90,308 Z" fill="#4E6557" fill-opacity="0.15" />
+                <path d="M108,248 C82,232 74,208 88,190 C102,205 110,225 108,248 Z" fill="#4E6557" fill-opacity="0.12" />
+              </g>
+              <g stroke="#A96B52" stroke-width="1.3" fill="none" stroke-linecap="round" opacity="0.68">
+                <path d="M582,465 C558,370 538,290 502,185" />
+                <path d="M535,295 C560,278 572,258 565,240" />
+                <path d="M522,248 C495,235 482,218 490,200" />
+                <circle cx="502" cy="180" r="4" fill="#A96B52" fill-opacity="0.4" />
+                <circle cx="565" cy="236" r="3" fill="#A96B52" fill-opacity="0.35" />
+                <circle cx="489" cy="197" r="3" fill="#A96B52" fill-opacity="0.35" />
+              </g>
+              <circle cx="305" cy="222" r="46" stroke="#A96B52" stroke-width="1.2" fill="none" opacity="0.65" />
+              <circle cx="335" cy="222" r="46" stroke="#4E6557" stroke-width="1.2" fill="none" opacity="0.65" />
+              <text id="svg-event-date" x="320" y="218" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="28" fill="#2D2B27" letter-spacing="3">2027.03.06</text>
+              <text id="svg-event-place" x="320" y="244" text-anchor="middle" font-family="Noto Serif TC, serif" font-size="13" fill="#666058" letter-spacing="4">石碇・山林禮拜堂</text>
+            </svg>
+          </div>
+
+          <!-- 左右切換按鈕（超過 1 張照片時顯示） -->
+          <button type="button" id="carousel-prev" onclick="event.stopPropagation(); stepCarousel(-1)"
+            class="hidden absolute left-2.5 top-1/2 -translate-y-1/2 z-10 w-9 h-9 rounded-full bg-ink/40 hover:bg-ink/65 text-white backdrop-blur-xs flex items-center justify-center transition cursor-pointer"
+            aria-label="上一張照片">‹</button>
+          <button type="button" id="carousel-next" onclick="event.stopPropagation(); stepCarousel(1)"
+            class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 z-10 w-9 h-9 rounded-full bg-ink/40 hover:bg-ink/65 text-white backdrop-blur-xs flex items-center justify-center transition cursor-pointer"
+            aria-label="下一張照片">›</button>
+
+          <!-- 指示圓點（超過 1 張照片時顯示） -->
+          <div id="carousel-dots" class="hidden absolute bottom-2.5 left-1/2 -translate-x-1/2 z-10 flex items-center gap-1.5 bg-ink/35 backdrop-blur-xs px-2.5 py-1 rounded-full"></div>
+
+          <!-- 右上角底片編號 -->
+          <span id="film-counter-badge" class="absolute top-2.5 right-3 z-10 text-[10px] font-mono tracking-widest text-white/95 bg-ink/45 backdrop-blur-xs px-2 py-0.5 rounded">
+            FILM 116-03
+          </span>
+
+          <!-- 左下角點擊放大提示 -->
+          <button type="button" id="btn-expand-carousel" onclick="openCarouselLightbox()"
+            class="hidden absolute bottom-2.5 left-3 z-10 text-[10px] text-white/95 bg-ink/45 hover:bg-ink/70 backdrop-blur-xs px-2.5 py-1 rounded-full flex items-center gap-1 transition cursor-pointer">
+            <span>🔍</span>
+            <span id="lbl-tap-zoom">點擊放大</span>
+          </button>
+        </div>
+        <div class="pt-3 pb-1 px-2 flex items-center justify-between text-xs text-ink-muted font-serif">
+          <span id="polaroid-caption-left">116/03/06 台北訂婚場</span>
+          <span class="font-display italic text-terracotta">From Mountains to the Sea</span>
+        </div>
+      </div>
+
+      <!-- 場次主標題與引言 -->
+      <h2 id="hero-title" class="font-serif text-xl sm:text-2xl font-semibold text-ink leading-relaxed mb-4 px-2 whitespace-pre-line"></h2>
+      <p id="hero-intro" class="text-sm sm:text-base text-ink-muted leading-loose max-w-xl mx-auto whitespace-pre-line px-2"></p>
+    </section>
+
+    <!-- 山海線條分隔飾紋 -->
+    <div class="flex items-center justify-center gap-3 my-6 opacity-75" aria-hidden="true">
+      <div class="h-px w-16 bg-gradient-to-r from-transparent to-sage/40"></div>
+      <svg class="w-12 h-5 text-sage" viewBox="0 0 64 24" fill="none">
+        <path d="M4,18 L18,6 L28,15 L38,8 L52,18" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M2,21 Q18,17 32,20 T62,19" stroke="#4A6E7A" stroke-width="1.2" stroke-linecap="round" />
+        <circle cx="46" cy="5" r="2" fill="#A96B52" />
+      </svg>
+      <div class="h-px w-16 bg-gradient-to-l from-transparent to-sea/40"></div>
+    </div>
+
+    <!-- 活動資訊卡片 -->
+    <section class="stationery-card border border-stone-200/80 rounded-3xl p-5 sm:p-7 mb-8 fade-in relative overflow-hidden">
+      <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-sage/60 via-terracotta/50 to-sea/60"></div>
+      <div class="flex items-center justify-between mb-4 pb-3 border-b border-stone-200/70">
+        <div class="flex items-center gap-2.5">
+          <span class="w-6 h-6 rounded-full bg-sage-pale text-sage flex items-center justify-center text-xs">⛰️</span>
+          <h3 id="lbl-event-info-title" class="font-serif text-base sm:text-lg font-semibold text-sage tracking-wider">活動資訊</h3>
+        </div>
+        <span class="font-display italic text-xs tracking-widest text-ink-soft">EVENT DETAILS</span>
+      </div>
+      <div class="space-y-4 text-sm sm:text-base text-ink">
+        <div class="flex items-start gap-3">
+          <span class="w-7 h-7 rounded-lg bg-terracotta-pale text-terracotta flex items-center justify-center shrink-0 mt-0.5 text-xs">📅</span>
+          <div class="flex-1">
+            <span id="lbl-date" class="text-xs font-medium text-terracotta block mb-0.5">日期</span>
+            <span id="info-date" class="font-medium"></span>
+          </div>
+        </div>
+        <div class="flex items-start gap-3">
+          <span class="w-7 h-7 rounded-lg bg-sage-pale text-sage flex items-center justify-center shrink-0 mt-0.5 text-xs">🕒</span>
+          <div class="flex-1">
+            <span id="lbl-time" class="text-xs font-medium text-sage block mb-0.5">時間</span>
+            <span id="info-time" class="leading-relaxed"></span>
+          </div>
+        </div>
+        <div class="flex items-start gap-3">
+          <span class="w-7 h-7 rounded-lg bg-sea-pale text-sea flex items-center justify-center shrink-0 mt-0.5 text-xs">📍</span>
+          <div class="flex-1">
+            <span id="lbl-location" class="text-xs font-medium text-sea block mb-0.5">地點</span>
+            <p id="info-location" class="leading-relaxed mb-2"></p>
+            <a id="info-map-link" href="#" target="_blank" rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-sage bg-sage-pale hover:bg-sage hover:text-white px-3.5 py-1.5 rounded-full transition-colors">
+              <span id="lbl-map-btn">開啟 Google 地圖導航</span>
+            </a>
+          </div>
+        </div>
+        <div class="flex items-start gap-3 pt-3 border-t border-stone-200/60">
+          <span class="w-7 h-7 rounded-lg bg-parchment text-ink-muted flex items-center justify-center shrink-0 mt-0.5 text-xs">🚌</span>
+          <div class="flex-1">
+            <span id="lbl-traffic" class="text-xs font-medium text-ink-muted block mb-1">交通資訊</span>
+            <div id="info-traffic" class="text-xs sm:text-sm text-ink-muted leading-relaxed space-y-1.5"></div>
+          </div>
+        </div>
+      </div>
+      <div class="mt-5 pt-3.5 border-t border-dashed border-stone-200 text-xs sm:text-sm text-terracotta-dark bg-terracotta-pale/60 rounded-2xl px-4 py-3 leading-relaxed">
+        <span id="info-deadline-note"></span>
+      </div>
+    </section>
+
+    <!-- ==================== 出席統計表單卡片 ==================== -->
+    <section id="rsvp-form-section" class="stationery-card border border-stone-200/80 rounded-3xl p-5 sm:p-8 fade-in relative overflow-hidden">
+      <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-sea/60 via-sage/60 to-terracotta/50"></div>
+      <div class="mb-6 flex items-start justify-between gap-2">
+        <div>
+          <h3 id="lbl-form-title" class="font-serif text-lg sm:text-xl font-semibold text-ink mb-1">填寫出席回覆</h3>
+          <p id="lbl-form-sub" class="text-xs sm:text-sm text-ink-soft">標示 <span class="text-terracotta">*</span> 為必填項目，感謝你的用心填寫</p>
+        </div>
+        <span class="font-display italic text-xs tracking-widest text-ink-soft hidden sm:inline">RSVP FORM</span>
+      </div>
+
+      <form id="rsvp-form" class="space-y-6" novalidate>
+        <!-- 1. 您的大名 -->
+        <div>
+          <label class="block text-sm font-medium text-ink mb-1.5">
+            <span id="lbl-name">您的大名（全名）</span> <span class="text-terracotta">*</span>
+          </label>
+          <input type="text" id="field-name" required placeholder="請填寫真實姓名"
+            class="w-full px-4 py-3 rounded-xl border border-stone-300 bg-white/80 focus:bg-white focus:border-sage focus:ring-2 focus:ring-sage/20 outline-none transition text-base" />
+        </div>
+
+        <!-- 2. 聯絡電話 -->
+        <div>
+          <label class="block text-sm font-medium text-ink mb-1.5">
+            <span id="lbl-phone">聯絡電話（手機）</span> <span class="text-terracotta">*</span>
+          </label>
+          <input type="tel" id="field-phone" required placeholder="09xx-xxx-xxx"
+            class="w-full px-4 py-3 rounded-xl border border-stone-300 bg-white/80 focus:bg-white focus:border-sage focus:ring-2 focus:ring-sage/20 outline-none transition text-base" />
+        </div>
+
+        <!-- [高雄場專屬] IG 帳號或 FB 顯示名稱 -->
+        <div id="wrap-social" class="hidden">
+          <label class="block text-sm font-medium text-ink mb-1.5">
+            <span id="lbl-social">IG 帳號或 FB 顯示名稱</span> <span class="text-terracotta">*</span>
+          </label>
+          <input type="text" id="field-social" placeholder="方便從公開貼文填寫的朋友相認聯繫"
+            class="w-full px-4 py-3 rounded-xl border border-stone-300 bg-white/80 focus:bg-white focus:border-sage focus:ring-2 focus:ring-sage/20 outline-none transition text-base" />
+        </div>
+
+        <!-- 與新人的關係 -->
+        <div>
+          <label class="block text-sm font-medium text-ink mb-2">
+            <span id="lbl-relation">與新人的關係</span> <span class="text-terracotta">*</span>
+          </label>
+          <div id="relation-options" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+        </div>
+
+        <!-- 出席意願 -->
+        <div>
+          <label class="block text-sm font-medium text-ink mb-2">
+            <span id="lbl-attendance">出席意願</span> <span class="text-terracotta">*</span>
+          </label>
+          <div id="attendance-options" class="space-y-2.5"></div>
+        </div>
+
+        <!-- ==================== 出席細項區塊（無法到場時自動隱藏） ==================== -->
+        <div id="attending-details-block" class="space-y-6 pt-2 border-t border-stone-200/70">
+          <!-- 數字步進器群組：出席總人數 / 兒童座椅 / 素食人數 -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="p-3.5 rounded-xl bg-ivory/90 border border-stone-200/80">
+              <label class="block text-xs font-medium text-ink mb-2">
+                <span id="lbl-headcount">出席總人數（含本人）</span> <span class="text-terracotta">*</span>
+              </label>
+              <div class="flex items-center justify-between bg-white rounded-lg border border-stone-300 p-1">
+                <button type="button" onclick="stepNumber('field-headcount', -1, 1, 15)" class="w-9 h-9 rounded-md hover:bg-parchment text-ink font-semibold text-lg flex items-center justify-center cursor-pointer">−</button>
+                <input type="number" id="field-headcount" value="1" min="1" max="15" readonly class="w-12 text-center font-semibold text-base bg-transparent outline-none" />
+                <button type="button" onclick="stepNumber('field-headcount', 1, 1, 15)" class="w-9 h-9 rounded-md hover:bg-parchment text-ink font-semibold text-lg flex items-center justify-center cursor-pointer">+</button>
+              </div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-ivory/90 border border-stone-200/80">
+              <label class="block text-xs font-medium text-ink mb-2">
+                <span id="lbl-children">兒童人數（需兒童座椅）</span> <span class="text-terracotta">*</span>
+              </label>
+              <div class="flex items-center justify-between bg-white rounded-lg border border-stone-300 p-1">
+                <button type="button" onclick="stepNumber('field-children', -1, 0, 10)" class="w-9 h-9 rounded-md hover:bg-parchment text-ink font-semibold text-lg flex items-center justify-center cursor-pointer">−</button>
+                <input type="number" id="field-children" value="0" min="0" max="10" readonly class="w-12 text-center font-semibold text-base bg-transparent outline-none" />
+                <button type="button" onclick="stepNumber('field-children', 1, 0, 10)" class="w-9 h-9 rounded-md hover:bg-parchment text-ink font-semibold text-lg flex items-center justify-center cursor-pointer">+</button>
+              </div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-ivory/90 border border-stone-200/80">
+              <label class="block text-xs font-medium text-ink mb-2">
+                <span id="lbl-vegetarian">素食人數</span> <span class="text-terracotta">*</span>
+              </label>
+              <div class="flex items-center justify-between bg-white rounded-lg border border-stone-300 p-1">
+                <button type="button" onclick="stepNumber('field-vegetarian', -1, 0, 15)" class="w-9 h-9 rounded-md hover:bg-parchment text-ink font-semibold text-lg flex items-center justify-center cursor-pointer">−</button>
+                <input type="number" id="field-vegetarian" value="0" min="0" max="15" readonly class="w-12 text-center font-semibold text-base bg-transparent outline-none" />
+                <button type="button" onclick="stepNumber('field-vegetarian', 1, 0, 15)" class="w-9 h-9 rounded-md hover:bg-parchment text-ink font-semibold text-lg flex items-center justify-center cursor-pointer">+</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- [台北場專屬] 交通備註（停車位登記） -->
+          <div id="wrap-taipei-parking" class="p-4 rounded-2xl bg-sage-pale/60 border border-sage/25 space-y-2">
+            <label class="block text-sm font-medium text-ink">
+              <span id="lbl-parking-title">交通備註（停車位登記）</span> <span id="lbl-optional-1" class="text-xs text-ink-soft font-normal">（選填）</span>
+            </label>
+            <p id="lbl-parking-desc" class="text-xs text-ink-muted leading-relaxed">
+              因禮拜堂停車位有限，如果同車人數有四人以上欲自行開車前往的人可以登記，我們會再通知是否有足夠車位。
+            </p>
+            <input type="text" id="field-parking" placeholder="例如：同車 4 人欲登記車位（可填寫同車親友姓名或車號）；搭公車免填"
+              class="w-full px-4 py-3 rounded-xl border border-stone-300 bg-white focus:border-sage focus:ring-2 focus:ring-sage/20 outline-none transition text-base" />
+          </div>
+        </div>
+
+        <!-- 喜帖寄送方式 -->
+        <div class="pt-2 border-t border-stone-200/70">
+          <label class="block text-sm font-medium text-ink mb-2">
+            <span id="lbl-invite">喜帖寄送方式</span> <span class="text-terracotta">*</span>
+          </label>
+          <div id="invite-options" class="space-y-2.5"></div>
+        </div>
+
+        <!-- 紙本喜帖收件地址 -->
+        <div id="wrap-address" class="hidden fade-in">
+          <label class="block text-sm font-medium text-ink mb-1.5">
+            <span id="lbl-address">紙本喜帖收件地址（含 3+2 或 3+3 郵遞區號）</span> <span class="text-terracotta">*</span>
+          </label>
+          <input type="text" id="field-address" placeholder="例如：11001 台北市信義區..."
+            class="w-full px-4 py-3 rounded-xl border border-stone-300 bg-white/80 focus:bg-white focus:border-sage focus:ring-2 focus:ring-sage/20 outline-none transition text-base" />
+        </div>
+
+        <!-- ==================== 祝福欄位上方專屬相框（婚紗照_陽光橘貓互動_原圖） ==================== -->
+        <div id="cat-photo-showcase" class="hidden pt-2">
+          <div class="gallery-mat-frame rounded-2xl p-3.5 sm:p-5 relative overflow-hidden">
+            <span class="absolute top-2.5 left-2.5 w-3 h-3 border-t-2 border-l-2 border-terracotta/45 rounded-tl-xs"></span>
+            <span class="absolute top-2.5 right-2.5 w-3 h-3 border-t-2 border-r-2 border-terracotta/45 rounded-tr-xs"></span>
+            <span class="absolute bottom-2.5 left-2.5 w-3 h-3 border-b-2 border-l-2 border-terracotta/45 rounded-bl-xs"></span>
+            <span class="absolute bottom-2.5 right-2.5 w-3 h-3 border-b-2 border-r-2 border-terracotta/45 rounded-br-xs"></span>
+
+            <div class="text-center mb-3">
+              <p class="font-display italic text-xs sm:text-sm tracking-[0.22em] text-terracotta uppercase">
+                Sunny Moments &bull; A Note For Us
+              </p>
+            </div>
+
+            <!-- 雙層畫廊卡紙內框（原比例完整呈現不裁切，點擊可放大） -->
+            <div onclick="openCatLightbox()"
+              class="relative w-full aspect-[4/3] rounded-xl overflow-hidden bg-[#EFE8DC] border border-stone-200/90 shadow-inner cursor-zoom-in group photo-shimmer">
+              <img id="cat-photo-bg" alt="" aria-hidden="true"
+                class="absolute inset-0 w-full h-full object-cover blur-xl scale-110 opacity-35 pointer-events-none" />
+              <img id="cat-photo-img" alt="文傑＆鄭萱 婚紗照"
+                class="relative z-10 w-full h-full object-contain transition-transform duration-500 group-hover:scale-[1.02]" />
+              <span class="absolute bottom-2.5 right-2.5 z-20 text-[10px] text-white/95 bg-ink/45 backdrop-blur-xs px-2.5 py-1 rounded-full">
+                🔍 <span id="lbl-cat-zoom">點擊放大</span>
+              </span>
+            </div>
+
+            <p id="lbl-cat-quote" class="text-center font-serif text-xs text-ink-muted mt-3 tracking-wider">
+              「把你想對文傑與鄭萱說的祝福，寫在下方吧」
+            </p>
+          </div>
+        </div>
+
+        <!-- 想對文傑＆鄭萱說的祝福 -->
+        <div>
+          <label class="block text-sm font-medium text-ink mb-1.5">
+            <span id="lbl-blessing">想對文傑＆鄭萱說的祝福</span> <span id="lbl-optional-2" class="text-xs text-ink-soft font-normal">（選填）</span>
+          </label>
+          <textarea id="field-blessing" rows="3" placeholder="歡迎留下想給我們的話或悄悄話！"
+            class="w-full px-4 py-3 rounded-xl border border-stone-300 bg-white/80 focus:bg-white focus:border-sage focus:ring-2 focus:ring-sage/20 outline-none transition text-base resize-none"></textarea>
+        </div>
+
+        <!-- 送出按鈕 -->
+        <div class="pt-2">
+          <button type="submit" id="btn-submit-rsvp"
+            class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-sage to-sea-dark hover:brightness-105 text-white font-serif font-medium text-base sm:text-lg tracking-widest shadow-md hover:shadow-lg transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer">
+            <span id="lbl-submit-btn">送出出席回覆</span>
+            <span>➔</span>
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- ==================== 送出成功確認卡片 ==================== -->
+    <section id="rsvp-success-section" class="hidden stationery-card border border-sage/30 rounded-3xl p-6 sm:p-10 text-center shadow-md fade-in">
+      <div class="w-16 h-16 mx-auto mb-5 rounded-full bg-sage-pale text-sage flex items-center justify-center text-2xl font-bold">
+        ✓
+      </div>
+      <p class="font-display italic text-terracotta tracking-widest uppercase text-sm mb-1">Thank You</p>
+      <h3 id="lbl-success-title" class="font-serif text-2xl font-semibold text-ink mb-4">已收到您的回覆</h3>
+      <p id="success-message-text" class="text-sm sm:text-base text-ink-muted leading-loose max-w-md mx-auto mb-7"></p>
+
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-3 mb-6">
+        <button type="button" onclick="downloadICS()"
+          class="w-full sm:w-auto px-5 py-3 rounded-xl bg-sage hover:bg-sage-dark text-white text-sm font-medium transition flex items-center justify-center gap-2 shadow-sm cursor-pointer">
+          <span>📅</span>
+          <span id="lbl-add-cal">加入行事曆（下載 .ics）</span>
+        </button>
+        <a id="success-map-link" href="#" target="_blank" rel="noopener noreferrer"
+          class="w-full sm:w-auto px-5 py-3 rounded-xl bg-parchment hover:bg-stone-200 text-ink text-sm font-medium transition flex items-center justify-center gap-2">
+          <span>📍</span>
+          <span id="lbl-open-map">開啟 Google 地圖</span>
+        </a>
+      </div>
+
+      <button type="button" id="lbl-submit-another" onclick="resetFormToNew()" class="text-xs text-ink-soft hover:text-sage underline underline-offset-4 cursor-pointer">
+        幫其他親友再填寫一筆回覆
+      </button>
+    </section>
+  </main>
+
+  <!-- ==================== 新人總召專屬登入閘門（僅開啟 ?mode=admin 時顯示） ==================== -->
+  <section id="admin-login-gate" class="hidden flex-1 w-full max-w-md mx-auto px-4 py-16 flex items-center justify-center relative z-10 fade-in">
+    <div class="stationery-card w-full rounded-3xl border border-sage/25 p-7 sm:p-8 shadow-xl text-center">
+      <div class="w-12 h-12 mx-auto mb-4 rounded-2xl bg-sage-pale text-sage flex items-center justify-center text-xl">
+        🔐
+      </div>
+      <p class="font-display italic text-xs tracking-[0.22em] text-terracotta uppercase mb-1">JJ &amp; Shiny &bull; Admin Portal</p>
+      <h2 class="font-serif text-xl sm:text-2xl font-semibold text-ink mb-2">婚禮總召統計後台</h2>
+      <p class="text-xs sm:text-sm text-ink-muted mb-6 leading-relaxed">
+        此為 JJ ＆ Shiny 協作專用管理入口（賓客頁面不會顯示）。<br/>請輸入後台密碼（預設 <span class="font-mono font-semibold text-terracotta">0306</span>）
+      </p>
+      <input type="password" id="admin-password-input" placeholder="請輸入後台密碼"
+        onkeydown="if(event.key==='Enter') verifyAdminPassword()"
+        class="w-full px-4 py-3 rounded-xl border border-stone-300 bg-white text-center tracking-widest text-base mb-4 outline-none focus:border-sage focus:ring-2 focus:ring-sage/20" />
+      <button type="button" id="btn-verify-pwd" onclick="verifyAdminPassword()"
+        class="w-full py-3 rounded-xl bg-gradient-to-r from-sage to-sea-dark hover:brightness-105 text-white font-serif font-medium tracking-widest shadow-md transition cursor-pointer">
+        登入總召後台
+      </button>
+    </div>
+  </section>
+
+  <!-- ==================== 新人總召後台模式 ==================== -->
+  <section id="admin-view" class="hidden flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 pt-6 pb-16 fade-in relative z-10">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 mb-6 border-b border-stone-200">
+      <div>
+        <div class="flex items-center gap-2">
+          <span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-sage text-white">Google 試算表直連</span>
+          <span id="db-status-badge" class="text-xs text-ink-soft">已同步最新資料</span>
+        </div>
+        <h2 class="font-serif text-2xl font-semibold text-ink mt-1">JJ &amp; Shiny｜婚禮總召統計後台</h2>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <button type="button" onclick="previewEventFromAdmin('taipei')"
+          class="px-3.5 py-2 rounded-xl border border-sage/30 bg-white hover:bg-sage-pale text-xs sm:text-sm font-medium text-sage-dark transition cursor-pointer">
+          👀 預覽台北場
+        </button>
+        <button type="button" onclick="previewEventFromAdmin('kaohsiung')"
+          class="px-3.5 py-2 rounded-xl border border-terracotta/30 bg-white hover:bg-terracotta-pale text-xs sm:text-sm font-medium text-terracotta-dark transition cursor-pointer">
+          👀 預覽高雄場
+        </button>
+        <button type="button" onclick="refreshFromSheet()"
+          class="px-3.5 py-2 rounded-xl border border-sage/40 bg-sage-pale/60 hover:bg-sage-pale text-xs sm:text-sm font-medium text-sage-dark transition cursor-pointer">
+          🔄 重新整理
+        </button>
+        <button type="button" onclick="logoutAdmin()"
+          class="px-3.5 py-2 rounded-xl border border-stone-300 bg-white hover:bg-parchment text-xs sm:text-sm font-medium text-ink transition cursor-pointer">
+          🔒 登出
+        </button>
+      </div>
+    </div>
+
+    <div class="flex overflow-x-auto gap-2 pb-2 mb-6 border-b border-stone-200/70">
+      <button type="button" onclick="switchAdminTab('dashboard')" id="tab-btn-dashboard" class="admin-tab-btn px-4 py-2.5 rounded-xl text-sm font-medium whitespace-nowrap transition cursor-pointer">
+        📊 總覽儀表板
+      </button>
+      <button type="button" onclick="switchAdminTab('guests')" id="tab-btn-guests" class="admin-tab-btn px-4 py-2.5 rounded-xl text-sm font-medium whitespace-nowrap transition cursor-pointer">
+        📋 賓客名單明細
+      </button>
+      <button type="button" onclick="switchAdminTab('blessings')" id="tab-btn-blessings" class="admin-tab-btn px-4 py-2.5 rounded-xl text-sm font-medium whitespace-nowrap transition cursor-pointer">
+        💌 祝福留言牆
+      </button>
+      <button type="button" onclick="switchAdminTab('settings')" id="tab-btn-settings" class="admin-tab-btn px-4 py-2.5 rounded-xl text-sm font-medium whitespace-nowrap transition cursor-pointer">
+        🔗 分享連結＆設定
+      </button>
+    </div>
+
+    <!-- 分頁 1：總覽儀表板 -->
+    <div id="admin-tab-dashboard" class="space-y-6">
+      <div class="inline-flex p-1 rounded-xl bg-parchment border border-stone-200">
+        <button type="button" onclick="setDashboardScope('all')" id="scope-btn-all" class="scope-btn px-4 py-1.5 rounded-lg text-sm font-medium transition cursor-pointer">雙場總覽</button>
+        <button type="button" onclick="setDashboardScope('taipei')" id="scope-btn-taipei" class="scope-btn px-4 py-1.5 rounded-lg text-sm font-medium transition cursor-pointer">03/06 台北訂婚場</button>
+        <button type="button" onclick="setDashboardScope('kaohsiung')" id="scope-btn-kaohsiung" class="scope-btn px-4 py-1.5 rounded-lg text-sm font-medium transition cursor-pointer">03/13 高雄結婚場</button>
+      </div>
+
+      <div id="kpi-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4"></div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <div class="bg-white rounded-2xl border border-stone-200/80 p-5 shadow-sm">
+          <h3 class="font-serif text-base font-semibold text-ink mb-4">與新人關係分佈（組數）</h3>
+          <div id="chart-relation" class="space-y-3"></div>
+        </div>
+        <div class="bg-white rounded-2xl border border-stone-200/80 p-5 shadow-sm">
+          <h3 class="font-serif text-base font-semibold text-ink mb-4">出席型態統計（組數）</h3>
+          <div id="chart-attendance" class="space-y-3"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 分頁 2：賓客名單明細 -->
+    <div id="admin-tab-guests" class="hidden space-y-4">
+      <div class="flex flex-col sm:flex-row gap-3 justify-between">
+        <div class="relative flex-1 max-w-md">
+          <input type="text" id="guest-search-input" oninput="renderGuestTable()" placeholder="搜尋姓名、電話、IG/FB、車位備註..."
+            class="w-full pl-9 pr-4 py-2.5 rounded-xl border border-stone-300 bg-white text-sm focus:border-sage outline-none" />
+          <span class="text-ink-soft absolute left-3 top-2.5 text-sm">🔍</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <select id="guest-event-filter" onchange="renderGuestTable()" class="px-3 py-2.5 rounded-xl border border-stone-300 bg-white text-sm outline-none">
+            <option value="all">全部場次</option>
+            <option value="taipei">台北訂婚場 (03/06)</option>
+            <option value="kaohsiung">高雄結婚場 (03/13)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap gap-2" id="guest-filter-chips"></div>
+
+      <div class="bg-white rounded-2xl border border-stone-200/80 shadow-sm overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="bg-parchment/80 text-ink-muted text-xs uppercase border-b border-stone-200">
+                <th class="py-3 px-4 font-medium">場次 / 姓名</th>
+                <th class="py-3 px-4 font-medium">聯絡方式 / 關係</th>
+                <th class="py-3 px-4 font-medium">出席狀況</th>
+                <th class="py-3 px-4 font-medium">人數 / 備註</th>
+                <th class="py-3 px-4 font-medium">喜帖與地址</th>
+                <th class="py-3 px-4 font-medium text-right">操作</th>
+              </tr>
+            </thead>
+            <tbody id="guest-table-body" class="divide-y divide-stone-100"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- 分頁 3：祝福留言牆 -->
+    <div id="admin-tab-blessings" class="hidden">
+      <div id="blessings-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </div>
+
+    <!-- 分頁 4：分享連結＆匯出設定 -->
+    <div id="admin-tab-settings" class="hidden space-y-6">
+      <div class="bg-white rounded-2xl border border-stone-200/80 p-5 sm:p-6 shadow-sm space-y-4">
+        <h3 class="font-serif text-lg font-semibold text-ink">賓客專屬分享連結 ＆ 新人協作後台連結</h3>
+        <p class="text-xs sm:text-sm text-ink-muted">以下連結皆可直接於 <strong>LINE、Instagram、Telegram、Facebook</strong> 一鍵開啟且不會出現 Google 警告條；賓客連結亦已完全隱藏後台入口。</p>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="p-4 rounded-xl bg-ivory border border-stone-200">
+            <p class="text-xs font-medium text-sage mb-1">03/06 台北訂婚場（私訊受邀專用）</p>
+            <div class="flex items-center gap-2 mt-2">
+              <input type="text" id="share-url-taipei" readonly class="flex-1 text-xs bg-white px-3 py-2 rounded-lg border border-stone-200 text-ink-muted" />
+              <button type="button" onclick="copyShareUrl('taipei')" class="px-3.5 py-2 rounded-lg bg-sage hover:bg-sage-dark text-white text-xs font-medium shrink-0 cursor-pointer">複製</button>
+            </div>
+          </div>
+          <div class="p-4 rounded-xl bg-ivory border border-stone-200">
+            <p class="text-xs font-medium text-terracotta mb-1">03/13 高雄結婚場（私訊與公開貼文用）</p>
+            <div class="flex items-center gap-2 mt-2">
+              <input type="text" id="share-url-kaohsiung" readonly class="flex-1 text-xs bg-white px-3 py-2 rounded-lg border border-stone-200 text-ink-muted" />
+              <button type="button" onclick="copyShareUrl('kaohsiung')" class="px-3.5 py-2 rounded-lg bg-terracotta hover:bg-terracotta-dark text-white text-xs font-medium shrink-0 cursor-pointer">複製</button>
+            </div>
+          </div>
+          <div class="md:col-span-2 p-4 rounded-xl bg-sea-pale/60 border border-sea/25 space-y-3">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <p class="text-xs font-semibold text-sea-dark">🔐 新人協作後台專屬連結（可分享給新娘 Shiny）</p>
+                <p class="text-[11px] text-ink-muted mt-0.5">賓客頁面上不會顯示任何後台入口，僅透過此網址＋密碼登入</p>
+              </div>
+              <button type="button" id="btn-create-drive-shortcut" onclick="createDriveShortcut()"
+                class="px-3.5 py-2 rounded-lg bg-sea hover:bg-sea-dark text-white text-xs font-medium shrink-0 transition cursor-pointer">
+                📂 更新／建立雲端資料夾後台入口檔
+              </button>
+            </div>
+            <div class="flex items-center gap-2">
+              <input type="text" id="share-url-admin" readonly class="flex-1 text-xs bg-white px-3 py-2 rounded-lg border border-stone-200 text-ink-muted" />
+              <button type="button" onclick="copyShareUrl('admin')" class="px-3.5 py-2 rounded-lg bg-ink hover:bg-stone-800 text-white text-xs font-medium shrink-0 cursor-pointer">複製後台連結</button>
+            </div>
+            <div id="drive-shortcut-result" class="hidden text-xs text-sage-dark bg-white/90 border border-sage/20 rounded-lg px-3 py-2"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-stone-200/80 p-5 sm:p-6 shadow-sm space-y-4">
+        <h3 class="font-serif text-lg font-semibold text-ink">匯出 CSV 報表（可直接用 Excel 開啟）</h3>
+        <div class="flex flex-wrap gap-3">
+          <button type="button" onclick="exportCSV('taipei')" class="px-4 py-2.5 rounded-xl bg-sage hover:bg-sage-dark text-white text-sm font-medium transition cursor-pointer">
+            ⬇ 匯出台北訂婚場名單 (.csv)
+          </button>
+          <button type="button" onclick="exportCSV('kaohsiung')" class="px-4 py-2.5 rounded-xl bg-terracotta hover:bg-terracotta-dark text-white text-sm font-medium transition cursor-pointer">
+            ⬇ 匯出高雄結婚場名單 (.csv)
+          </button>
+          <button type="button" onclick="exportCSV('paper')" class="px-4 py-2.5 rounded-xl bg-ink hover:bg-stone-800 text-white text-sm font-medium transition cursor-pointer">
+            ⬇ 匯出紙本喜帖寄送清單 (.csv)
+          </button>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-stone-200/80 p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h3 class="font-serif text-lg font-semibold text-ink">輪播婚紗照、祝福區專屬相框與後台密碼</h3>
+            <p class="text-xs text-ink-muted mt-0.5">已自動保留您先前排好的順序；若需調整，直接修改下方網址順序並按儲存即可。</p>
+          </div>
+          <button type="button" id="btn-import-drive" onclick="promptImportDrivePhotos()"
+            class="px-4 py-2 rounded-xl bg-terracotta-pale text-terracotta-dark hover:bg-terracotta hover:text-white text-xs font-medium transition cursor-pointer shrink-0">
+            ✨ 重新掃描雲端資料夾婚紗照
+          </button>
+        </div>
+
+        <div id="admin-photo-preview-bar" class="hidden flex flex-wrap items-center gap-2 p-3 rounded-xl bg-ivory border border-stone-200"></div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-medium text-ink-muted mb-1">台北訂婚場 輪播婚紗照網址（一行一張）</label>
+            <textarea id="setting-cover-taipei" rows="5" placeholder="https://drive.google.com/file/d/.../view" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-xs outline-none focus:border-sage font-mono"></textarea>
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-ink-muted mb-1">高雄結婚場 輪播婚紗照網址（一行一張）</label>
+            <textarea id="setting-cover-kaohsiung" rows="5" placeholder="https://drive.google.com/file/d/.../view" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-xs outline-none focus:border-sage font-mono"></textarea>
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-ink-muted mb-1">祝福區上方專屬相框照片（預設：婚紗照_陽光橘貓互動_原圖）</label>
+            <input type="text" id="setting-cat-photo" placeholder="https://drive.google.com/file/d/.../view" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-xs outline-none focus:border-sage font-mono" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-ink-muted mb-1">總召後台登入密碼（預設 0306）</label>
+            <input type="text" id="setting-admin-password" placeholder="0306" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm outline-none focus:border-sage" />
+          </div>
+        </div>
+        <button type="button" id="btn-save-settings" onclick="saveAdminSettings()" class="px-5 py-2.5 rounded-xl bg-sage hover:bg-sage-dark text-white text-sm font-medium transition cursor-pointer">
+          儲存設定至試算表
+        </button>
+      </div>
+
+      <div class="bg-parchment/70 rounded-2xl border border-stone-200 p-5 sm:p-6 space-y-3">
+        <h3 class="font-serif text-base font-semibold text-ink">測試資料管理（正式發送前可一鍵清空）</h3>
+        <button type="button" onclick="promptClearAllData()" class="px-4 py-2.5 rounded-xl bg-white border border-red-300 text-red-700 hover:bg-red-50 text-sm font-medium transition cursor-pointer">
+          🗑 清除所有回覆資料
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 頁尾（純淨喜帖落款，不顯示任何後台按鈕） -->
+  <footer class="w-full py-8 text-center border-t border-stone-200/60 bg-white/40 backdrop-blur-sm mt-auto relative z-10">
+    <p class="font-display italic text-ink-muted text-sm tracking-widest">JJ &amp; Shiny &bull; March 2027</p>
+  </footer>
+
+  <!-- 自訂 Modal：通用確認對話框 -->
+  <div id="confirm-modal" class="hidden fixed inset-0 z-50 bg-ink/40 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-xl border border-stone-200 fade-in">
+      <h3 id="confirm-modal-title" class="font-serif text-lg font-semibold text-ink mb-2">確認操作</h3>
+      <p id="confirm-modal-desc" class="text-sm text-ink-muted mb-5 leading-relaxed"></p>
+      <div class="flex justify-end gap-2">
+        <button type="button" onclick="closeConfirmModal()" class="px-4 py-2 rounded-xl text-sm text-ink-muted hover:bg-parchment cursor-pointer">取消</button>
+        <button type="button" id="confirm-modal-ok" class="px-5 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-sm font-medium cursor-pointer">確認</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      // =========================================================================
+      // 【後端 API 網址】已自動填入您現有的 Google Apps Script 正式部署網址
+      // （只要用「管理部署作業 ➔ 建立新版本」更新 Code.gs，這個網址就永遠不會變！）
+      // =========================================================================
+      const GAS_API_URL = 'https://script.google.com/macros/s/AKfycbzFB6Y4VYBjfHOT_fil2PT5o0-6Ve39e8aYHo_DTdQmlUpEsh5MHCgV9R6Z7OZaTRMz/exec';
+
+      // 解析網址參數（?event=taipei / ?event=kaohsiung / ?mode=admin）
+      const urlParams = new URLSearchParams(window.location.search);
+      const paramEvent = (urlParams.get('event') || '').trim().toLowerCase();
+      const paramMode = (urlParams.get('mode') || '').trim().toLowerCase();
+      const isAdminEntry = paramMode === 'admin';
+
+      // 雙語介面文字字典（中文 / English）
+      const I18N = {
+        zh: {
+          coupleSub: '文傑 ＆ 鄭萱',
+          tapZoom: '點擊放大',
+          catZoom: '點擊放大',
+          lightboxHint: '左右滑動或點擊箭頭切換照片・點擊空白處關閉',
+          eventInfoTitle: '活動資訊',
+          date: '日期',
+          time: '時間',
+          location: '地點',
+          mapBtn: '開啟 Google 地圖導航',
+          traffic: '交通資訊',
+          formTitle: '填寫出席回覆',
+          formSub: '標示 * 為必填項目，感謝你的用心填寫',
+          name: '您的大名（全名）',
+          namePh: '請填寫真實姓名',
+          phone: '聯絡電話（手機）',
+          phonePh: '09xx-xxx-xxx',
+          social: 'IG 帳號或 FB 顯示名稱',
+          socialPh: '方便從公開貼文填寫的朋友相認聯繫',
+          relation: '與新人的關係',
+          attendance: '出席意願',
+          headcount: '出席總人數（含本人）',
+          children: '兒童人數（需兒童座椅）',
+          vegetarian: '素食人數',
+          parkingTitle: '交通備註（停車位登記）',
+          optional: '（選填）',
+          parkingDesc: '因禮拜堂停車位有限，如果同車人數有四人以上欲自行開車前往的人可以登記，我們會再通知是否有足夠車位。',
+          parkingPh: '例如：同車 4 人欲登記車位（可填寫同車親友姓名或車號）；搭公車免填',
+          invite: '喜帖寄送方式',
+          address: '紙本喜帖收件地址（含 3+2 或 3+3 郵遞區號）',
+          addressPh: '例如：11001 台北市信義區...',
+          catQuote: '「把你想對文傑與鄭萱說的祝福，寫在下方吧」',
+          blessing: '想對文傑＆鄭萱說的祝福',
+          blessingPh: '歡迎留下想給我們的話或悄悄話！',
+          submitBtn: '送出出席回覆',
+          submittingBtn: '寫入雲端中...',
+          successTitle: '已收到您的回覆',
+          addCal: '加入行事曆（下載 .ics）',
+          openMap: '開啟 Google 地圖',
+          submitAnother: '幫其他親友再填寫一筆回覆',
+          errName: '請填寫您的大名',
+          errPhone: '請填寫聯絡電話（手機）',
+          errSocial: '請填寫 IG 帳號或 FB 顯示名稱',
+          errAddress: '選擇紙本喜帖時，請填寫含郵遞區號的收件地址',
+          errGeneral: '送出時發生錯誤，請稍後再試',
+          toastSuccess: '出席回覆已成功送出並同步至試算表！',
+          toastCal: '已下載行事曆檔案，請開啟並加入行事曆'
+        },
+        en: {
+          coupleSub: 'Wen-Chieh & Hsuan',
+          tapZoom: 'Tap to Zoom',
+          catZoom: 'Tap to Zoom',
+          lightboxHint: 'Swipe or use arrows to browse photos • Tap outside to close',
+          eventInfoTitle: 'Event Details',
+          date: 'Date',
+          time: 'Time',
+          location: 'Venue',
+          mapBtn: 'Open in Google Maps',
+          traffic: 'Getting There',
+          formTitle: 'RSVP Response',
+          formSub: 'Fields marked with * are required. Thank you!',
+          name: 'Full Name',
+          namePh: 'Please enter your full name',
+          phone: 'Mobile Phone',
+          phonePh: '09xx-xxx-xxx or +886...',
+          social: 'Instagram or Facebook Name',
+          socialPh: 'So we can easily recognize and reach out to you',
+          relation: 'Relationship to the Couple',
+          attendance: 'Will You Attend?',
+          headcount: 'Total Guests (incl. yourself)',
+          children: 'Children (High Chair Needed)',
+          vegetarian: 'Vegetarian Meals',
+          parkingTitle: 'Transportation Note (Parking Request)',
+          optional: '(Optional)',
+          parkingDesc: 'Parking at the chapel is limited. If you are driving with 4 or more guests in one car, please register below and we will confirm availability.',
+          parkingPh: 'e.g., Carpooling with 4 guests (names or license plate); skip if taking the bus',
+          invite: 'Invitation Preference',
+          address: 'Mailing Address (with Postal Code)',
+          addressPh: 'Please include postal code and full mailing address',
+          catQuote: '"Leave your warmest wishes & notes for JJ & Shiny below"',
+          blessing: 'Wishes for JJ & Shiny',
+          blessingPh: 'Share your blessings or a sweet note for us!',
+          submitBtn: 'Submit RSVP',
+          submittingBtn: 'Submitting...',
+          successTitle: 'RSVP Received!',
+          addCal: 'Add to Calendar (.ics)',
+          openMap: 'Open Google Maps',
+          submitAnother: 'Submit another response for family or friends',
+          errName: 'Please enter your full name',
+          errPhone: 'Please enter your mobile phone number',
+          errSocial: 'Please enter your Instagram or Facebook name',
+          errAddress: 'Please provide your mailing address with postal code for a printed invitation',
+          errGeneral: 'Submission failed. Please try again later.',
+          toastSuccess: 'Your RSVP has been submitted! Thank you!',
+          toastCal: 'Calendar file (.ics) downloaded'
+        }
+      };
+
+      const EVENTS = {
+        taipei: {
+          id: 'taipei',
+          svgDate: '2027.03.06',
+          mapUrl: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('中崙教會基立溪營地 新北市石碇區外按15號'),
+          ics: {
+            title: '文傑 ＆ 鄭萱 訂婚儀式與山林茶點派對 (JJ & Shiny Engagement)',
+            start: '20270306T020000Z',
+            end: '20270306T060000Z',
+            location: '中崙教會基立溪營地 山林禮拜堂（新北市石碇區外按 15 號）',
+            description: '10:00 教會訂婚儀式｜12:00 After Party ＆ 茶點同樂'
+          },
+          zh: {
+            polaroidCaption: '116/03/06 台北訂婚場',
+            svgPlace: '石碇・山林禮拜堂',
+            title: '116/03/06 我們訂婚了｜文傑 ＆ 鄭萱\n訂婚儀式與山林茶點派對',
+            intro: '在春光剛好的三月早晨，我們想邀請生命中重要的你，一起走進石碇的山林裡，見證我們在上帝與親友面前的訂婚誓約。\n儀式結束後，我們準備了輕鬆溫暖的 After Party 與精緻茶點，想和你一起同樂，把這份喜悅好好分享給你。',
+            dateText: '116 年 3 月 6 日（星期六）',
+            timeText: '10:00 – 14:00（10:00 教會訂婚儀式｜12:00 After Party ＆ 茶點同樂）',
+            locationText: '中崙教會基立溪營地 山林禮拜堂（新北市石碇區外按 15 號）',
+            trafficHtml: '<div><strong class="text-ink">【公車路線（推薦）】</strong>搭乘台北捷運文湖線至<strong class="text-ink">「木柵站」</strong>，或松山新店線至<strong class="text-ink">「景美站」</strong>，轉乘 <strong class="text-sage">666 號公車</strong>（往烏塗窟／皇帝殿／華梵大學方向），於<strong class="text-ink">「外按橋」站</strong>下車，步行約 3–5 分鐘即可抵達營地。</div><div><strong class="text-ink">【貼心提醒】</strong>山區車位極為有限，建議優先搭乘大眾運輸或相約共乘；若同車人數有四人以上欲自行開車，可於下方表單登記。</div>',
+            deadlineNote: '※ 因山林場地席次有限，本表單僅限私訊受邀親友填寫，再請於 116/01/31（日）前協助回覆，讓我們為你預留最舒適的位置！',
+            thankYou: '謝謝你的回覆！我們已經收到你的訊息囉～三月見，期待在石碇山林裡與你相聚！若行程有任何變動，隨時私訊文傑或鄭萱告訴我們：）'
+          },
+          en: {
+            polaroidCaption: 'Mar 6, 2027 • Taipei Engagement',
+            svgPlace: 'Shiding Mountain Chapel',
+            title: "Mar 6, 2027 • We're Engaged!\nJJ & Shiny Engagement Ceremony & Mountain Tea Party",
+            intro: 'On a gentle spring morning in March, we warmly invite you into the serene hills of Shiding to witness our engagement vows before God and our loved ones.\nAfter the ceremony, we have prepared a relaxed After Party with curated refreshments—we cannot wait to celebrate and share this joy with you!',
+            dateText: 'Saturday, March 6, 2027',
+            timeText: '10:00 – 14:00 (10:00 Church Engagement Ceremony | 12:00 After Party & Refreshments)',
+            locationText: 'Zhonglun Church Jilixi Camp — Mountain Chapel (No. 15, Waian, Shiding Dist., New Taipei City)',
+            trafficHtml: '<div><strong class="text-ink">[By Bus (Recommended)]</strong> Take Taipei MRT Brown Line to <strong class="text-ink">Muzha Station</strong> or Green Line to <strong class="text-ink">Jingmei Station</strong>, then transfer to <strong class="text-sage">Bus 666</strong> (toward Wutuku / Huangdidian / Huafan Univ.) and get off at <strong class="text-ink">Waian Bridge (外按橋)</strong>. Walk 3–5 mins to the camp.</div><div><strong class="text-ink">[Driving Note]</strong> Parking is very limited. Public transit or carpooling is recommended. Cars with 4+ guests may register for parking below.</div>',
+            deadlineNote: '※ Due to limited mountain chapel seating, this invitation is by personal message only. Please kindly RSVP by Jan 31, 2027 so we can save your seat!',
+            thankYou: 'Thank you so much for your RSVP! We have received your response and cannot wait to see you in the mountains of Shiding this March. Feel free to message JJ or Shiny if your plans change!'
+          },
+          relations: [
+            { value: '新郎文傑的親友', zh: '新郎文傑的親友', en: "Groom's Family & Friends (JJ)" },
+            { value: '新娘鄭萱的親友', zh: '新娘鄭萱的親友', en: "Bride's Family & Friends (Shiny)" },
+            { value: '教會與團契夥伴', zh: '教會與團契夥伴', en: 'Church & Fellowship Friends' },
+            { value: '雙方共同好友', zh: '雙方共同好友', en: 'Mutual Friends' }
+          ],
+          attendanceOptions: [
+            { value: '一定準時出席（10:00 儀式＋12:00 茶點派對）', zh: '一定準時出席（10:00 儀式＋12:00 茶點派對）', en: 'Attending both (10:00 Ceremony + 12:00 Tea Party)' },
+            { value: '僅參加 10:00 訂婚儀式', zh: '僅參加 10:00 訂婚儀式', en: 'Attending 10:00 Engagement Ceremony only' },
+            { value: '僅參加 12:00 After Party 茶點', zh: '僅參加 12:00 After Party 茶點', en: 'Attending 12:00 After Party Tea only' },
+            { value: '遺憾無法到場，送上滿滿祝福', zh: '遺憾無法到場，送上滿滿祝福', en: 'Regretfully unable to attend, sending warmest wishes' }
+          ],
+          inviteOptions: [
+            { value: '電子喜帖即可（環保愛地球，儀式前兩週寄送）', zh: '電子喜帖即可（環保愛地球，儀式前兩週寄送）', en: 'Digital Invitation (Eco-friendly, sent 2 weeks prior)' },
+            { value: '需要紙本喜帖（珍藏紀念）', zh: '需要紙本喜帖（珍藏紀念）', en: 'Printed Keepsake Invitation (Mailed to address)' }
+          ]
+        },
+        kaohsiung: {
+          id: 'kaohsiung',
+          svgDate: '2027.03.13',
+          mapUrl: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('橋頭糖廠百世莊園 高雄市橋頭區糖廠路24號物五倉庫'),
+          ics: {
+            title: '文傑 ＆ 鄭萱 戶外草皮證婚與倉庫午宴 (JJ & Shiny Wedding)',
+            start: '20270313T020000Z',
+            end: '20270313T060000Z',
+            location: '橋頭糖廠百世莊園 物五草皮 ＆ 物五倉庫（高雄市橋頭區糖廠路 24 號物五倉庫）',
+            description: '10:00–11:00 戶外草皮結婚儀式｜12:00–14:00 倉庫內午宴'
+          },
+          zh: {
+            polaroidCaption: '116/03/13 高雄結婚場',
+            svgPlace: '橋頭糖廠・百世莊園',
+            title: '116/03/13 我們結婚了｜文傑 ＆ 鄭萱\n戶外草皮證婚與倉庫午宴',
+            intro: '從山海之間走到陽光灑落的糖廠草皮，我們決定攜手走進人生的下一個篇章！\n誠摯邀請你來到高雄橋頭糖廠，在微風與綠意中見證我們的戶外結婚儀式，接著一起走進老倉庫裡享用溫暖豐盛的午宴。無論是收到私訊的你，或是看到貼文想來現場抱抱我們的你，都非常歡迎填寫表單讓我們知道！',
+            dateText: '116 年 3 月 13 日（星期六）',
+            timeText: '10:00 – 14:00（10:00–11:00 戶外草皮結婚儀式｜12:00–14:00 倉庫內午宴）',
+            locationText: '橋頭糖廠百世莊園 物五草皮 ＆ 物五倉庫（825 高雄市橋頭區糖廠路 24 號物五倉庫）',
+            trafficHtml: '<div><strong class="text-ink">【高雄捷運（最推薦）】</strong>搭乘高雄捷運紅線至<strong class="text-sage">「橋頭糖廠站（R22A）」</strong>，由 <strong class="text-ink">2 號出口</strong>出站後沿糖廠路步行約 6–8 分鐘即可抵達物五倉庫。</div><div><strong class="text-ink">【高鐵轉乘】</strong>高鐵左營站下車後，直接轉乘高雄捷運紅線（往岡山方向）約 15 分鐘即達橋頭糖廠站。</div><div><strong class="text-ink">【自行開車】</strong>園區周邊設有糖廠收費停車場，導航設定「橋頭糖廠百世莊園」即可。</div>',
+            deadlineNote: '※ 再請於 116/01/17（日）前完成填寫，方便我們統計桌次與餐點喔！',
+            thankYou: '收到你的回覆了，超級感謝！期待 3/13 在橋頭糖廠的草皮與陽光下見到你，一起吃飯聊天！'
+          },
+          en: {
+            polaroidCaption: 'Mar 13, 2027 • Kaohsiung Wedding',
+            svgPlace: 'Ciaotou Sugar Refinery',
+            title: "Mar 13, 2027 • We're Getting Married!\nJJ & Shiny Outdoor Lawn Ceremony & Vintage Warehouse Banquet",
+            intro: 'From mountains and sea to the sunlit lawn of Ciaotou Sugar Refinery, we are stepping hand-in-hand into our next chapter!\nWe warmly invite you to join our outdoor wedding ceremony under the spring breeze, followed by a cozy lunch banquet inside the historic warehouse. Please RSVP below so we can welcome you!',
+            dateText: 'Saturday, March 13, 2027',
+            timeText: '10:00 – 14:00 (10:00–11:00 Outdoor Lawn Ceremony | 12:00–14:00 Warehouse Lunch Banquet)',
+            locationText: 'Ciaotou Sugar Refinery — Baisi Manor Lawn & Warehouse No. 5 (No. 24, Tangchang Rd., Qiaotou Dist., Kaohsiung)',
+            trafficHtml: '<div><strong class="text-ink">[Kaohsiung MRT (Recommended)]</strong> Take MRT Red Line to <strong class="text-sage">Ciaotou Sugar Refinery Station (R22A)</strong>, Exit 2. Walk 6–8 mins along Tangchang Rd. to Warehouse No. 5.</div><div><strong class="text-ink">[From HSR Zuoying]</strong> Transfer to Kaohsiung MRT Red Line (Northbound toward Gangshan) for ~15 mins to Station R22A.</div><div><strong class="text-ink">[By Car]</strong> Paid public parking lots are available right around the Sugar Refinery park.</div>',
+            deadlineNote: '※ Please kindly complete your RSVP by Jan 17, 2027 so we can finalize seating and dining arrangements!',
+            thankYou: 'Thank you so much for your RSVP! We cannot wait to celebrate with you under the sunny skies of Ciaotou Sugar Refinery on March 13!'
+          },
+          relations: [
+            { value: '新郎文傑的親友', zh: '新郎文傑的親友', en: "Groom's Family & Friends (JJ)" },
+            { value: '新娘鄭萱的親友', zh: '新娘鄭萱的親友', en: "Bride's Family & Friends (Shiny)" },
+            { value: '教會與團契夥伴', zh: '教會與團契夥伴', en: 'Church & Fellowship Friends' },
+            { value: '雙方共同好友', zh: '雙方共同好友', en: 'Mutual Friends' }
+          ],
+          attendanceOptions: [
+            { value: '一定準時出席（10:00 戶外草皮證婚＋12:00 倉庫午宴）', zh: '一定準時出席（10:00 戶外草皮證婚＋12:00 倉庫午宴）', en: 'Attending both (10:00 Lawn Ceremony + 12:00 Warehouse Banquet)' },
+            { value: '僅參加 10:00 戶外草皮結婚儀式', zh: '僅參加 10:00 戶外草皮結婚儀式', en: 'Attending 10:00 Outdoor Lawn Ceremony only' },
+            { value: '僅參加 12:00 倉庫午宴', zh: '僅參加 12:00 倉庫午宴', en: 'Attending 12:00 Warehouse Lunch Banquet only' },
+            { value: '遺憾無法到場，送上滿滿祝福', zh: '遺憾無法到場，送上滿滿祝福', en: 'Regretfully unable to attend, sending warmest wishes' }
+          ],
+          inviteOptions: [
+            { value: '電子喜帖即可（環保愛地球，婚禮前兩週寄送）', zh: '電子喜帖即可（環保愛地球，婚禮前兩週寄送）', en: 'Digital Invitation (Eco-friendly, sent 2 weeks prior)' },
+            { value: '需要紙本喜帖（珍藏紀念）', zh: '需要紙本喜帖（珍藏紀念）', en: 'Printed Keepsake Invitation (Mailed to address)' }
+          ]
+        }
+      };
+
+      // 全域狀態
+      let currentLang = 'zh';
+      let currentEvent = (paramEvent === 'kaohsiung') ? 'kaohsiung' : 'taipei';
+      let isAdminPreviewing = false;
+      let currentAdminTab = 'dashboard';
+      let dashboardScope = 'all';
+      let guestFilterChip = 'all';
+      let rsvpList = [];
+      let verifiedAdminPassword = '';
+      let configLoaded = false;
+      let appSettings = {
+        coverTaipei: '',
+        coverKaohsiung: '',
+        catPhoto: '',
+        adminPassword: '0306'
+      };
+
+      // 輪播與滿版燈箱狀態
+      let carouselPhotos = [];
+      let carouselIndex = 0;
+      let carouselTimer = null;
+      let lightboxList = [];
+      let lightboxIndex = 0;
+      const base64Cache = {};
+
+      function t(key) {
+        return (I18N[currentLang] && I18N[currentLang][key]) || I18N.zh[key] || '';
+      }
+
+      // ==================== 與 Google Apps Script 後端 API 通訊 ====================
+      async function apiGet(queryParams) {
+        const qs = new URLSearchParams(queryParams).toString();
+        const resp = await fetch(`${GAS_API_URL}?${qs}`, {
+          method: 'GET',
+          redirect: 'follow'
+        });
+        const text = await resp.text();
+        try {
+          return JSON.parse(text);
+        } catch (err) {
+          throw new Error('後端尚未更新為新版 API，請確認已重新部署 Code.gs');
+        }
+      }
+
+      async function apiPost(action, dataObj) {
+        const resp = await fetch(GAS_API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action, ...dataObj }),
+          redirect: 'follow'
+        });
+        const text = await resp.text();
+        try {
+          return JSON.parse(text);
+        } catch (err) {
+          throw new Error('後端尚未更新為新版 API，請確認已重新部署 Code.gs');
+        }
+      }
+
+      // ==================== 圖片多節點＋逾時自動切換＋伺服器快取備援 ====================
+      function extractDriveFileId(rawUrl) {
+        const u = String(rawUrl || '').trim();
+        if (!u) return '';
+        const m1 = u.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
+        if (m1 && m1[1]) return m1[1];
+        const m2 = u.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+        if (m2 && m2[1]) return m2[1];
+        if (/^[a-zA-Z0-9_-]{20,}$/.test(u)) return u;
+        return '';
+      }
+
+      function buildPhotoCandidates(rawUrl) {
+        const u = String(rawUrl || '').trim();
+        const id = extractDriveFileId(u);
+        if (!id) return u ? [u] : [];
+        return [
+          `https://drive.google.com/thumbnail?id=${id}&sz=w1000`,
+          `https://lh3.googleusercontent.com/d/${id}=w1000`
+        ];
+      }
+
+      function loadDriveImageRobust(imgEl, blurBgEl, rawUrl, onDone, onAllFailed) {
+        const candidates = buildPhotoCandidates(rawUrl);
+        const fileId = extractDriveFileId(rawUrl);
+        let attempt = 0;
+        let finished = false;
+        let timeoutId = null;
+
+        function clearGuard() {
+          if (timeoutId) {
+            clearTimeout(timeoutId);
+            timeoutId = null;
+          }
+        }
+
+        function markSuccess(src) {
+          if (finished) return;
+          finished = true;
+          clearGuard();
+          imgEl.onerror = null;
+          imgEl.onload = null;
+          if (blurBgEl) {
+            blurBgEl.referrerPolicy = 'no-referrer';
+            blurBgEl.src = src;
+          }
+          if (onDone) onDone();
+        }
+
+        async function tryServerProxy() {
+          if (finished) return;
+          if (!fileId) {
+            finished = true;
+            if (onAllFailed) onAllFailed();
+            return;
+          }
+          if (base64Cache[fileId]) {
+            imgEl.src = base64Cache[fileId];
+            markSuccess(base64Cache[fileId]);
+            return;
+          }
+          try {
+            const res = await apiGet({ api: 'photo', id: fileId });
+            if (res && res.success && res.dataUrl) {
+              base64Cache[fileId] = res.dataUrl;
+              imgEl.src = res.dataUrl;
+              markSuccess(res.dataUrl);
+            } else {
+              finished = true;
+              if (onAllFailed) onAllFailed();
+            }
+          } catch (e) {
+            finished = true;
+            if (onAllFailed) onAllFailed();
+          }
+        }
+
+        function tryNext() {
+          clearGuard();
+          if (finished) return;
+          if (fileId && base64Cache[fileId]) {
+            imgEl.src = base64Cache[fileId];
+            markSuccess(base64Cache[fileId]);
+            return;
+          }
+          if (attempt < candidates.length) {
+            const nextSrc = candidates[attempt++];
+            imgEl.referrerPolicy = 'no-referrer';
+            imgEl.onerror = tryNext;
+            imgEl.onload = function() {
+              if (imgEl.naturalWidth > 0) {
+                markSuccess(nextSrc);
+              } else {
+                tryNext();
+              }
+            };
+            // 若社群 App 內建瀏覽器卡住超過 4.5 秒，自動切換下一個節點或伺服器備援
+            timeoutId = setTimeout(tryNext, 4500);
+            imgEl.src = nextSrc;
+          } else {
+            tryServerProxy();
+          }
+        }
+
+        tryNext();
+      }
+
+      // ==================== 啟動時讀取您在試算表排好順序的照片設定 ====================
+      async function fetchPublicConfig() {
+        try {
+          const res = await apiGet({ api: 'config' });
+          if (res && res.success) {
+            appSettings.coverTaipei = res.coverTaipei || '';
+            appSettings.coverKaohsiung = res.coverKaohsiung || '';
+            appSettings.catPhoto = res.catPhoto || '';
+          }
+        } catch (err) {
+          console.warn('讀取雲端照片設定失敗:', err);
+        } finally {
+          configLoaded = true;
+          const loader = document.getElementById('hero-photo-loading');
+          if (loader) loader.classList.add('hidden');
+          setupCarouselPhotos();
+          setupCatPhotoFrame();
+        }
+      }
+
+      // ==================== 語言切換（保留已填寫表單內容） ====================
+      window.setLanguage = function(lang) {
+        if (lang !== 'zh' && lang !== 'en') return;
+        currentLang = lang;
+        document.documentElement.lang = lang === 'zh' ? 'zh-Hant' : 'en';
+        renderEventForm(true);
+      };
+
+      function updateLangButtons() {
+        const btnZh = document.getElementById('btn-lang-zh');
+        const btnEn = document.getElementById('btn-lang-en');
+        if (currentLang === 'zh') {
+          btnZh.className = 'px-3.5 py-1 rounded-full text-xs font-medium transition cursor-pointer bg-sage text-white shadow-xs';
+          btnEn.className = 'px-3.5 py-1 rounded-full text-xs font-medium transition cursor-pointer text-ink-muted hover:text-ink';
+        } else {
+          btnEn.className = 'px-3.5 py-1 rounded-full text-xs font-medium transition cursor-pointer bg-sea text-white shadow-xs';
+          btnZh.className = 'px-3.5 py-1 rounded-full text-xs font-medium transition cursor-pointer text-ink-muted hover:text-ink';
+        }
+      }
+
+      // ==================== 表單渲染 ====================
+      function renderRadioGroup(containerId, name, options, onChangeHandler, preserveValue) {
+        const container = document.getElementById(containerId);
+        let selectedIdx = 0;
+        if (preserveValue) {
+          const found = options.findIndex(o => o.value === preserveValue);
+          if (found !== -1) selectedIdx = found;
+        }
+        container.innerHTML = options.map((opt, idx) => {
+          const labelText = currentLang === 'en' ? opt.en : opt.zh;
+          return `
+            <label class="radio-card block cursor-pointer">
+              <input type="radio" name="${name}" value="${escapeHtml(opt.value)}" ${idx === selectedIdx ? 'checked' : ''} class="sr-only" onchange="${onChangeHandler}" />
+              <div class="radio-card-body flex items-center gap-3 px-4 py-3 rounded-xl border border-stone-200 bg-white/75 hover:bg-ivory transition-all">
+                <span class="radio-dot w-4 h-4 rounded-full border border-stone-400 flex items-center justify-center shrink-0 transition-colors"></span>
+                <span class="text-sm text-ink leading-snug">${escapeHtml(labelText)}</span>
+              </div>
+            </label>
+          `;
+        }).join('');
+      }
+
+      function renderEventForm(preserveSelections) {
+        const cfg = EVENTS[currentEvent];
+        const evTxt = cfg[currentLang] || cfg.zh;
+
+        const prevRelation = preserveSelections ? getRadioVal('relation') : '';
+        const prevAttendance = preserveSelections ? getRadioVal('attendance') : '';
+        const prevInvite = preserveSelections ? getRadioVal('inviteMethod') : '';
+
+        updateLangButtons();
+
+        const previewBanner = document.getElementById('admin-preview-banner');
+        if (previewBanner) {
+          previewBanner.classList.toggle('hidden', !isAdminPreviewing);
+        }
+
+        document.getElementById('hero-couple-sub').textContent = t('coupleSub');
+        document.getElementById('lbl-tap-zoom').textContent = t('tapZoom');
+        document.getElementById('lbl-cat-zoom').textContent = t('catZoom');
+        document.getElementById('lightbox-hint').textContent = t('lightboxHint');
+
+        document.getElementById('svg-event-date').textContent = cfg.svgDate;
+        document.getElementById('svg-event-place').textContent = evTxt.svgPlace;
+        document.getElementById('polaroid-caption-left').textContent = evTxt.polaroidCaption;
+        document.getElementById('hero-title').textContent = evTxt.title;
+        document.getElementById('hero-intro').textContent = evTxt.intro;
+
+        document.getElementById('lbl-event-info-title').textContent = t('eventInfoTitle');
+        document.getElementById('lbl-date').textContent = t('date');
+        document.getElementById('lbl-time').textContent = t('time');
+        document.getElementById('lbl-location').textContent = t('location');
+        document.getElementById('lbl-map-btn').textContent = t('mapBtn');
+        document.getElementById('lbl-traffic').textContent = t('traffic');
+
+        document.getElementById('info-date').textContent = evTxt.dateText;
+        document.getElementById('info-time').textContent = evTxt.timeText;
+        document.getElementById('info-location').textContent = evTxt.locationText;
+        document.getElementById('info-map-link').href = cfg.mapUrl;
+        document.getElementById('success-map-link').href = cfg.mapUrl;
+        document.getElementById('info-traffic').innerHTML = evTxt.trafficHtml;
+        document.getElementById('info-deadline-note').textContent = evTxt.deadlineNote;
+
+        document.getElementById('lbl-form-title').textContent = t('formTitle');
+        document.getElementById('lbl-form-sub').textContent = t('formSub');
+        document.getElementById('lbl-name').textContent = t('name');
+        document.getElementById('field-name').placeholder = t('namePh');
+        document.getElementById('lbl-phone').textContent = t('phone');
+        document.getElementById('field-phone').placeholder = t('phonePh');
+        document.getElementById('lbl-social').textContent = t('social');
+        document.getElementById('field-social').placeholder = t('socialPh');
+        document.getElementById('lbl-relation').textContent = t('relation');
+        document.getElementById('lbl-attendance').textContent = t('attendance');
+        document.getElementById('lbl-headcount').textContent = t('headcount');
+        document.getElementById('lbl-children').textContent = t('children');
+        document.getElementById('lbl-vegetarian').textContent = t('vegetarian');
+        document.getElementById('lbl-parking-title').textContent = t('parkingTitle');
+        document.getElementById('lbl-optional-1').textContent = t('optional');
+        document.getElementById('lbl-parking-desc').textContent = t('parkingDesc');
+        document.getElementById('field-parking').placeholder = t('parkingPh');
+        document.getElementById('lbl-invite').textContent = t('invite');
+        document.getElementById('lbl-address').textContent = t('address');
+        document.getElementById('field-address').placeholder = t('addressPh');
+        document.getElementById('lbl-cat-quote').textContent = t('catQuote');
+        document.getElementById('lbl-blessing').textContent = t('blessing');
+        document.getElementById('lbl-optional-2').textContent = t('optional');
+        document.getElementById('field-blessing').placeholder = t('blessingPh');
+        document.getElementById('lbl-submit-btn').textContent = t('submitBtn');
+        document.getElementById('lbl-success-title').textContent = t('successTitle');
+        document.getElementById('lbl-add-cal').textContent = t('addCal');
+        document.getElementById('lbl-open-map').textContent = t('openMap');
+        document.getElementById('lbl-submit-another').textContent = t('submitAnother');
+
+        if (configLoaded) {
+          setupCarouselPhotos();
+          setupCatPhotoFrame();
+        }
+
+        renderRadioGroup('relation-options', 'relation', cfg.relations, '', prevRelation);
+        renderRadioGroup('attendance-options', 'attendance', cfg.attendanceOptions, 'handleAttendanceChange()', prevAttendance);
+        renderRadioGroup('invite-options', 'inviteMethod', cfg.inviteOptions, 'handleInviteChange()', prevInvite);
+
+        if (currentEvent === 'taipei') {
+          document.getElementById('wrap-social').classList.add('hidden');
+          document.getElementById('wrap-taipei-parking').classList.remove('hidden');
+        } else {
+          document.getElementById('wrap-social').classList.remove('hidden');
+          document.getElementById('wrap-taipei-parking').classList.add('hidden');
+        }
+
+        handleAttendanceChange();
+        handleInviteChange();
+      }
+
+      // ==================== 上方婚紗照淡入淡出輪播 ====================
+      function parsePhotoUrls(rawStr) {
+        return String(rawStr || '')
+          .split(/\r?\n|,/)
+          .map(s => s.trim())
+          .filter(s => s.startsWith('http') || extractDriveFileId(s));
+      }
+
+      function setupCarouselPhotos() {
+        const raw = currentEvent === 'taipei' ? appSettings.coverTaipei : appSettings.coverKaohsiung;
+        carouselPhotos = parsePhotoUrls(raw);
+        carouselIndex = 0;
+
+        const track = document.getElementById('hero-carousel-track');
+        const svgEl = document.getElementById('hero-cover-svg');
+        const prevBtn = document.getElementById('carousel-prev');
+        const nextBtn = document.getElementById('carousel-next');
+        const dotsWrap = document.getElementById('carousel-dots');
+        const zoomBtn = document.getElementById('btn-expand-carousel');
+
+        if (carouselTimer) {
+          clearInterval(carouselTimer);
+          carouselTimer = null;
+        }
+
+        if (!carouselPhotos.length) {
+          track.innerHTML = '';
+          track.classList.add('hidden');
+          svgEl.classList.remove('hidden');
+          prevBtn.classList.add('hidden');
+          nextBtn.classList.add('hidden');
+          dotsWrap.classList.add('hidden');
+          zoomBtn.classList.add('hidden');
+          document.getElementById('film-counter-badge').textContent = 'FILM 116-03';
+          return;
+        }
+
+        svgEl.classList.add('hidden');
+        track.classList.remove('hidden');
+        zoomBtn.classList.remove('hidden');
+
+        track.innerHTML = carouselPhotos.map((_, idx) => `
+          <div id="carousel-slide-${idx}" onclick="openCarouselLightbox()"
+            class="carousel-slide ${idx === 0 ? 'is-active' : ''} cursor-zoom-in overflow-hidden bg-[#ECE5D9] photo-shimmer">
+            <img id="carousel-blur-${idx}" alt="" aria-hidden="true" class="absolute inset-0 w-full h-full object-cover blur-xl scale-110 opacity-35 pointer-events-none" />
+            <img id="carousel-img-${idx}" alt="文傑＆鄭萱 婚紗照 ${idx + 1}" class="relative z-10 w-full h-full object-contain opacity-0 transition-opacity duration-500" />
+          </div>
+        `).join('');
+
+        carouselPhotos.forEach((url, idx) => {
+          const slideEl = document.getElementById(`carousel-slide-${idx}`);
+          const imgEl = document.getElementById(`carousel-img-${idx}`);
+          const blurEl = document.getElementById(`carousel-blur-${idx}`);
+          loadDriveImageRobust(imgEl, blurEl, url, () => {
+            imgEl.classList.remove('opacity-0');
+            if (slideEl) slideEl.classList.remove('photo-shimmer');
+          }, () => {
+            if (slideEl) slideEl.classList.remove('photo-shimmer');
+          });
+        });
+
+        if (carouselPhotos.length > 1) {
+          prevBtn.classList.remove('hidden');
+          nextBtn.classList.remove('hidden');
+          dotsWrap.classList.remove('hidden');
+          dotsWrap.innerHTML = carouselPhotos.map((_, idx) => `
+            <button type="button" onclick="event.stopPropagation(); goToSlide(${idx})" id="carousel-dot-${idx}"
+              class="h-2 rounded-full transition-all cursor-pointer ${idx === 0 ? 'bg-white w-4' : 'bg-white/50 w-2'}" aria-label="第 ${idx + 1} 張"></button>
+          `).join('');
+
+          carouselTimer = setInterval(() => window.stepCarousel(1), 4200);
+        } else {
+          prevBtn.classList.add('hidden');
+          nextBtn.classList.add('hidden');
+          dotsWrap.classList.add('hidden');
+        }
+
+        updateCarouselUi();
+      }
+
+      function updateCarouselUi() {
+        if (!carouselPhotos.length) return;
+        for (let i = 0; i < carouselPhotos.length; i++) {
+          const slide = document.getElementById(`carousel-slide-${i}`);
+          if (slide) slide.classList.toggle('is-active', i === carouselIndex);
+          const dot = document.getElementById(`carousel-dot-${i}`);
+          if (dot) dot.className = `h-2 rounded-full transition-all cursor-pointer ${i === carouselIndex ? 'bg-white w-4' : 'bg-white/50 w-2'}`;
+        }
+        const curStr = String(carouselIndex + 1).padStart(2, '0');
+        const totStr = String(carouselPhotos.length).padStart(2, '0');
+        document.getElementById('film-counter-badge').textContent = `FILM ${curStr} / ${totStr}`;
+      }
+
+      window.stepCarousel = function(delta) {
+        if (!carouselPhotos.length) return;
+        carouselIndex = (carouselIndex + delta + carouselPhotos.length) % carouselPhotos.length;
+        updateCarouselUi();
+      };
+
+      window.goToSlide = function(idx) {
+        if (!carouselPhotos.length) return;
+        carouselIndex = idx;
+        updateCarouselUi();
+      };
+
+      // 輪播框手機左右滑動手勢
+      (function bindCarouselSwipe() {
+        const viewport = document.getElementById('carousel-viewport');
+        if (!viewport) return;
+        let startX = 0;
+        viewport.addEventListener('touchstart', (e) => {
+          if (e.touches && e.touches.length) startX = e.touches[0].clientX;
+        }, { passive: true });
+        viewport.addEventListener('touchend', (e) => {
+          if (!e.changedTouches || !e.changedTouches.length) return;
+          const diff = e.changedTouches[0].clientX - startX;
+          if (Math.abs(diff) > 38) window.stepCarousel(diff < 0 ? 1 : -1);
+        }, { passive: true });
+      })();
+
+      // ==================== 祝福區上方專屬橘貓婚紗相框 ====================
+      function setupCatPhotoFrame() {
+        const box = document.getElementById('cat-photo-showcase');
+        const raw = String(appSettings.catPhoto || '').trim();
+        if (!raw) {
+          box.classList.add('hidden');
+          return;
+        }
+        box.classList.remove('hidden');
+        const imgEl = document.getElementById('cat-photo-img');
+        const bgEl = document.getElementById('cat-photo-bg');
+        loadDriveImageRobust(imgEl, bgEl, raw, () => {
+          if (imgEl.parentElement) imgEl.parentElement.classList.remove('photo-shimmer');
+        }, () => {
+          box.classList.add('hidden');
+        });
+      }
+
+      // ==================== 滿版婚紗照檢視視窗 (Lightbox) ====================
+      window.openCarouselLightbox = function() {
+        if (!carouselPhotos.length) return;
+        openLightboxWithList(carouselPhotos, carouselIndex);
+      };
+
+      window.openCatLightbox = function() {
+        const raw = String(appSettings.catPhoto || '').trim();
+        if (!raw) return;
+        openLightboxWithList([raw], 0);
+      };
+
+      function openLightboxWithList(list, startIdx) {
+        lightboxList = list.slice();
+        lightboxIndex = startIdx || 0;
+        document.getElementById('photo-lightbox').classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+        renderLightboxSlide();
+      }
+
+      function renderLightboxSlide() {
+        if (!lightboxList.length) return;
+        const imgEl = document.getElementById('lightbox-img');
+        const prevBtn = document.getElementById('lightbox-prev');
+        const nextBtn = document.getElementById('lightbox-next');
+        document.getElementById('lightbox-counter').textContent = `${lightboxIndex + 1} / ${lightboxList.length}`;
+        prevBtn.classList.toggle('hidden', lightboxList.length <= 1);
+        nextBtn.classList.toggle('hidden', lightboxList.length <= 1);
+        imgEl.style.opacity = '0.35';
+        loadDriveImageRobust(imgEl, null, lightboxList[lightboxIndex], () => {
+          imgEl.style.opacity = '1';
+        });
+      }
+
+      window.stepLightbox = function(delta) {
+        if (lightboxList.length <= 1) return;
+        lightboxIndex = (lightboxIndex + delta + lightboxList.length) % lightboxList.length;
+        renderLightboxSlide();
+      };
+
+      window.closeLightbox = function() {
+        document.getElementById('photo-lightbox').classList.add('hidden');
+        document.body.style.overflow = '';
+      };
+
+      (function bindLightboxControls() {
+        const stage = document.getElementById('lightbox-stage');
+        let startX = 0;
+        if (stage) {
+          stage.addEventListener('touchstart', (e) => {
+            if (e.touches && e.touches.length) startX = e.touches[0].clientX;
+          }, { passive: true });
+          stage.addEventListener('touchend', (e) => {
+            if (!e.changedTouches || !e.changedTouches.length) return;
+            const diff = e.changedTouches[0].clientX - startX;
+            if (Math.abs(diff) > 38) window.stepLightbox(diff < 0 ? 1 : -1);
+          }, { passive: true });
+        }
+        document.addEventListener('keydown', (e) => {
+          const modal = document.getElementById('photo-lightbox');
+          if (!modal || modal.classList.contains('hidden')) return;
+          if (e.key === 'Escape') window.closeLightbox();
+          if (e.key === 'ArrowLeft') window.stepLightbox(-1);
+          if (e.key === 'ArrowRight') window.stepLightbox(1);
+        });
+      })();
+
+      // ==================== 表單互動與送出 ====================
+      function getRadioVal(name) {
+        const checked = document.querySelector(`input[name="${name}"]:checked`);
+        return checked ? checked.value : '';
+      }
+
+      function isGuestAttending() {
+        return !getRadioVal('attendance').includes('遺憾無法到場');
+      }
+
+      window.handleAttendanceChange = function() {
+        const attending = isGuestAttending();
+        const detailsBlock = document.getElementById('attending-details-block');
+        if (attending) {
+          detailsBlock.classList.remove('hidden');
+          if (parseInt(document.getElementById('field-headcount').value, 10) < 1) {
+            document.getElementById('field-headcount').value = 1;
+          }
+        } else {
+          detailsBlock.classList.add('hidden');
+        }
+      };
+
+      window.handleInviteChange = function() {
+        const val = getRadioVal('inviteMethod');
+        document.getElementById('wrap-address').classList.toggle('hidden', !val.includes('需要紙本喜帖'));
+      };
+
+      window.stepNumber = function(inputId, delta, min, max) {
+        const el = document.getElementById(inputId);
+        let val = parseInt(el.value, 10) || 0;
+        val = Math.min(max, Math.max(min, val + delta));
+        el.value = val;
+      };
+
+      document.getElementById('rsvp-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const name = document.getElementById('field-name').value.trim();
+        const phone = document.getElementById('field-phone').value.trim();
+        const social = document.getElementById('field-social').value.trim();
+        const relation = getRadioVal('relation');
+        const attendance = getRadioVal('attendance');
+        const inviteMethod = getRadioVal('inviteMethod');
+        const address = document.getElementById('field-address').value.trim();
+        const blessing = document.getElementById('field-blessing').value.trim();
+
+        if (!name) return showToast(t('errName'), 'error');
+        if (!phone) return showToast(t('errPhone'), 'error');
+        if (currentEvent === 'kaohsiung' && !social) return showToast(t('errSocial'), 'error');
+        if (inviteMethod.includes('需要紙本喜帖') && !address) return showToast(t('errAddress'), 'error');
+
+        const attending = isGuestAttending();
+        const payload = {
+          event: currentEvent,
+          name,
+          phone,
+          social: currentEvent === 'kaohsiung' ? social : '',
+          relation,
+          attendance,
+          headcount: attending ? parseInt(document.getElementById('field-headcount').value, 10) : 0,
+          children: attending ? parseInt(document.getElementById('field-children').value, 10) : 0,
+          vegetarian: attending ? parseInt(document.getElementById('field-vegetarian').value, 10) : 0,
+          parkingNote: (currentEvent === 'taipei' && attending) ? document.getElementById('field-parking').value.trim() : '',
+          inviteMethod,
+          address: inviteMethod.includes('需要紙本喜帖') ? address : '',
+          blessing
+        };
+
+        const btn = document.getElementById('btn-submit-rsvp');
+        btn.disabled = true;
+        btn.innerHTML = `<span>${escapeHtml(t('submittingBtn'))}</span>`;
+
+        try {
+          const res = await apiPost('submitRsvp', { payload });
+          if (res && res.success) {
+            document.getElementById('rsvp-form-section').classList.add('hidden');
+            const evTxt = EVENTS[currentEvent][currentLang] || EVENTS[currentEvent].zh;
+            document.getElementById('success-message-text').textContent = evTxt.thankYou;
+            document.getElementById('rsvp-success-section').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            showToast(t('toastSuccess'), 'success');
+          } else {
+            showToast((res && res.message) || t('errGeneral'), 'error');
+          }
+        } catch (err) {
+          showToast(err.message || t('errGeneral'), 'error');
+        } finally {
+          btn.disabled = false;
+          btn.innerHTML = `<span>${escapeHtml(t('submitBtn'))}</span><span>➔</span>`;
+        }
+      });
+
+      window.resetFormToNew = function() {
+        document.getElementById('rsvp-form').reset();
+        document.getElementById('field-headcount').value = 1;
+        document.getElementById('field-children').value = 0;
+        document.getElementById('field-vegetarian').value = 0;
+        document.getElementById('rsvp-success-section').classList.add('hidden');
+        document.getElementById('rsvp-form-section').classList.remove('hidden');
+        renderEventForm(false);
+      };
+
+      window.downloadICS = function() {
+        const ev = EVENTS[currentEvent].ics;
+        const icsContent = [
+          'BEGIN:VCALENDAR',
+          'VERSION:2.0',
+          'PRODID:-//JJShinyWedding//RSVP//ZH',
+          'BEGIN:VEVENT',
+          `DTSTART:${ev.start}`,
+          `DTEND:${ev.end}`,
+          `SUMMARY:${ev.title}`,
+          `LOCATION:${ev.location}`,
+          `DESCRIPTION:${ev.description}`,
+          'END:VEVENT',
+          'END:VCALENDAR'
+        ].join('\r\n');
+
+        const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `${currentEvent === 'taipei' ? '1160306_JJShiny訂婚' : '1160313_JJShiny結婚'}.ics`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast(t('toastCal'), 'success');
+      };
+
+      // ==================== 後台預覽切換 ====================
+      window.previewEventFromAdmin = function(ev) {
+        isAdminPreviewing = true;
+        currentEvent = ev;
+        configLoaded = true;
+        const loader = document.getElementById('hero-photo-loading');
+        if (loader) loader.classList.add('hidden');
+        document.getElementById('admin-view').classList.add('hidden');
+        document.getElementById('admin-login-gate').classList.add('hidden');
+        document.getElementById('guest-view').classList.remove('hidden');
+        document.getElementById('rsvp-success-section').classList.add('hidden');
+        document.getElementById('rsvp-form-section').classList.remove('hidden');
+        renderEventForm(false);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      };
+
+      window.returnToAdminFromPreview = function() {
+        isAdminPreviewing = false;
+        document.getElementById('guest-view').classList.add('hidden');
+        document.getElementById('admin-view').classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      };
+
+      // ==================== 後台驗證與操作（?mode=admin） ====================
+      window.verifyAdminPassword = async function() {
+        const input = document.getElementById('admin-password-input').value.trim();
+        if (!input) return showToast('請輸入後台密碼', 'error');
+
+        const btn = document.getElementById('btn-verify-pwd');
+        btn.disabled = true;
+        btn.textContent = '驗證中...';
+
+        try {
+          const res = await apiPost('verifyAndLoadAdmin', { password: input });
+          if (res && res.success) {
+            verifiedAdminPassword = input;
+            rsvpList = res.rsvps || [];
+            if (res.settings) appSettings = res.settings;
+            isAdminPreviewing = false;
+            document.getElementById('guest-view').classList.add('hidden');
+            document.getElementById('admin-login-gate').classList.add('hidden');
+            document.getElementById('admin-view').classList.remove('hidden');
+            document.getElementById('db-status-badge').textContent = `已同步最新資料（共 ${rsvpList.length} 筆）`;
+            updateShareUrls();
+            populateSettingsInputs();
+            window.switchAdminTab('dashboard');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          } else {
+            showToast((res && res.message) || '密碼不正確（預設密碼為 0306）', 'error');
+          }
+        } catch (err) {
+          showToast(err.message || '連線驗證失敗，請稍後再試', 'error');
+        } finally {
+          btn.disabled = false;
+          btn.textContent = '登入總召後台';
+        }
+      };
+
+      window.logoutAdmin = function() {
+        verifiedAdminPassword = '';
+        isAdminPreviewing = false;
+        document.getElementById('admin-password-input').value = '';
+        document.getElementById('admin-view').classList.add('hidden');
+        document.getElementById('guest-view').classList.add('hidden');
+        document.getElementById('admin-login-gate').classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      };
+
+      window.refreshFromSheet = async function() {
+        const badge = document.getElementById('db-status-badge');
+        badge.textContent = '同步中...';
+        try {
+          const res = await apiPost('verifyAndLoadAdmin', { password: verifiedAdminPassword });
+          if (res && res.success) {
+            rsvpList = res.rsvps || [];
+            if (res.settings) appSettings = res.settings;
+            badge.textContent = `已同步最新資料（共 ${rsvpList.length} 筆）`;
+            refreshAdminViews();
+            showToast('已更新最新試算表資料', 'success');
+          }
+        } catch (err) {
+          badge.textContent = '同步失敗';
+          showToast('同步失敗，請稍後再試', 'error');
+        }
+      };
+
+      window.switchAdminTab = function(tab) {
+        currentAdminTab = tab;
+        ['dashboard', 'guests', 'blessings', 'settings'].forEach((tName) => {
+          document.getElementById(`admin-tab-${tName}`).classList.toggle('hidden', tName !== tab);
+          const btn = document.getElementById(`tab-btn-${tName}`);
+          btn.className = tName === tab
+            ? 'admin-tab-btn px-4 py-2.5 rounded-xl text-sm font-medium whitespace-nowrap transition cursor-pointer bg-sage text-white shadow-sm'
+            : 'admin-tab-btn px-4 py-2.5 rounded-xl text-sm font-medium whitespace-nowrap transition cursor-pointer bg-white text-ink-muted hover:bg-parchment';
+        });
+        refreshAdminViews();
+      };
+
+      function refreshAdminViews() {
+        renderDashboard();
+        renderGuestFilterChips();
+        renderGuestTable();
+        renderBlessingsWall();
+      }
+
+      // ==================== 儀表板 ====================
+      window.setDashboardScope = function(scope) {
+        dashboardScope = scope;
+        renderDashboard();
+      };
+
+      function renderDashboard() {
+        ['all', 'taipei', 'kaohsiung'].forEach((s) => {
+          const btn = document.getElementById(`scope-btn-${s}`);
+          btn.className = s === dashboardScope
+            ? 'scope-btn px-4 py-1.5 rounded-lg text-sm font-medium transition cursor-pointer bg-white text-ink shadow-xs'
+            : 'scope-btn px-4 py-1.5 rounded-lg text-sm font-medium transition cursor-pointer text-ink-muted hover:text-ink';
+        });
+
+        const list = dashboardScope === 'all' ? rsvpList : rsvpList.filter(r => r.event === dashboardScope);
+        const attendingList = list.filter(r => r.attending);
+        const notAttendingCount = list.length - attendingList.length;
+        const totalHeadcount = attendingList.reduce((acc, r) => acc + (Number(r.headcount) || 0), 0);
+        const totalVeg = attendingList.reduce((acc, r) => acc + (Number(r.vegetarian) || 0), 0);
+        const totalChild = attendingList.reduce((acc, r) => acc + (Number(r.children) || 0), 0);
+        const parkingRequests = list.filter(r => r.event === 'taipei' && r.attending && r.parkingNote && r.parkingNote.trim()).length;
+        const paperInvites = list.filter(r => (r.inviteMethod || '').includes('需要紙本喜帖')).length;
+
+        const kpis = [
+          { label: '總回覆組數', val: list.length, unit: '組', color: 'text-ink' },
+          { label: '確定出席總人數', val: totalHeadcount, unit: '人', color: 'text-sage' },
+          { label: '素食總數', val: totalVeg, unit: '份', color: 'text-sage-light' },
+          { label: '兒童座椅總數', val: totalChild, unit: '張', color: 'text-terracotta' },
+          { label: '台北場車位登記', val: parkingRequests, unit: '筆', color: 'text-sea' },
+          { label: '紙本喜帖待寄', val: paperInvites, unit: '份', color: 'text-terracotta-dark' },
+          { label: '無法出席祝福', val: notAttendingCount, unit: '組', color: 'text-ink-muted' }
+        ];
+
+        document.getElementById('kpi-grid').innerHTML = kpis.map(k => `
+          <div class="bg-white rounded-2xl border border-stone-200/80 p-4 shadow-xs">
+            <p class="text-xs text-ink-muted mb-1">${k.label}</p>
+            <p class="text-2xl sm:text-3xl font-serif font-semibold ${k.color}">
+              ${k.val}<span class="text-xs font-sans font-normal text-ink-soft ml-1">${k.unit}</span>
+            </p>
+          </div>
+        `).join('');
+
+        const relCounts = {};
+        list.forEach(r => { const k = r.relation || '未填寫'; relCounts[k] = (relCounts[k] || 0) + 1; });
+        renderBarChart('chart-relation', relCounts, list.length, 'bg-sage');
+
+        const attCounts = {};
+        list.forEach(r => {
+          const prefix = r.event === 'taipei' ? '[台北] ' : '[高雄] ';
+          const label = prefix + (r.attendance || '未填寫');
+          attCounts[label] = (attCounts[label] || 0) + 1;
+        });
+        renderBarChart('chart-attendance', attCounts, list.length, 'bg-terracotta');
+      }
+
+      function renderBarChart(containerId, countsObj, total, barColorClass) {
+        const container = document.getElementById(containerId);
+        const entries = Object.entries(countsObj).sort((a, b) => b[1] - a[1]);
+        if (!entries.length) {
+          container.innerHTML = '<p class="text-xs text-ink-soft py-4 text-center">尚無回覆資料</p>';
+          return;
+        }
+        container.innerHTML = entries.map(([label, count]) => {
+          const pct = total > 0 ? Math.round((count / total) * 100) : 0;
+          return `
+            <div>
+              <div class="flex justify-between text-xs mb-1">
+                <span class="text-ink truncate pr-2">${escapeHtml(label)}</span>
+                <span class="text-ink-muted font-medium shrink-0">${count} 組 (${pct}%)</span>
+              </div>
+              <div class="w-full h-2.5 bg-parchment rounded-full overflow-hidden">
+                <div class="${barColorClass} h-full rounded-full transition-all duration-500" style="width: ${pct}%"></div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // ==================== 賓客名單明細 ====================
+      const FILTER_CHIPS = [
+        { id: 'all', label: '全部' },
+        { id: 'attending', label: '確定出席' },
+        { id: 'paper', label: '需紙本喜帖' },
+        { id: 'veg', label: '需素食' },
+        { id: 'parking', label: '台北場車位登記' },
+        { id: 'absent', label: '無法出席' }
+      ];
+
+      function renderGuestFilterChips() {
+        const wrap = document.getElementById('guest-filter-chips');
+        wrap.innerHTML = FILTER_CHIPS.map(c => {
+          const activeCls = guestFilterChip === c.id
+            ? 'bg-sage text-white shadow-xs'
+            : 'bg-white border border-stone-200 text-ink-muted hover:bg-parchment';
+          return `<button type="button" data-chip="${c.id}" onclick="handleFilterChipClick(this)" class="px-3.5 py-1.5 rounded-full text-xs font-medium transition cursor-pointer ${activeCls}">${c.label}</button>`;
+        }).join('');
+      }
+
+      window.handleFilterChipClick = function(btn) {
+        const id = btn.getAttribute('data-chip');
+        if (id) {
+          guestFilterChip = id;
+          renderGuestFilterChips();
+          renderGuestTable();
+        }
+      };
+
+      window.renderGuestTable = function() {
+        const q = (document.getElementById('guest-search-input').value || '').trim().toLowerCase();
+        const evFilter = document.getElementById('guest-event-filter').value;
+
+        const filtered = rsvpList.filter(r => {
+          if (evFilter !== 'all' && r.event !== evFilter) return false;
+          if (guestFilterChip === 'attending' && !r.attending) return false;
+          if (guestFilterChip === 'absent' && r.attending) return false;
+          if (guestFilterChip === 'paper' && !(r.inviteMethod || '').includes('需要紙本喜帖')) return false;
+          if (guestFilterChip === 'veg' && !((Number(r.vegetarian) || 0) > 0)) return false;
+          if (guestFilterChip === 'parking' && !(r.event === 'taipei' && r.parkingNote && r.parkingNote.trim())) return false;
+          if (q) {
+            const hay = `${r.name} ${r.phone} ${r.social} ${r.parkingNote} ${r.address} ${r.relation}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+
+        const tbody = document.getElementById('guest-table-body');
+        if (!filtered.length) {
+          tbody.innerHTML = '<tr><td colspan="6" class="py-10 text-center text-ink-soft text-sm">目前沒有符合條件的賓客資料</td></tr>';
+          return;
+        }
+
+        tbody.innerHTML = filtered.map(r => {
+          const isTp = r.event === 'taipei';
+          const badge = isTp
+            ? '<span class="inline-block px-2 py-0.5 rounded text-[11px] font-medium bg-sage-pale text-sage-dark mb-1">03/06 台北訂婚</span>'
+            : '<span class="inline-block px-2 py-0.5 rounded text-[11px] font-medium bg-terracotta-pale text-terracotta-dark mb-1">03/13 高雄結婚</span>';
+
+          const detailLines = r.attending ? [
+            `<span class="font-medium text-ink">共 ${r.headcount} 人</span>` + (r.children > 0 ? `（兒椅 ${r.children}）` : ''),
+            r.vegetarian > 0 ? `<span class="text-sage">素食 ${r.vegetarian} 份</span>` : '',
+            (isTp && r.parkingNote) ? `<span class="text-sea-dark font-medium">車位登記：${escapeHtml(r.parkingNote)}</span>` : ''
+          ].filter(Boolean).join('<br/>') : '<span class="text-ink-soft">無法到場</span>';
+
+          const inviteInfo = (r.inviteMethod || '').includes('需要紙本喜帖')
+            ? `<span class="text-terracotta-dark font-medium">紙本喜帖</span><div class="text-xs text-ink-muted mt-0.5">${escapeHtml(r.address)}</div>`
+            : '<span class="text-ink-soft text-xs">電子喜帖</span>';
+
+          return `
+            <tr class="hover:bg-ivory/60 transition-colors align-top">
+              <td class="py-3.5 px-4">${badge}<div class="font-medium text-ink">${escapeHtml(r.name)}</div></td>
+              <td class="py-3.5 px-4 text-xs space-y-0.5">
+                <div class="font-mono text-ink">${escapeHtml(r.phone)}</div>
+                ${r.social ? `<div class="text-terracotta">IG/FB: ${escapeHtml(r.social)}</div>` : ''}
+                <div class="text-ink-muted">${escapeHtml(r.relation)}</div>
+              </td>
+              <td class="py-3.5 px-4 text-xs leading-relaxed ${r.attending ? 'text-ink' : 'text-ink-soft'}">${escapeHtml(r.attendance)}</td>
+              <td class="py-3.5 px-4 text-xs leading-relaxed">${detailLines}</td>
+              <td class="py-3.5 px-4 text-xs max-w-[200px]">${inviteInfo}</td>
+              <td class="py-3.5 px-4 text-right">
+                <button type="button" data-ev="${escapeHtml(r.event)}" data-row="${r.rowNumber}" data-name="${escapeHtml(r.name)}" onclick="handleDeleteClick(this)" class="text-xs text-red-600 hover:text-red-800 hover:underline cursor-pointer">刪除</button>
+              </td>
+            </tr>
+          `;
+        }).join('');
+      };
+
+      window.handleDeleteClick = function(btn) {
+        window.promptDeleteRecord(btn.getAttribute('data-ev'), Number(btn.getAttribute('data-row')), btn.getAttribute('data-name'));
+      };
+
+      // ==================== 祝福留言牆 ====================
+      function renderBlessingsWall() {
+        const list = rsvpList.filter(r => r.blessing && r.blessing.trim());
+        const grid = document.getElementById('blessings-grid');
+        if (!list.length) {
+          grid.innerHTML = '<div class="col-span-full py-12 text-center text-ink-soft text-sm bg-white rounded-2xl border border-stone-200">目前還沒有賓客留下祝福語喔！</div>';
+          return;
+        }
+        grid.innerHTML = list.map(r => `
+          <div class="bg-white rounded-2xl border border-stone-200/80 p-5 shadow-xs flex flex-col justify-between relative overflow-hidden">
+            <div class="absolute top-0 left-0 w-full h-1 ${r.event === 'taipei' ? 'bg-sage' : 'bg-terracotta'}"></div>
+            <p class="font-serif text-sm sm:text-base text-ink leading-relaxed mb-4 whitespace-pre-line">「${escapeHtml(r.blessing)}」</p>
+            <div class="flex items-center justify-between pt-3 border-t border-stone-100 text-xs">
+              <span class="font-medium text-ink">— ${escapeHtml(r.name)}</span>
+              <span class="text-ink-soft">${r.event === 'taipei' ? '台北訂婚場' : '高雄結婚場'}</span>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      // ==================== 分享連結、雲端捷徑、CSV 匯出與設定 ====================
+      function getCurrentBaseUrl() {
+        return window.location.href.split('?')[0].split('#')[0];
+      }
+
+      function updateShareUrls() {
+        const base = getCurrentBaseUrl();
+        document.getElementById('share-url-taipei').value = `${base}?event=taipei`;
+        document.getElementById('share-url-kaohsiung').value = `${base}?event=kaohsiung`;
+        document.getElementById('share-url-admin').value = `${base}?mode=admin`;
+      }
+
+      window.copyShareUrl = function(ev) {
+        const input = document.getElementById(`share-url-${ev}`);
+        const text = input.value;
+        const label = ev === 'taipei' ? '台北訂婚場' : (ev === 'kaohsiung' ? '高雄結婚場' : '新人協作後台');
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(
+            () => showToast(`已複製${label}專屬連結！`, 'success'),
+            () => fallbackCopy(input, label)
+          );
+        } else {
+          fallbackCopy(input, label);
+        }
+      };
+
+      function fallbackCopy(input, label) {
+        input.select();
+        input.setSelectionRange(0, 99999);
+        try {
+          document.execCommand('copy');
+          showToast(`已複製${label}專屬連結！`, 'success');
+        } catch (e) {
+          showToast('請長按網址手動複製', 'error');
+        }
+      }
+
+      window.createDriveShortcut = async function() {
+        const btn = document.getElementById('btn-create-drive-shortcut');
+        const resBox = document.getElementById('drive-shortcut-result');
+        btn.disabled = true;
+        btn.textContent = '更新雲端入口檔中...';
+        try {
+          const res = await apiPost('createDriveShortcut', {
+            password: verifiedAdminPassword,
+            frontendBaseUrl: getCurrentBaseUrl()
+          });
+          if (res && res.success) {
+            resBox.classList.remove('hidden');
+            resBox.innerHTML = `✅ 已更新婚禮雲端資料夾的「<strong>${escapeHtml(res.fileTitle)}</strong>」！<a href="${escapeHtml(res.fileUrl)}" target="_blank" rel="noopener noreferrer" class="underline font-medium text-sage ml-1">點此開啟雲端檔案</a>（已自動套用目前的新網址，可直接共用給 Shiny）`;
+            showToast('已更新雲端資料夾後台入口檔！', 'success');
+          } else {
+            showToast((res && res.message) || '建立失敗', 'error');
+          }
+        } catch (err) {
+          showToast(err.message || '建立失敗', 'error');
+        } finally {
+          btn.disabled = false;
+          btn.textContent = '📂 更新／建立雲端資料夾後台入口檔';
+        }
+      };
+
+      function populateSettingsInputs() {
+        document.getElementById('setting-cover-taipei').value = appSettings.coverTaipei || '';
+        document.getElementById('setting-cover-kaohsiung').value = appSettings.coverKaohsiung || '';
+        document.getElementById('setting-cat-photo').value = appSettings.catPhoto || '';
+        document.getElementById('setting-admin-password').value = appSettings.adminPassword || '0306';
+        renderAdminPhotoThumbs();
+      }
+
+      function renderAdminPhotoThumbs() {
+        const bar = document.getElementById('admin-photo-preview-bar');
+        if (!bar) return;
+        const urls = parsePhotoUrls(appSettings.coverTaipei);
+        if (!urls.length) {
+          bar.classList.add('hidden');
+          return;
+        }
+        bar.classList.remove('hidden');
+        bar.innerHTML = `<span class="text-xs text-ink-muted mr-1">目前已載入 ${urls.length} 張輪播照片（依您設定順序）：</span>` +
+          urls.map((_, i) => `<img id="admin-thumb-${i}" alt="縮圖 ${i + 1}" class="w-12 h-12 rounded-lg object-cover border border-stone-300 bg-white" />`).join('');
+        urls.forEach((u, i) => {
+          const el = document.getElementById(`admin-thumb-${i}`);
+          if (el) loadDriveImageRobust(el, null, u);
+        });
+      }
+
+      window.promptImportDrivePhotos = function() {
+        openConfirmModal(
+          '確認重新掃描雲端照片',
+          '注意：此動作會重新掃描資料夾並依檔名覆蓋您目前排好的照片順序。若您只是想保留現有順序，請按「取消」喔！',
+          importDrivePhotos
+        );
+      };
+
+      async function importDrivePhotos() {
+        const btn = document.getElementById('btn-import-drive');
+        btn.disabled = true;
+        btn.textContent = '讀取資料夾中...';
+        try {
+          const res = await apiPost('importDrivePhotos', { password: verifiedAdminPassword });
+          if (res && res.success && res.settings) {
+            appSettings = res.settings;
+            populateSettingsInputs();
+            showToast(`已成功匯入 ${res.count} 張婚紗照！`, 'success');
+          } else {
+            showToast((res && res.message) || '匯入失敗', 'error');
+          }
+        } catch (err) {
+          showToast(err.message || '讀取雲端資料夾失敗', 'error');
+        } finally {
+          btn.disabled = false;
+          btn.textContent = '✨ 重新掃描雲端資料夾婚紗照';
+        }
+      }
+
+      window.saveAdminSettings = async function() {
+        const newSettings = {
+          coverTaipei: document.getElementById('setting-cover-taipei').value.trim(),
+          coverKaohsiung: document.getElementById('setting-cover-kaohsiung').value.trim(),
+          catPhoto: document.getElementById('setting-cat-photo').value.trim(),
+          adminPassword: document.getElementById('setting-admin-password').value.trim() || '0306'
+        };
+        const btn = document.getElementById('btn-save-settings');
+        btn.disabled = true;
+        btn.textContent = '儲存中...';
+
+        try {
+          const res = await apiPost('saveSettings', { password: verifiedAdminPassword, settings: newSettings });
+          if (res && res.success) {
+            appSettings = newSettings;
+            verifiedAdminPassword = res.newPassword;
+            renderAdminPhotoThumbs();
+            showToast('設定已儲存至試算表！', 'success');
+          } else {
+            showToast((res && res.message) || '儲存失敗', 'error');
+          }
+        } catch (err) {
+          showToast(err.message || '儲存失敗，請稍後再試', 'error');
+        } finally {
+          btn.disabled = false;
+          btn.textContent = '儲存設定至試算表';
+        }
+      };
+
+      window.exportCSV = function(type) {
+        const rows = [];
+        let filename = '';
+        if (type === 'taipei') {
+          filename = '1160306_台北訂婚場_出席統計.csv';
+          rows.push(['填寫時間', '姓名', '電話', '與新人關係', '出席意願', '出席總人數', '兒童座椅', '素食人數', '交通備註（停車位登記）', '喜帖方式', '紙本地址', '祝福語']);
+          rsvpList.filter(r => r.event === 'taipei').forEach(r => {
+            rows.push([r.createdAt, r.name, r.phone, r.relation, r.attendance, r.headcount, r.children, r.vegetarian, r.parkingNote, r.inviteMethod, r.address, r.blessing]);
+          });
+        } else if (type === 'kaohsiung') {
+          filename = '1160313_高雄結婚場_出席統計.csv';
+          rows.push(['填寫時間', '姓名', '電話', 'IG/FB', '與新人關係', '出席意願', '出席總人數', '兒童座椅', '素食人數', '喜帖方式', '紙本地址', '祝福語']);
+          rsvpList.filter(r => r.event === 'kaohsiung').forEach(r => {
+            rows.push([r.createdAt, r.name, r.phone, r.social, r.relation, r.attendance, r.headcount, r.children, r.vegetarian, r.inviteMethod, r.address, r.blessing]);
+          });
+        } else {
+          filename = '11603_紙本喜帖寄送清單.csv';
+          rows.push(['場次', '收件人姓名', '聯絡電話', '紙本喜帖收件地址', '與新人關係']);
+          rsvpList.filter(r => (r.inviteMethod || '').includes('需要紙本喜帖')).forEach(r => {
+            rows.push([r.event === 'taipei' ? '台北訂婚場' : '高雄結婚場', r.name, r.phone, r.address, r.relation]);
+          });
+        }
+
+        const csvBody = rows.map(row => row.map(cell => `"${String(cell ?? '').replace(/"/g, '""')}"`).join(',')).join('\r\n');
+        const blob = new Blob(['\uFEFF' + csvBody], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast(`已匯出 ${filename}`, 'success');
+      };
+
+      // ==================== 刪除確認對話框 ====================
+      let pendingConfirmAction = null;
+
+      function openConfirmModal(title, desc, onConfirm) {
+        document.getElementById('confirm-modal-title').textContent = title;
+        document.getElementById('confirm-modal-desc').textContent = desc;
+        pendingConfirmAction = onConfirm;
+        document.getElementById('confirm-modal').classList.remove('hidden');
+      }
+
+      window.closeConfirmModal = function() {
+        document.getElementById('confirm-modal').classList.add('hidden');
+        pendingConfirmAction = null;
+      };
+
+      document.getElementById('confirm-modal-ok').addEventListener('click', () => {
+        if (pendingConfirmAction) pendingConfirmAction();
+        window.closeConfirmModal();
+      });
+
+      window.promptDeleteRecord = function(eventType, rowNumber, name) {
+        openConfirmModal('刪除賓客紀錄', `確定要從 Google 試算表刪除「${name}」的回覆紀錄嗎？此動作無法復原。`, async () => {
+          try {
+            const res = await apiPost('deleteRsvp', { password: verifiedAdminPassword, eventType, rowNumber });
+            if (res && res.success) {
+              showToast('已從試算表刪除該筆紀錄', 'success');
+              window.refreshFromSheet();
+            } else {
+              showToast((res && res.message) || '刪除失敗', 'error');
+            }
+          } catch (err) {
+            showToast('刪除失敗', 'error');
+          }
+        });
+      };
+
+      window.promptClearAllData = function() {
+        openConfirmModal('清除所有回覆資料', '確定要清空兩場試算表中的所有賓客回覆並重置最新欄位表頭嗎？（不會刪除您的婚紗照設定）', async () => {
+          try {
+            const res = await apiPost('clearAllRsvps', { password: verifiedAdminPassword });
+            if (res && res.success) {
+              rsvpList = [];
+              refreshAdminViews();
+              showToast('已清空試算表回覆資料', 'success');
+            } else {
+              showToast((res && res.message) || '清除失敗', 'error');
+            }
+          } catch (err) {
+            showToast('清除失敗', 'error');
+          }
+        });
+      };
+
+      // ==================== 共用工具函式 ====================
+      function showToast(msg, type = 'success') {
+        const container = document.getElementById('toast-container');
+        const el = document.createElement('div');
+        const colors = type === 'error' ? 'bg-red-700 text-white' : 'bg-sage-dark text-white';
+        el.className = `${colors} px-4 py-3 rounded-xl shadow-lg text-sm font-medium fade-in pointer-events-auto`;
+        el.textContent = msg;
+        container.appendChild(el);
+        setTimeout(() => {
+          el.style.opacity = '0';
+          el.style.transition = 'opacity 0.3s ease';
+          setTimeout(() => el.remove(), 300);
+        }, 3200);
+      }
+
+      function escapeHtml(str) {
+        return String(str ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      // ==================== 啟動應用程式 ====================
+      if (isAdminEntry) {
+        document.getElementById('guest-view').classList.add('hidden');
+        document.getElementById('admin-login-gate').classList.remove('hidden');
+        setTimeout(() => {
+          const pwdEl = document.getElementById('admin-password-input');
+          if (pwdEl) pwdEl.focus();
+        }, 120);
+      } else {
+        renderEventForm(false);
+        fetchPublicConfig();
+      }
+    })();
+  </script>
+</body>
+</html>
