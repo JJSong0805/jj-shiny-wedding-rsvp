@@ -1050,6 +1050,9 @@
           errAttendance: '請選擇出席意願',
           errInvite: '請選擇喜帖寄送方式',
           errAddress: '您選擇了紙本喜帖，請填寫收件地址',
+          errChildrenExceed: '兒童人數不可大於出席總人數（含本人）',
+          errVegetarianExceed: '素食人數不可大於出席總人數（含本人）',
+          infoCountClamped: '已自動將兒童／素食人數調整為不超過出席總人數',
           submitFail: '送出失敗，請檢查網路連線後再試一次'
         },
         en: {
@@ -1108,6 +1111,9 @@
           errAttendance: 'Please select your attendance option',
           errInvite: 'Please select your invitation preference',
           errAddress: 'Please enter your mailing address for the printed invitation',
+          errChildrenExceed: 'Kids count cannot exceed total guests',
+          errVegetarianExceed: 'Vegetarian count cannot exceed total guests',
+          infoCountClamped: 'Kids / vegetarian count adjusted to not exceed total guests',
           submitFail: 'Submission failed. Please check your connection and try again.'
         }
       };
@@ -1993,9 +1999,45 @@
       window.stepNumber = function(fieldId, delta, minVal, maxVal) {
         const input = document.getElementById(fieldId);
         if (!input) return;
+
+        const headcountEl = document.getElementById('field-headcount');
+        const childrenEl = document.getElementById('field-children');
+        const vegetarianEl = document.getElementById('field-vegetarian');
+        const headcount = parseInt(headcountEl ? headcountEl.value : '1', 10) || 1;
         const cur = parseInt(input.value, 10) || 0;
+
+        // 兒童人數與素食人數各自皆不可大於出席總人數（考量兒童也可能吃素，兩者分別受總人數上限約束）
+        if (fieldId === 'field-children' || fieldId === 'field-vegetarian') {
+          const effectiveMax = Math.min(maxVal, headcount);
+          if (delta > 0 && cur >= effectiveMax) {
+            if (cur >= headcount) {
+              showToast(t(fieldId === 'field-children' ? 'errChildrenExceed' : 'errVegetarianExceed'), 'error');
+            }
+            input.value = effectiveMax;
+            return;
+          }
+          input.value = Math.max(minVal, Math.min(effectiveMax, cur + delta));
+          return;
+        }
+
         const next = Math.max(minVal, Math.min(maxVal, cur + delta));
         input.value = next;
+
+        // 調降出席總人數時，若兒童或素食人數大於新的總人數，自動同步下修並提醒賓客
+        if (fieldId === 'field-headcount') {
+          let clamped = false;
+          if (childrenEl && (parseInt(childrenEl.value, 10) || 0) > next) {
+            childrenEl.value = next;
+            clamped = true;
+          }
+          if (vegetarianEl && (parseInt(vegetarianEl.value, 10) || 0) > next) {
+            vegetarianEl.value = next;
+            clamped = true;
+          }
+          if (clamped) {
+            showToast(t('infoCountClamped'), 'success');
+          }
+        }
       };
 
       // ==================== 表單驗證與送出 ====================
@@ -2023,6 +2065,16 @@
         if (needsPaper && !address) return showToast(t('errAddress'), 'error');
 
         const isAttending = !attendance.includes('遺憾無法到場');
+        const headcountVal = isAttending ? (parseInt(document.getElementById('field-headcount').value, 10) || 1) : 0;
+        const childrenVal = isAttending ? (parseInt(document.getElementById('field-children').value, 10) || 0) : 0;
+        const vegetarianVal = isAttending ? (parseInt(document.getElementById('field-vegetarian').value, 10) || 0) : 0;
+
+        // 送出前雙重防呆驗證：確認兒童與素食人數皆不超過出席總人數
+        if (isAttending) {
+          if (childrenVal > headcountVal) return showToast(t('errChildrenExceed'), 'error');
+          if (vegetarianVal > headcountVal) return showToast(t('errVegetarianExceed'), 'error');
+        }
+
         const payload = {
           event: currentEvent,
           name,
@@ -2030,9 +2082,9 @@
           social: currentEvent === 'kaohsiung' ? social : '',
           relation,
           attendance,
-          headcount: isAttending ? (parseInt(document.getElementById('field-headcount').value, 10) || 1) : 0,
-          children: isAttending ? (parseInt(document.getElementById('field-children').value, 10) || 0) : 0,
-          vegetarian: isAttending ? (parseInt(document.getElementById('field-vegetarian').value, 10) || 0) : 0,
+          headcount: headcountVal,
+          children: childrenVal,
+          vegetarian: vegetarianVal,
           parkingNote: (currentEvent === 'taipei' && isAttending) ? parkingNote : '',
           inviteMethod,
           address: needsPaper ? address : '',
