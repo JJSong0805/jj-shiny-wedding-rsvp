@@ -727,6 +727,9 @@
         <button type="button" onclick="setDashboardScope('kaohsiung')" id="scope-btn-kaohsiung" class="scope-btn px-4 py-1.5 rounded-lg text-sm font-medium transition cursor-pointer">03/13 高雄結婚場</button>
       </div>
 
+      <!-- 各自場次的活動出席人數總計（含儀式／禮拜 與 派對／午宴出席人數） -->
+      <div id="event-headcount-summary" class="grid grid-cols-1 lg:grid-cols-2 gap-4"></div>
+
       <div id="kpi-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4"></div>
 
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
@@ -2422,6 +2425,110 @@
         renderDashboard();
       };
 
+      function isAttendingCeremony(r) {
+        if (!r || !r.attending) return false;
+        const att = String(r.attendance || '');
+        return att.includes('一定準時出席') || att.includes('僅參加 10:00') || (att.includes('10:00') && !att.includes('僅參加 12:00'));
+      }
+
+      function isAttendingParty(r) {
+        if (!r || !r.attending) return false;
+        const att = String(r.attendance || '');
+        return att.includes('一定準時出席') || att.includes('僅參加 12:00') || (att.includes('12:00') && !att.includes('僅參加 10:00'));
+      }
+
+      function calcEventAttendanceStats(eventType) {
+        const rows = rsvpList.filter(r => r.event === eventType && r.attending);
+        const totalPeople = rows.reduce((sum, r) => sum + (Number(r.headcount) || 0), 0);
+        const ceremonyRows = rows.filter(isAttendingCeremony);
+        const ceremonyPeople = ceremonyRows.reduce((sum, r) => sum + (Number(r.headcount) || 0), 0);
+        const partyRows = rows.filter(isAttendingParty);
+        const partyPeople = partyRows.reduce((sum, r) => sum + (Number(r.headcount) || 0), 0);
+        return {
+          totalPeople,
+          totalGroups: rows.length,
+          ceremonyPeople,
+          ceremonyGroups: ceremonyRows.length,
+          partyPeople,
+          partyGroups: partyRows.length
+        };
+      }
+
+      function renderEventHeadcountCard(eventType) {
+        const isTp = eventType === 'taipei';
+        const stats = calcEventAttendanceStats(eventType);
+        const cfg = isTp
+          ? {
+              badge: '03/06 台北訂婚場',
+              subtitle: '石碇・山林禮拜堂',
+              barCls: 'bg-sage',
+              borderCls: 'border-sage/25',
+              badgeCls: 'bg-sage-pale text-sage-dark',
+              totalTextCls: 'text-sage-dark',
+              ceremonyLabel: '儀式／禮拜',
+              ceremonyTime: '10:00',
+              partyLabel: '茶點派對',
+              partyTime: '12:00',
+              note: '※ 儀式與派對人數皆已計入「全程出席」之賓客'
+            }
+          : {
+              badge: '03/13 高雄結婚場',
+              subtitle: '橋頭糖廠・物五草皮＆倉庫',
+              barCls: 'bg-terracotta',
+              borderCls: 'border-terracotta/25',
+              badgeCls: 'bg-terracotta-pale text-terracotta-dark',
+              totalTextCls: 'text-terracotta-dark',
+              ceremonyLabel: '戶外證婚儀式',
+              ceremonyTime: '10:00',
+              partyLabel: '倉庫午宴',
+              partyTime: '12:00',
+              note: '※ 證婚與午宴人數皆已計入「全程出席」之賓客'
+            };
+
+        return `
+          <div class="bg-white rounded-2xl border ${cfg.borderCls} p-4 sm:p-5 shadow-xs relative overflow-hidden">
+            <div class="absolute top-0 left-0 right-0 h-1 ${cfg.barCls}"></div>
+            <div class="flex items-center justify-between gap-2 mb-3.5">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold ${cfg.badgeCls}">${cfg.badge}</span>
+                <span class="text-xs text-ink-soft">${cfg.subtitle}</span>
+              </div>
+              <span class="text-[11px] text-ink-soft">出席人數統計</span>
+            </div>
+            <div class="grid grid-cols-3 gap-2 sm:gap-3">
+              <div class="rounded-xl bg-ivory border border-stone-200/80 p-2.5 sm:p-3.5">
+                <p class="text-[11px] sm:text-xs text-ink-muted mb-1">活動出席總計</p>
+                <p class="font-serif text-xl sm:text-2xl font-semibold ${cfg.totalTextCls}">${stats.totalPeople} <span class="text-xs font-sans font-normal text-ink-soft">人</span></p>
+                <p class="text-[11px] text-ink-soft mt-0.5">${stats.totalGroups} 組出席</p>
+              </div>
+              <div class="rounded-xl bg-sage-pale/45 border border-sage/15 p-2.5 sm:p-3.5">
+                <p class="text-[11px] sm:text-xs text-ink-muted mb-1">${cfg.ceremonyLabel}</p>
+                <p class="font-serif text-xl sm:text-2xl font-semibold text-sage">${stats.ceremonyPeople} <span class="text-xs font-sans font-normal text-ink-soft">人</span></p>
+                <p class="text-[11px] text-ink-soft mt-0.5">${cfg.ceremonyTime}・${stats.ceremonyGroups} 組</p>
+              </div>
+              <div class="rounded-xl bg-terracotta-pale/55 border border-terracotta/15 p-2.5 sm:p-3.5">
+                <p class="text-[11px] sm:text-xs text-ink-muted mb-1">${cfg.partyLabel}</p>
+                <p class="font-serif text-xl sm:text-2xl font-semibold text-terracotta">${stats.partyPeople} <span class="text-xs font-sans font-normal text-ink-soft">人</span></p>
+                <p class="text-[11px] text-ink-soft mt-0.5">${cfg.partyTime}・${stats.partyGroups} 組</p>
+              </div>
+            </div>
+            <p class="text-[11px] text-ink-soft mt-2.5">${cfg.note}</p>
+          </div>
+        `;
+      }
+
+      function renderEventHeadcountSummary() {
+        const wrap = document.getElementById('event-headcount-summary');
+        if (!wrap) return;
+        if (dashboardScope === 'all') {
+          wrap.className = 'grid grid-cols-1 lg:grid-cols-2 gap-4';
+          wrap.innerHTML = renderEventHeadcountCard('taipei') + renderEventHeadcountCard('kaohsiung');
+        } else {
+          wrap.className = 'grid grid-cols-1 gap-4';
+          wrap.innerHTML = renderEventHeadcountCard(dashboardScope);
+        }
+      }
+
       function renderBarChart(containerId, countsMap, barColorClass) {
         const wrap = document.getElementById(containerId);
         if (!wrap) return;
@@ -2455,6 +2562,8 @@
             ? 'scope-btn px-4 py-1.5 rounded-lg text-sm font-medium transition cursor-pointer bg-white text-sage-dark shadow-xs'
             : 'scope-btn px-4 py-1.5 rounded-lg text-sm font-medium transition cursor-pointer text-ink-muted hover:text-ink';
         });
+
+        renderEventHeadcountSummary();
 
         const scoped = dashboardScope === 'all' ? rsvpList : rsvpList.filter(r => r.event === dashboardScope);
         const attending = scoped.filter(r => r.attending);
